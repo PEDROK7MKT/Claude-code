@@ -5,7 +5,7 @@
 2. Cole o bloco abaixo no Claude for Chrome.
 3. No fim, **cole aqui o relatório que ele devolver**. Com os IDs do GA4 e do Pixel, eu ligo a medição do site.
 
-O Perfil da Empresa no Google (GMN) tem um prompt próprio, em `seo/PROMPT_CHROME_GMN.md`. Rode-o depois deste.
+O Perfil da Empresa no Google (GMN) ficou **adiado** (decisão de 02/12/2026), até haver um endereço para a verificação. O prompt dele continua em `seo/PROMPT_CHROME_GMN.md` para quando for a hora.
 
 ```
 Você vai executar uma lista de tarefas para o site https://www.pk7.com.br (do Pedro R Gomes, marca PK7).
