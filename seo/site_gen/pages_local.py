@@ -78,12 +78,14 @@ PAGES.append((p, page(p, title, desc, body, graph, [('/', 'Início'), (p, 'Tráf
 # ------------------------------------------------------------------ 2. Gestor de tráfego em Goiânia
 p = '/gestor-de-trafego-goiania/'
 msg = 'Olá, Pedro! Vim pela página de gestor de tráfego em Goiânia e quero agendar meu diagnóstico gratuito.'
-title = 'Gestor de tráfego em Goiânia: Pedro R Gomes (PedroK Ads) | PK7'
-desc = 'Gestor de tráfego em Goiânia com 7 anos de mídia paga, +40 clientes e +R$ 500 mil faturados na Appmax. Você fala direto com quem opera seus anúncios no Meta e no Google.'
+title = 'Contratar gestor de tráfego em Goiânia: Pedro R Gomes | PK7'
+desc = 'Quer contratar um gestor de tráfego em Goiânia? 7 anos de mídia paga, +40 clientes e +R$ 500 mil faturados na Appmax. Você fala direto com quem opera seus anúncios no Meta e no Google.'
 faq = [
     ('O que faz um gestor de tráfego?', 'Planeja, cria e otimiza os anúncios pagos da empresa no Meta (Instagram e Facebook) e no Google: público, verba, criativos, testes e mensuração. O bom gestor mede venda, não clique.'),
     ('Qual a diferença entre um gestor de tráfego e uma agência?', 'Com um gestor você fala com quem opera a conta. Na agência, muitas vezes quem vende o contrato não é quem cuida da sua conta. Na PK7 você fala direto comigo e eu monto o time de especialistas que o projeto pede.'),
     ('Você atende só Goiânia?', 'Atendo presencialmente em Goiânia e região e no oeste e centro da Bahia, com parceiros locais. Online, atendo todo o Brasil, a América do Norte e a Europa.'),
+    ('Como contratar um gestor de tráfego?', 'Comece por um diagnóstico: o gestor precisa ver seus anúncios, seu atendimento e sua meta antes de propor qualquer coisa. Depois vêm a proposta com escopo e valor, um contrato mensal simples e o acesso à conta de anúncios, que continua no nome da sua empresa.'),
+    ('Quanto custa contratar um gestor de tráfego?', 'São dois valores: a gestão (o trabalho do gestor, mensal) e a verba de anúncio, paga direto ao Meta e ao Google. O valor da gestão depende do escopo. Explico as faixas do mercado no guia <a href="/blog/quanto-custa-trafego-pago-goiania/">quanto custa tráfego pago em Goiânia</a>.'),
     ('Como sei se um gestor de tráfego é bom?', 'Peça cases com números de venda, confirme que a conta de anúncios fica no nome da sua empresa, pergunte como ele configura o pixel e o remarketing e desconfie de quem promete resultado garantido.'),
 ]
 body = hero('Gestor de tráfego em Goiânia: você fala direto com quem opera',
@@ -96,6 +98,12 @@ body += sec('O que eu faço', 'Gestão de tráfego que olha para o contrato, nã
     ('Remarketing', 'Mensagens diferentes para quem viu, clicou ou chamou e ainda não fechou.'),
     ('Atendimento', 'Quando o gargalo é a resposta, o lead é atendido em segundos pela <a href="/ia-whatsapp-goiania/">IA no WhatsApp</a>.'),
     ('Reunião de resultado', 'Uma vez por mês, com o número que importa: quantos clientes vieram e quanto custou cada um.')]))
+body += sec('Como contratar', 'Como contratar um gestor de tráfego, passo a passo', cards([
+    ('1 · Diagnóstico gratuito', '30 minutos, presencial em Goiânia ou por vídeo. Olho seus anúncios, seu atendimento e sua meta antes de falar de preço.'),
+    ('2 · Proposta', 'Escopo, metas e valor por escrito: só gestão de tráfego ou a máquina inteira, com IA no WhatsApp e automação.'),
+    ('3 · Contrato e acessos', 'Contrato mensal simples, sem fidelidade longa. Você me dá acesso à conta de anúncios, que continua no nome da sua empresa.'),
+    ('4 · Estrutura no ar', 'Na primeira semana entram pixel, conversões, oferta e atendimento. Depois, campanhas e reunião mensal de resultado.')]),
+    'Contratar um gestor de tráfego não precisa ser um salto no escuro. É assim que funciona comigo, em Goiânia ou online para qualquer cidade do Brasil:')
 body += sec('Comparação', 'Freelancer, agência ou PK7?', '<table class="cmp"><thead><tr><th></th><th>Agência tradicional</th><th>Comigo e meu time</th></tr></thead><tbody>'
             '<tr><td>Com quem você fala</td><td>Vendedor na venda, outra pessoa depois</td><td>Direto comigo, antes e depois de fechar</td></tr>'
             '<tr><td>Como é o plano</td><td>Pacote pronto, igual para todo cliente</td><td>Sob medida para o gargalo da sua operação</td></tr>'
@@ -112,7 +120,7 @@ body += sec('Antes de contratar', 'Checklist para escolher um gestor de tráfego
 body += PROVA
 body += sec('Perguntas frequentes', 'Gestor de tráfego: dúvidas comuns', faq_html(faq))
 body += cta(msg)
-graph = [webpage_ld(p, 'Gestor de tráfego em Goiânia', desc, about='#pedro'),
+graph = [webpage_ld(p, 'Contratar gestor de tráfego em Goiânia', desc, about='#pedro', modified='2026-12-02'),
          service_ld(p, 'Gestor de tráfego em Goiânia', 'Gestão de tráfego pago', ['Goiânia', 'Aparecida de Goiânia'], desc), faq_ld(p, faq)]
 PAGES.append((p, page(p, title, desc, body, graph, [('/', 'Início'), (p, 'Gestor de tráfego em Goiânia')])))
 
@@ -157,11 +165,13 @@ PAGES.append((p, page(p, title, desc, body, graph, [('/', 'Início'), (p, 'IA no
 # ------------------------------------------------------------------ 4. Agência de marketing digital em Goiânia
 p = '/agencia-de-marketing-digital-goiania/'
 msg = 'Olá, Pedro! Vim pela página de agência de marketing em Goiânia e quero agendar meu diagnóstico gratuito.'
-title = 'Agência de marketing digital em Goiânia? Conheça o modelo PK7'
-desc = 'Procurando agência de marketing digital em Goiânia? A PK7 entrega tráfego pago, IA no WhatsApp, automação, sites e SEO com um responsável só: você fala direto com Pedro R Gomes.'
+title = 'Agência de marketing digital em Goiânia: o modelo PK7 | Pedro R Gomes'
+desc = 'Procurando agência de marketing digital em Goiânia? Na PK7 o marketing digital completo (tráfego pago, IA no WhatsApp, automação, sites e SEO) tem um responsável só, com atendimento presencial.'
 faq = [
     ('A PK7 é uma agência?', 'Não no modelo tradicional. Eu, Pedro R Gomes, lidero cada projeto e monto um time de especialistas independentes (tráfego, IA, automação, SEO, design) conforme o que o seu negócio precisa. Você fala direto comigo.'),
     ('Quais serviços vocês fazem?', 'Tráfego pago no Meta e no Google, IA no WhatsApp, automação e CRM, sites, lojas e sistemas sob medida, SEO local e presença no Google e nas IAs, identidade visual e estratégia.'),
+    ('Quanto custa uma agência de marketing digital em Goiânia?', 'Depende do escopo: só tráfego pago, tráfego com atendimento por IA, ou o pacote completo com site, SEO e automação. Além do serviço, existe a verba de anúncio, paga direto ao Meta e ao Google. Veja as faixas do mercado no guia <a href="/blog/quanto-custa-trafego-pago-goiania/">quanto custa tráfego pago em Goiânia</a>.'),
+    ('O que uma agência de marketing digital faz?', 'Atrai, converte e mede: anúncios pagos, presença no Google, site ou página de captura, atendimento e acompanhamento dos resultados. O que separa uma boa agência digital de uma ruim é medir venda, e não curtida.'),
     ('Atende empresas fora de Goiânia?', 'Sim. Presencialmente em Goiânia e região e no oeste e centro da Bahia; online no Brasil inteiro, na América do Norte e na Europa.'),
 ]
 body = hero('Procurando agência de marketing digital em Goiânia? Conheça o modelo sem agência',
@@ -174,12 +184,23 @@ body += sec('O que você encontra aqui', 'Tudo que uma agência faz, ligado a um
     ('Sites e sistemas', 'Sites, lojas e sistemas sob medida, ligados ao mesmo funil.'),
     ('Google e IAs', 'SEO local, Perfil da Empresa no Google e presença no ChatGPT e no Gemini.'),
     ('Marca', 'Identidade visual e posicionamento em nível profissional.')]))
+body += sec('Marketing digital em Goiânia', 'O que o marketing digital precisa entregar em Goiânia', '<div class="prose">'
+            '<p>Goiânia tem muita empresa boa que vende por conversa: clínicas, imobiliárias e construtoras, moda e confecção, escolas, serviços e o agro que gira em volta da capital. '
+            'Para esses negócios, marketing digital não é postar todo dia. É uma sequência que precisa funcionar inteira:</p>'
+            '<ol><li><strong>Ser encontrado:</strong> Perfil da Empresa no Google, site rápido e páginas que respondem o que o cliente procura.</li>'
+            '<li><strong>Atrair quem compra:</strong> <a href="/trafego-pago-goiania/">tráfego pago em Goiânia</a> no Meta e no Google, com público e oferta pensados para a região.</li>'
+            '<li><strong>Responder na hora:</strong> <a href="/ia-whatsapp-goiania/">IA no WhatsApp</a> para nenhum contato esperar.</li>'
+            '<li><strong>Medir até o contrato:</strong> pixel, CRM e um painel que mostra quanto custou cada cliente.</li></ol>'
+            '<p>Se uma agência digital entrega só uma dessas partes, o resultado depende da sorte nas outras. Aqui as quatro ficam com um responsável só.</p>'
+            '<div class="box lime"><p><strong>Procurando tráfego pago perto de você?</strong> Atendo presencialmente em Goiânia, Aparecida de Goiânia e região. '
+            'Veja como funciona a <a href="/trafego-pago-goiania/">gestão de tráfego pago em Goiânia</a> ou fale com um <a href="/gestor-de-trafego-goiania/">gestor de tráfego em Goiânia</a>.</p></div></div>')
 body += sec('Por que não sou agência', 'O problema é o incentivo do modelo', '<div class="prose"><p>A agência tradicional ganha quando fecha o contrato, não quando você vende. Por isso o comercial costuma ser impecável e o pós-venda some: você vira mais um cliente no mesmo pacote de sempre.</p>'
             '<p>Eu trabalho do jeito oposto: diagnóstico antes da proposta, plano sob medida para o gargalo da sua operação e reunião de resultado com o número que importa. Sem fidelidade longa. Leia também <a href="/blog/gestor-de-trafego-ou-agencia/">gestor de tráfego ou agência: qual contratar</a>.</p></div>')
 body += PROVA
 body += sec('Perguntas frequentes', 'Agência de marketing em Goiânia: dúvidas comuns', faq_html(faq))
 body += cta(msg)
-graph = [webpage_ld(p, 'Agência de marketing digital em Goiânia: o modelo PK7', desc), faq_ld(p, faq)]
+graph = [webpage_ld(p, 'Agência de marketing digital em Goiânia: o modelo PK7', desc, modified='2026-12-02'),
+         service_ld(p, 'Marketing digital em Goiânia', 'Marketing digital (tráfego pago, IA no WhatsApp, automação, sites e SEO)', ['Goiânia', 'Aparecida de Goiânia'], desc), faq_ld(p, faq)]
 PAGES.append((p, page(p, title, desc, body, graph, [('/', 'Início'), (p, 'Agência de marketing digital em Goiânia')])))
 
 

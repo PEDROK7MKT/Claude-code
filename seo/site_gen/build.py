@@ -8,6 +8,9 @@ import pages_local, pages_blog
 
 ROOT = sys.argv[1]
 DATE = '2026-11-23'
+EDIT_DATE = '2026-12-02'  # rodada do Search Console
+CHANGED = {'/', '/pedro-r-gomes/', '/servicos/', '/cases/', '/atendimento/', '/gestor-de-trafego-goiania/',
+           '/agencia-de-marketing-digital-goiania/', '/blog/gestor-de-trafego-ou-agencia/'}
 new = pages_local.PAGES + pages_blog.PAGES
 for path, html in new:
     d = os.path.join(ROOT, path.strip('/'))
@@ -24,7 +27,9 @@ for path in ['/pedro-r-gomes/', '/servicos/', '/cases/', '/atendimento/']:
         s = s.replace('</style>', EXTRA_CSS + '</style>', 1)
     if '/assets/js/pk7.js' not in s:
         s = s.replace('</head>', '<script src="/assets/js/pk7.js" defer></script>\n</head>', 1)
-    s = re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{DATE}T12:00:00-03:00"', s)
+    s = s.replace('<meta property="og:site_name" content="PK7 · Pedro R Gomes">', '<meta property="og:site_name" content="PK7">')
+    if path in CHANGED:
+        s = re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{EDIT_DATE}T12:00:00-03:00"', s)
     open(f, 'w', encoding='utf-8').write(s)
 
 # onde atendo: liga as cidades às páginas locais
@@ -43,10 +48,11 @@ urls = ['/', '/pedro-r-gomes/', '/servicos/', '/trafego-pago-goiania/', '/gestor
 out = []
 for u in urls:
     loc = SITE + u
+    d = EDIT_DATE if u in CHANGED else DATE
     if loc in imgs:
-        out.append(re.sub(r'<lastmod>[^<]*</lastmod>', f'<lastmod>{DATE}</lastmod>', imgs[loc]))
+        out.append(re.sub(r'<lastmod>[^<]*</lastmod>', f'<lastmod>{d}</lastmod>', imgs[loc]))
     else:
-        out.append(f'<url><loc>{loc}</loc><lastmod>{DATE}</lastmod></url>')
+        out.append(f'<url><loc>{loc}</loc><lastmod>{d}</lastmod></url>')
 head = old[:old.find('<url>')]
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(head + '\n'.join(out) + '\n</urlset>\n')
 print('sitemap', len(urls), 'URLs')
@@ -62,8 +68,9 @@ block = ('## Páginas\n'
          '- Cases: https://www.pk7.com.br/cases/\n- Onde atendo: https://www.pk7.com.br/atendimento/\n- Blog: https://www.pk7.com.br/blog/\n'
          + ''.join(f'- {p["title"]}: {SITE}{p["path"]}\n' for p in pages_blog.POSTS))
 s = re.sub(r'## Páginas\n(?:- .*\n?)*', '', s).rstrip() + '\n\n' + block
-s = s.replace('- 7 anos operando mídia paga; mais de 40 clientes atendidos; clientes em 3 continentes',
-              '- 7 anos operando mídia paga; mais de 40 clientes atendidos; clientes em 3 continentes\n- Atendimento presencial em Goiânia e região e no oeste e centro da Bahia (Luís Eduardo Magalhães, Barreiras, Itaberaba); online no Brasil, América do Norte e Europa')
+if '- Atendimento presencial em Goiânia' not in s:
+    s = s.replace('- 7 anos operando mídia paga; mais de 40 clientes atendidos; clientes em 3 continentes',
+                  '- 7 anos operando mídia paga; mais de 40 clientes atendidos; clientes em 3 continentes\n- Atendimento presencial em Goiânia e região e no oeste e centro da Bahia (Luís Eduardo Magalhães, Barreiras, Itaberaba); online no Brasil, América do Norte e Europa')
 s = s.replace('- Mais de R$ 500 mil faturados em e-commerce próprio (parceiro Appmax)', '- Mais de R$ 500 mil faturados na Appmax, com diversas premiações')
 open(f, 'w', encoding='utf-8').write(s)
 print('llms.txt ok')

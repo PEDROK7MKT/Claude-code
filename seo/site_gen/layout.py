@@ -92,7 +92,7 @@ def page(path, title, desc, body, graph, trail):
 <meta name="description" content="{desc}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="PK7 · Pedro R Gomes">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="PK7">
 <meta property="og:url" content="{url}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <meta property="og:image" content="{SITE}/assets/og-pedro-r-gomes-pk7.jpg"><meta property="og:image:alt" content="Pedro R Gomes (PedroK Ads), fundador da PK7">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{SITE}/assets/og-pedro-r-gomes-pk7.jpg">
@@ -118,10 +118,10 @@ def cta(msg, h='Vamos ligar a sua máquina de vendas?', p='Diagnóstico gratuito
             f'<a class="btn" href="{wa(msg)}" rel="noopener">{btn}</a></div></div></section>')
 
 
-def webpage_ld(path, name, desc, about='#org', extra=None):
+def webpage_ld(path, name, desc, about='#org', extra=None, modified='2026-11-23'):
     d = {"@type": "WebPage", "@id": SITE + path + "#pagina", "url": SITE + path, "name": name, "description": desc, "inLanguage": "pt-BR",
          "isPartOf": {"@id": SITE + "/#site"}, "about": {"@id": SITE + "/" + about}, "breadcrumb": {"@id": SITE + path + "#breadcrumb"},
-         "dateModified": "2026-11-23T12:00:00-03:00"}
+         "dateModified": f"{modified}T12:00:00-03:00"}
     if extra:
         d.update(extra)
     return d

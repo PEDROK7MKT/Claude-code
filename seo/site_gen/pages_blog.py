@@ -5,19 +5,20 @@ DATE = '2026-11-23'
 POSTS = []
 
 
-def article(slug, title, h1, desc, kicker, lead, body_html, faq, msg, related):
+def article(slug, title, h1, desc, kicker, lead, body_html, faq, msg, related, modified=None):
     p = f'/blog/{slug}/'
     rel = ''.join(f'<a class="card" href="{u}"><h3>{t}</h3><p>{d}</p></a>' for u, t, d in related)
     body = (f'<div class="wrap hero"><span class="kicker">{kicker}</span><h1>{h1}</h1><p class="lead">{lead}</p>'
-            f'<p class="meta">Por <a href="/pedro-r-gomes/">Pedro R Gomes (PedroK Ads)</a> · Goiânia · 23 de novembro de 2026</p></div>'
+            f'<p class="meta">Por <a href="/pedro-r-gomes/">Pedro R Gomes (PedroK Ads)</a> · Goiânia · 23 de novembro de 2026'
+            + (f' · atualizado em {modified[8:10]}/{modified[5:7]}/{modified[:4]}' if modified else '') + '</p></div>'
             f'<section><div class="wrap prose">{body_html}</div></section>')
     if faq:
         body += f'<section><div class="wrap"><span class="kicker">Perguntas frequentes</span><h2>Dúvidas comuns</h2>{faq_html(faq)}</div></section>'
     body += f'<section><div class="wrap"><span class="kicker">Continue lendo</span><h2>Para ir mais fundo</h2><div class="grid g3">{rel}</div></div></section>'
     body += cta(msg)
-    graph = [webpage_ld(p, h1, desc),
+    graph = [webpage_ld(p, h1, desc, modified=modified or DATE),
              {"@type": "BlogPosting", "@id": SITE + p + "#artigo", "headline": h1, "description": desc, "inLanguage": "pt-BR",
-              "datePublished": DATE, "dateModified": DATE, "mainEntityOfPage": {"@id": SITE + p + "#pagina"},
+              "datePublished": DATE, "dateModified": modified or DATE, "mainEntityOfPage": {"@id": SITE + p + "#pagina"},
               "author": {"@id": SITE + "/#pedro"}, "publisher": {"@id": SITE + "/#org"},
               "image": SITE + "/assets/og-pedro-r-gomes-pk7.jpg"}]
     if faq:
@@ -86,11 +87,11 @@ PAGES.append(article(
 # ------------------------------------------------------------------ Gestor ou agência
 PAGES.append(article(
     'gestor-de-trafego-ou-agencia',
-    'Gestor de tráfego ou agência: qual contratar? | PK7',
+    'Contratar gestor de tráfego ou agência? Como escolher | PK7',
     'Gestor de tráfego ou agência: qual contratar?',
     'Gestor de tráfego, agência de marketing ou um modelo misto? As diferenças de atendimento, custo, escopo e risco, e um checklist para escolher sem errar.',
     'Guia · Contratação',
-    'Na hora de terceirizar os anúncios, a dúvida é sempre a mesma: contrato um gestor de tráfego ou uma agência? Os dois podem dar certo e os dois podem dar errado. Abaixo, o que muda de verdade entre eles.',
+    'Na hora de terceirizar os anúncios, a dúvida é sempre a mesma: contrato um gestor de tráfego ou uma agência? Os dois podem dar certo e os dois podem dar errado. Abaixo, o que muda de verdade entre eles e como contratar sem errar.',
     '''<h2>O que um gestor de tráfego entrega</h2>
 <p>O gestor de tráfego planeja e opera os anúncios no Meta e no Google: público, verba, criativos, testes e mensuração. A grande vantagem é a proximidade: <strong>você fala com quem mexe na sua conta</strong>.</p>
 <p>O risco é o escopo. Muitos gestores cuidam só do anúncio, e o resto do funil (oferta, página, atendimento, remarketing) fica sem dono. Aí o anúncio traz gente e a venda não acontece.</p>
@@ -103,6 +104,16 @@ PAGES.append(article(
 <p>A pergunta certa é: <strong>quem vai ser responsável pelo resultado do funil inteiro?</strong> Tráfego sozinho não vende. Venda é a soma de anúncio, oferta, pixel, remarketing, atendimento rápido e medição. Se ninguém é dono dessa soma, não importa o nome do contrato.</p>
 <p>Foi por isso que montei a PK7 num modelo misto: eu lidero cada projeto pessoalmente, como um gestor, e trago um time de especialistas independentes (tráfego, IA, automação, SEO, design) quando o gargalo pede, como uma agência. Você fala direto comigo, antes e depois de fechar.</p>
 
+<h2>Como contratar um gestor de tráfego, passo a passo</h2>
+<ol>
+<li><strong>Peça um diagnóstico antes da proposta.</strong> Quem propõe preço sem olhar seus anúncios, seu atendimento e sua meta está vendendo pacote.</li>
+<li><strong>Defina a meta em clientes, não em cliques.</strong> Quantos clientes por mês e quanto você aguenta pagar por cada um.</li>
+<li><strong>Separe gestão de verba.</strong> A gestão paga o trabalho; a verba vai direto para o Meta e o Google. Veja <a href="/blog/quanto-custa-trafego-pago-goiania/">quanto custa cada parte</a>.</li>
+<li><strong>Confira os acessos.</strong> A conta de anúncios, o pixel e a página do Facebook continuam no nome da sua empresa; o gestor recebe acesso.</li>
+<li><strong>Combine o primeiro mês.</strong> O que entra na primeira semana (pixel, conversões, oferta, atendimento) e quando acontece a primeira reunião de resultado.</li>
+</ol>
+<p>Se a sua empresa é de Goiânia ou região, veja como funciona <a href="/gestor-de-trafego-goiania/">contratar um gestor de tráfego em Goiânia</a> comigo, com atendimento presencial.</p>
+
 <h2>Checklist para escolher</h2>
 <ol>
 <li>A conta de anúncios, o pixel e os dados ficam no nome da sua empresa.</li>
@@ -113,12 +124,14 @@ PAGES.append(article(
 <li>O contrato é simples, sem fidelidade longa.</li>
 </ol>
 <p>Se você está em Goiânia, veja como trabalho como <a href="/gestor-de-trafego-goiania/">gestor de tráfego em Goiânia</a>, ou leia sobre a <a href="/agencia-de-marketing-digital-goiania/">alternativa à agência de marketing</a>.</p>''',
-    [('Gestor de tráfego é mais barato que agência?', 'Normalmente a gestão sozinha custa menos que um pacote de agência, mas o pacote inclui outros serviços. Compare o que está incluído e quem vai fazer cada coisa, não só o preço.'),
+    [('Como contratar um gestor de tráfego?', 'Peça um diagnóstico antes da proposta, defina a meta em clientes, separe o valor da gestão da verba de anúncio, mantenha a conta de anúncios no nome da sua empresa e combine o que acontece no primeiro mês.'),
+     ('Gestor de tráfego é mais barato que agência?', 'Normalmente a gestão sozinha custa menos que um pacote de agência, mas o pacote inclui outros serviços. Compare o que está incluído e quem vai fazer cada coisa, não só o preço.'),
      ('Posso ter gestor e agência ao mesmo tempo?', 'Pode, mas alguém precisa ser dono do resultado do funil. Sem isso, cada um otimiza a sua parte e a venda fica no meio do caminho.')],
     'Olá, Pedro! Li o guia gestor de tráfego ou agência e quero agendar meu diagnóstico gratuito.',
-    [('/gestor-de-trafego-goiania/', 'Gestor de tráfego em Goiânia', 'Quem eu sou e como cuido das contas.'),
+    [('/gestor-de-trafego-goiania/', 'Contratar gestor de tráfego em Goiânia', 'Como funciona a contratação comigo.'),
      ('/blog/quanto-custa-trafego-pago-goiania/', 'Quanto custa tráfego pago em Goiânia', 'Gestão, verba e como calcular.'),
-     ('/blog/por-que-o-trafego-pago-nao-vende/', 'Por que o tráfego pago não vende', 'Os 4 vazamentos que fazem a verba sumir.')]))
+     ('/blog/por-que-o-trafego-pago-nao-vende/', 'Por que o tráfego pago não vende', 'Os 4 vazamentos que fazem a verba sumir.')],
+    modified='2026-12-02'))
 
 # ------------------------------------------------------------------ Por que não vende
 PAGES.append(article(
