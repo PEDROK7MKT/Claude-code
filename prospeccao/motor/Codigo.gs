@@ -24,6 +24,8 @@ const DIAS_FOLLOWUP = 4;                     // dias úteis até o acompanhament
 const MAX_BOUNCES_DIA = 5;
 const NOVOS_SEM_SITE_POR_DIA = 20;           // descoberta via Places (opcional)
 const NOME_REMETENTE = 'Pedro R Gomes | PK7';
+const HTML_A_PARTIR_DE = '2099-01-01';       // HTML DESLIGADO: prospecção sai só em texto simples (decisão do Pedro, 03/12). Para testar HTML, troque a data.
+const WA_LINK = 'https://wa.me/5562993684568?text=' + encodeURIComponent('Olá, Pedro! Vim pelo seu e-mail e quero o diagnóstico.');
 const ASSINATURA = '\n\nAbraço,\nPedro R Gomes\nPK7 · sites e captação de clientes pelo Google\n(62) 99368-4568 · www.pk7.com.br\nGoiânia (GO)';
 const DESCADASTRO = '\n\nSe não fizer sentido para vocês, é só responder "não" que eu não envio mais nada.';
 const BUSCAS_SEM_SITE = [                    // usadas só pela descoberta via Places API
@@ -150,7 +152,12 @@ function enviarProximo_(manual) {
       assunto = m.assunto; corpo = m.corpo;
       l.set('motor_assunto', assunto); l.set('motor_corpo', corpo);
     }
-    GmailApp.sendEmail(l.email, assunto, corpo + ASSINATURA + DESCADASTRO, { name: NOME_REMETENTE });
+    const hojeStr = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+    const formato = hojeStr >= HTML_A_PARTIR_DE && (contarLogTotal_('enviado') % 2 === 1) ? 'html' : 'texto';
+    const opcoes = { name: NOME_REMETENTE };
+    if (formato === 'html') opcoes.htmlBody = htmlEmail_(corpo);
+    GmailApp.sendEmail(l.email, assunto, corpo + ASSINATURA + DESCADASTRO, opcoes);
+    l.set('motor_formato', formato);
     l.set('motor_enviado_em', agora_());
     l.set('status', 'enviado (motor)');
     log_('enviado', l.empresa, l.email);
@@ -355,6 +362,7 @@ function resumoDiario_() {
     'Resumo do motor PK7 — ' + Utilities.formatDate(new Date(), TZ, 'dd/MM/yyyy'),
     'Limite de envio hoje: ' + limiteHoje_() + (p.getProperty('PAUSADO') === '1' ? ' (MOTOR PAUSADO)' : ''),
     'Gasto estimado com o Claude até agora: US$ ' + Number(p.getProperty('GASTO_USD') || 0).toFixed(2),
+    taxaPorFormato_(leads),
     '', 'RESPONDA HOJE (' + interessados.length + '):'
   ].concat(interessados.map(l => '- ' + l.empresa + ' <' + l.email + '>: ' + (l.resposta || l.status)))
     .concat(['', 'WHATSAPP PARA VOCÊ ENVIAR HOJE (' + whats.length + '): veja a coluna "mensagem pronta" na aba ' + ABA_SEM_SITE])
@@ -395,7 +403,7 @@ function lerLeads_() {
       if (i < 0) { i = cab.length; cab.push(nome); aba.getRange(1, i + 1).setValue(nome).setFontWeight('bold'); }
       return i;
     };
-    ['motor_assunto', 'motor_corpo', 'motor_enviado_em', 'motor_followup_em', 'motor_resposta'].forEach(garantir);
+    ['motor_assunto', 'motor_corpo', 'motor_enviado_em', 'motor_followup_em', 'motor_resposta', 'motor_formato'].forEach(garantir);
     const ix = {
       seg: achar('segmento'), cid: achar('bairro/cidade', 'cidade'), mail: achar('e-mail (fonte)', 'e-mail', 'email'),
       site: achar('site'), obs: achar('observacao verificada', 'observacao'), nota: achar('nota'),
@@ -418,7 +426,7 @@ function lerLeads_() {
         telefone: v(ix.tel), canal: v(ix.canal), posicao: v(ix.pos), busca: v(ix.busca), mensagemPronta: v(ix.msg), status: v(iSt), enviadoChrome: v(ix.envC),
         assunto: v(cab.indexOf('motor_assunto')) || v(ix.assC), corpo: v(cab.indexOf('motor_corpo')),
         enviadoEm: motorEnv ? new Date(motorEnv) : null, followupEm: v(cab.indexOf('motor_followup_em')),
-        resposta: v(cab.indexOf('motor_resposta')),
+        resposta: v(cab.indexOf('motor_resposta')), formato: v(cab.indexOf('motor_formato')),
         set: function (col, valor) {
           let i = cab.indexOf(norm_(col));
           if (i < 0) i = garantir(norm_(col));
@@ -451,6 +459,41 @@ function linhaSemSite_(aba, valores) {
     if (i >= 0) out[i] = valores[k];
   });
   return out;
+}
+
+// ===================== HTML LEVE (teste A/B) =====================
+function htmlEmail_(corpo) {
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const paragrafos = String(corpo).split(/\n\s*\n/).map(p => '<p style="margin:0 0 14px">' + esc(p).replace(/\n/g, '<br>') + '</p>').join('');
+  return '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1d2140;max-width:560px">' + paragrafos +
+    '<p style="margin:0 0 16px">Abraço,</p>' +
+    '<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr>' +
+    '<td style="padding:0 14px 0 0;vertical-align:top"><img src="https://www.pk7.com.br/email/pedro-assinatura.png" width="64" height="64" alt="Pedro R Gomes" style="display:block;border-radius:50%"></td>' +
+    '<td style="border-left:3px solid #B7E400;padding:0 0 0 14px;vertical-align:top">' +
+    '<div style="font-size:15px;font-weight:bold;color:#0A0F2C">Pedro R Gomes</div>' +
+    '<div style="font-size:13px;color:#52566E">Fundador · <span style="color:#1E50E6;font-weight:bold">PK7</span> · Goiânia (GO)</div>' +
+    '<div style="font-size:13px;color:#52566E">Sites e captação de clientes pelo Google</div>' +
+    '<div style="padding-top:8px"><a href="' + WA_LINK + '" style="display:inline-block;background:#B7E400;color:#0A0F2C;font-size:13px;font-weight:bold;padding:7px 14px;border-radius:999px;text-decoration:none">Falar no WhatsApp</a>' +
+    ' &nbsp;<a href="https://www.pk7.com.br" style="font-size:13px;color:#1E50E6;text-decoration:none">pk7.com.br</a></div>' +
+    '</td></tr></table>' +
+    '<p style="margin:18px 0 0;font-size:12px;color:#8a8fa6">Se não fizer sentido para vocês, é só responder "não" que eu não envio mais nada.</p></div>';
+}
+
+function contarLogTotal_(acao) {
+  const aba = SpreadsheetApp.getActive().getSheetByName(ABA_LOG);
+  if (!aba || aba.getLastRow() < 2) return 0;
+  return aba.getRange(2, 2, aba.getLastRow() - 1, 1).getValues().filter(r => String(r[0]) === acao).length;
+}
+
+function taxaPorFormato_(leads) {
+  const out = [];
+  ['texto', 'html'].forEach(f => {
+    const env = leads.filter(l => l.formato === f);
+    if (!env.length) return;
+    const resp = env.filter(l => /respondeu|nao contatar/.test(norm_(l.status))).length;
+    out.push(f + ': ' + resp + '/' + env.length + ' responderam (' + Math.round(100 * resp / env.length) + '%)');
+  });
+  return 'Teste A/B: ' + (out.join(' · ') || 'sem dados ainda');
 }
 
 // ===================== UTILITÁRIOS =====================
