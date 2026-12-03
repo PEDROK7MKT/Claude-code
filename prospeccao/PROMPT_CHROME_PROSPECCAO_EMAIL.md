@@ -22,7 +22,7 @@ Site: https://www.pk7.com.br · WhatsApp: (62) 99368-4568 · Oferta: diagnóstic
 
 == ALVO ==
 CIDADES: Goiânia e Aparecida de Goiânia
-SEGMENTOS (nesta ordem): clínicas odontológicas; clínicas de estética; imobiliárias; escolas de idiomas e cursos profissionalizantes
+SEGMENTOS (nesta ordem): clínicas odontológicas; clínicas de estética; escolas de idiomas e cursos profissionalizantes
 Perfil ideal: empresa local, de pequeno a médio porte, que vende por conversa (WhatsApp, telefone, agendamento) e tem site próprio.
 NÃO prospectar: agências e profissionais de marketing (concorrentes); franquias e redes nacionais;
 órgãos públicos; hospitais grandes; empresas sem site; quem já for cliente da PK7.

@@ -33,6 +33,8 @@ const BUSCAS_SEM_SITE = [                    // usadas só pela descoberta via P
   'clínica de estética', 'estúdio de beleza', 'dedetizadora', 'empresa de limpeza', 'pet shop', 'clínica veterinária'];
 const CIDADES = ['Goiânia', 'Aparecida de Goiânia'];
 const ABA_LOG = 'Motor log';
+// Público que a PK7 NÃO atende (decisão do Pedro, 03/12): setor imobiliário e consórcio.
+const FORA_DO_PERFIL = /imobili|imove|imovei|corretor|corretora de imo|aluguel de imo|administradora de imo|loteament|incorporador|lancamento imobili|consorcio/;
 const ABA_SEM_SITE = 'Sem site';
 
 // ===================== MENU E INSTALAÇÃO =====================
@@ -120,6 +122,9 @@ function enviarProximo_(manual) {
   if (enviadosHoje >= limite) return null;
 
   const leads = lerLeads_();
+  leads.forEach(l => {   // tira do fluxo quem é do setor imobiliário/consórcio
+    if (FORA_DO_PERFIL.test(norm_(l.segmento + ' ' + l.empresa)) && !/nao contatar/.test(norm_(l.status))) l.set('status', 'não contatar (fora do perfil)');
+  });
   const bloqueados = new Set(leads.filter(l => /nao contatar|respondeu-nao|bounce/.test(norm_(l.status))).map(l => l.email).filter(Boolean));
 
   // 1) acompanhamentos vencidos têm prioridade
