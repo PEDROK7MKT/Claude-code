@@ -227,7 +227,8 @@ GUIDES = [("/onde-ficar-em-barreiras/", "Onde ficar em Barreiras"),
           ("/hospedagem-bahia-farm-show/", "Hospedagem Bahia Farm Show"),
           ("/hotel-para-empresas/", "Hotel para empresas"),
           ("/rio-de-ondas-e-cachoeiras/", "Rio de Ondas e cachoeiras"),
-          ("/eventos-em-barreiras-2027/", "Eventos em Barreiras 2027")]
+          ("/eventos-em-barreiras-2027/", "Eventos em Barreiras 2027"),
+          ("/o-que-fazer-em-barreiras/", "O que fazer em Barreiras")]
 
 NAV = [("/", "Início"), ("/o-hotel/", "O Hotel"), ("/acomodacoes/", "Acomodações"),
        ("/servicos/", "Serviços"), ("/galeriadefotos/", "Fotos"),
@@ -1067,6 +1068,70 @@ def eventos():
                 body, ld=[crumbs_schema(trail), faq_schema(faq)])
 
 
+def o_que_fazer():
+    trail = [("/", "Início"), ("/o-que-fazer-em-barreiras/", "O que fazer em Barreiras")]
+    groups = [
+        ("Restaurantes para jantar", "bell", [
+            ("Casa Marina", "Cozinha contemporânea e brasileira", "Rua Capitão Manoel Miranda"),
+            ("Big Point", "Pizzaria com forno a lenha (tem bode assado); boa para grupos e crianças", "Rua Dr. Abílio Farias, 701 – Centro"),
+            ("Balalaika Center", "Pizza e cozinha europeia, clima familiar", "Rua Nunes, 130 – São Pedro"),
+            ("Berra Bode", "Churrasco e espeto de bode, espaço rústico com parquinho e música ao vivo", "Rua Pedro Rêgo, 7 – São Luiz"),
+            ("Cais & Porto", "Pizza, pub e cozinha brasileira com vista para o rio e samba ao vivo", "Rua Presidente Vargas, 15"),
+            ("Pizzaria JGL", "Pizzaria no Centro Histórico", "Praça Landulfo Alves – Centro Histórico"),
+        ]),
+        ("Lanches, cafés e sobremesas", "coffee", [
+            ("Tapiocaria Sabor da Terra", "Tapioca, cuscuz e comida nordestina", "Rua São Sebastião, 60 – Vila Clementino"),
+            ("Sorveteria Zorzo", "Sorvete, açaí, café e espaço para crianças", "Rua Professora Guiomar Porto, 101 – Centro"),
+            ("Padaria Italiana", "Padaria, café e almoço self-service", "Rua Severino Vieira, 137 – Centro"),
+            ("Original Burger", "Hambúrguer e milkshake, no mesmo bairro do hotel", "Av. Antônio Carlos Magalhães, 1370 – Vila Brasil"),
+        ]),
+        ("Passeios em família", "star", [
+            ("Centro Histórico e Praça Landulfo Alves", "Casarões do início do século XX e o antigo Mercado Caparrosa, de 1920", "Centro"),
+            ("Catedral São João Batista", "Igreja do padroeiro, inaugurada em 1925, no centro da cidade", "Centro"),
+            ("Museu Municipal Napoleão de Mattos Macêdo", "Casarão com urnas funerárias e achados arqueológicos da região", "Rua Barão de Cotegipe – Centro"),
+            ("Praça Castro Alves e Praça das Corujas", "Praças movimentadas para passear com as crianças no fim da tarde", "Centro"),
+            ("Santuário N. Sra. do Perpétuo Socorro", "Um dos templos mais bem avaliados da cidade", "Barreiras"),
+            ("Parque Multiuso Dom Ricardo Weberberger", "Área aberta para caminhar e brincar", "Barreiras"),
+            ("Sesc Barreiras", "Lazer, cultura e esporte", "Barreiras"),
+            ("Feira Permanente de Barreiras", "Feira popular com produtos regionais", "Barreiras"),
+        ]),
+    ]
+    sections = []
+    for i, (title, ic, items) in enumerate(groups):
+        cards = "".join(f'<div class="feature">{icon(ic, 26)}<h3>{escape(n)}</h3><p>{escape(d)}</p><p class="note mt">{escape(a)}</p></div>' for n, d, a in items)
+        alt = " section-alt" if i % 2 else ""
+        sections.append(f'<section class="section{alt}"><div class="wrap"><div class="section-head"><h2>{title}</h2></div><div class="features">{cards}</div></div></section>')
+    faq = [
+        ("Onde jantar em Barreiras?",
+         "Algumas opções bem avaliadas: Casa Marina (cozinha contemporânea), Big Point e Balalaika Center (pizza), Berra Bode (churrasco e bode) e Cais & Porto, com vista para o rio. Confira horários antes de ir."),
+        ("O que fazer com crianças em Barreiras?",
+         "Passear pelas praças Castro Alves e das Corujas, conhecer o Centro Histórico e o Museu Municipal, aproveitar o Sesc e o Parque Multiuso e, nos fins de semana, o Rio de Ondas."),
+        ("Onde tomar café ou lanchar em Barreiras?",
+         "Tapiocaria Sabor da Terra, Padaria Italiana, Sorveteria Zorzo e Original Burger, que fica no mesmo bairro do Hotel Bougainville."),
+    ]
+    body = page_hero(trail, "Guia da cidade", "O que fazer em Barreiras",
+                     "Restaurantes, lanches e passeios em família na cidade, para aproveitar a estadia além do trabalho.") + "".join(sections) + f"""
+<section class="section"><div class="wrap split">
+<div>
+<h2>Natureza perto da cidade</h2>
+<p>O Rio de Ondas fica a cerca de 6 km do centro, e as cachoeiras do Acaba-Vida e do Redondo rendem um passeio de dia inteiro. Veja o <a href="/rio-de-ondas-e-cachoeiras/">guia do Rio de Ondas e das cachoeiras</a> e o <a href="/eventos-em-barreiras-2027/">calendário de eventos 2027</a>.</p>
+<p class="note">Lugares selecionados a partir do <a href="https://turismo.barreiras.ba.gov.br/onde-ficar-e-comer/bares-restaurantes-e-lanchonete/" rel="noopener" target="_blank">cadastro de turismo da Prefeitura de Barreiras</a>, do <a href="{SRC_GUIA}" rel="noopener" target="_blank">guia bahia.ws</a> e de avaliações públicas recentes (2026). Horários e funcionamento podem mudar: confirme antes de ir.</p>
+</div>
+<div>
+<h2>Fique perto de tudo</h2>
+<p>O Hotel Bougainville fica na Av. Clériston Andrade, perto do centro, com estacionamento grátis para você sair e voltar quando quiser. A recepção 24h dá dicas da cidade.</p>
+{guide_cta("Olá! Vou visitar Barreiras e quero consultar hospedagem no Hotel Bougainville.")}
+</div>
+</div></section>
+<section class="section section-alt"><div class="wrap">
+<div class="section-head"><h2>Perguntas frequentes</h2></div>
+{faq_html(faq)}
+</div></section>"""
+    return page("/o-que-fazer-em-barreiras/", "O que fazer em Barreiras-BA: restaurantes e passeios | Bougainville",
+                "Guia de Barreiras-BA: onde jantar, lanchar e passear com a família — restaurantes, sorveterias, praças, museu, Centro Histórico e Rio de Ondas.",
+                body, ld=[crumbs_schema(trail), faq_schema(faq)])
+
+
 def english():
     faq = [
         ("Where is Hotel Bougainville?",
@@ -1201,6 +1266,7 @@ Todos com: {", ".join(ROOM_AMENITIES)}.
 - [Hotel para empresas]({H['url']}/hotel-para-empresas/)
 - [Rio de Ondas e cachoeiras]({H['url']}/rio-de-ondas-e-cachoeiras/)
 - [Eventos em Barreiras 2027]({H['url']}/eventos-em-barreiras-2027/)
+- [O que fazer em Barreiras: restaurantes e passeios]({H['url']}/o-que-fazer-em-barreiras/)
 - [English]({H['url']}/en/)
 """, encoding="utf-8")
 
@@ -1209,7 +1275,7 @@ Todos com: {", ".join(ROOM_AMENITIES)}.
 
 def main():
     paths = [home(), o_hotel(), acomodacoes(), servicos(), galeria(), perguntas(), contato(),
-             onde_ficar(), farm_show(), empresas(), cachoeiras(), eventos()]
+             onde_ficar(), farm_show(), empresas(), cachoeiras(), eventos(), o_que_fazer()]
     avaliar()
     paths.append(english())
     not_found()
