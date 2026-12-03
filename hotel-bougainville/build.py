@@ -901,7 +901,7 @@ def farm_show():
 <section class="section"><div class="wrap split">
 <div>
 <h2>Reserve antes que a região lote</h2>
-<p>A Bahia Farm Show 2027 acontece de <strong>7 a 12 de junho de 2027</strong>, em Luís Eduardo Magalhães, a cerca de 90 km de Barreiras pela BR-242 (pouco mais de 1 hora de carro). Em edições anteriores, os hotéis da região ficaram lotados dias antes do início da feira, e os voos para Barreiras também esgotaram.</p>
+<p>A Bahia Farm Show 2027 acontece de <strong>7 a 12 de junho de 2027</strong>, em Luís Eduardo Magalhães, a cerca de 90 km de Barreiras pela BR-242 (pouco mais de 1 hora de carro). A edição de 2026 bateu recorde, com mais de 172 mil visitantes e mais de 550 expositores. Em edições anteriores, os hotéis da região ficaram lotados dias antes do início da feira, e os voos para Barreiras também esgotaram.</p>
 <p>O Hotel Bougainville fica em Barreiras, com fácil acesso à rodovia e estacionamento gratuito para quem vai e volta da feira todos os dias.</p>
 <ul class="checks"><li>Café da manhã incluso, servido cedo</li><li>Estacionamento gratuito</li><li>Recepção 24 horas para chegadas e saídas fora de hora</li><li>Apartamentos para equipes: duplos, triplos e quádruplos</li><li>Reservas de grupos e empresas expositoras</li></ul>
 {guide_cta("Olá! Quero reservar hospedagem para a Bahia Farm Show 2027 (7 a 12 de junho).", "Pré-reservar pelo WhatsApp")}
@@ -912,7 +912,7 @@ def farm_show():
 <section class="section section-alt"><div class="wrap">
 <div class="section-head"><h2>Dúvidas sobre a hospedagem na feira</h2></div>
 {faq_html(faq)}
-<p class="note mt">Datas da feira: <a href="https://revistaoeste.com/agronegocio/bahia-farm-show-bate-recorde-de-publico-e-confirma-edicao-de-2027/" rel="noopener" target="_blank">Revista Oeste</a>. Lotação em anos anteriores: <a href="https://www.bnews.com.br/noticias/bnews-agro/bahia-farm-show-2023-hoteis-registram-lotacao-maxima-ha-quatro-dias-do-inicio-do-evento.html" rel="noopener" target="_blank">BNews</a>.</p>
+<p class="note mt">Datas da feira e público de 2026: <a href="https://revistaoeste.com/agronegocio/bahia-farm-show-bate-recorde-de-publico-e-confirma-edicao-de-2027/" rel="noopener" target="_blank">Revista Oeste</a> e <a href="https://www.canalrural.com.br/nacional/bahia/bahia-farm-show-encerra-20a-edicao-com-recorde-de-172-mil-visitantes/" rel="noopener" target="_blank">Canal Rural</a>. Lotação em anos anteriores: <a href="https://www.bnews.com.br/noticias/bnews-agro/bahia-farm-show-2023-hoteis-registram-lotacao-maxima-ha-quatro-dias-do-inicio-do-evento.html" rel="noopener" target="_blank">BNews</a>.</p>
 </div></section>"""
     return page("/hospedagem-bahia-farm-show/", "Hotel para a Bahia Farm Show 2027 em Barreiras | Hotel Bougainville",
                 "Hospedagem para a Bahia Farm Show 2027 (7 a 12 de junho): apartamentos para equipes, café incluso e estacionamento grátis em Barreiras-BA. Pré-reserve.",

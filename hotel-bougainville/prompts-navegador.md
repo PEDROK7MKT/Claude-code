@@ -96,3 +96,56 @@ Depois me diga se ficou "Enabled".
 Depois que estiver ligado: avisar o Claude Code para mudar `ANALYTICS = True` no
 `build.py` e publicar o site de novo (1 minuto). A partir daí o relatório mensal passa a
 trazer visitas, páginas mais vistas e de onde vieram (Google, posts, WhatsApp).
+
+## 10. Google Search Console — cadastrar o site (verificação pelo DNS)
+```
+1) Abra search.google.com/search-console (conta hotelbougainville2@gmail.com) > Adicionar
+   propriedade > tipo "Domínio" > digite hotelbougainvillebarreiras.com.br > Continuar.
+   Copie o registro TXT que o Google mostrar (começa com "google-site-verification=").
+2) Em outra aba, abra registro.br > domínio hotelbougainvillebarreiras.com.br > DNS >
+   Editar zona. ADICIONE uma nova entrada: tipo TXT, nome em branco (@), valor = o texto
+   copiado. NÃO altere nem apague nenhuma outra entrada (A, CNAME, MX, TXT do SPF).
+   Me mostre a tela antes de salvar.
+3) Volte ao Search Console e clique em "Verificar" (se falhar, espere 30 minutos e tente de novo).
+4) Depois de verificado: menu "Sitemaps" > envie
+   https://hotelbougainvillebarreiras.com.br/sitemap.xml
+Relatório: verificado ou não, e o status do sitemap.
+```
+
+## 11. Bing Webmaster Tools — importar do Google (depois do prompt 10)
+```
+Abra bing.com/webmasters, entre com a conta Google hotelbougainville2@gmail.com e escolha
+"Importar do Google Search Console". Autorize e importe hotelbougainvillebarreiras.com.br.
+Confirme que o sitemap https://hotelbougainvillebarreiras.com.br/sitemap.xml aparece.
+Me diga se ficou verificado.
+```
+Por que importa: o ChatGPT e o Copilot usam o Bing para pesquisar na internet. Estar bem no
+Bing aumenta a chance de o hotel ser recomendado por assistentes de IA.
+
+## 12. Bing Places — perfil do hotel no mapa do Bing
+```
+Abra bingplaces.com, entre com a conta Google hotelbougainville2@gmail.com e escolha
+"Importar do Perfil da Empresa no Google". Selecione Hotel Bougainville (Barreiras-BA) e
+importe. Confira: nome Hotel Bougainville, endereço Av. Clériston Andrade, 1521, Barreiras-BA,
+47801-250, telefone (77) 99944-3086, site https://hotelbougainvillebarreiras.com.br/.
+Se aparecer um perfil duplicado do hotel, me avise antes de mexer. Relatório no final.
+```
+
+## 13. Apple Business Connect — perfil no Mapas da Apple (iPhone)
+```
+Abra businessconnect.apple.com e entre com um Apple ID do hotel (se não houver, pare e me avise).
+Procure "Hotel Bougainville" em Barreiras-BA. Se o lugar existir, clique em "Reivindicar";
+se não existir, crie com: nome Hotel Bougainville, categoria Hotel, endereço Av. Clériston
+Andrade, 1521, Vila Brasil, Barreiras-BA, 47801-250, telefone (77) 99944-3086, site
+https://hotelbougainvillebarreiras.com.br/, aberto 24 horas.
+Logo: foto-perfil-roxa.png · Capa: foto-capa-google.jpg.
+A Apple pede verificação (ligação ou documento da empresa): me diga qual opção apareceu
+e pare antes de enviar documentos.
+```
+
+## 14. TripAdvisor — assumir o perfil do hotel
+```
+Abra tripadvisor.com.br/Owners e procure "Hotel Bougainville Barreiras".
+Clique em "Reivindicar seu perfil" e siga até a etapa de verificação (ligação, cartão ou
+e-mail). Pare na verificação e me diga qual opção apareceu. Não pague nenhum plano.
+```
