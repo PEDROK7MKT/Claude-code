@@ -30,6 +30,8 @@ Qualquer dúvida, estou à disposição!
 ## 2. Mensalidade (seu Ari, no privado)
 ```
 Olá, seu Ari! Tudo bem?
+O relatório de atividades de novembro já está disponível no grupo do hotel, com tudo o que foi entregue no mês.
+
 Segue a mensalidade referente ao 2º mês de gestão do Hotel Bougainville:
 • Mensalidade: R$ 810,00
 • Chave PIX: [SUA CHAVE]
