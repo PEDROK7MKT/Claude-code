@@ -816,6 +816,10 @@ def onde_ficar():
          "Para cachoeiras e passeios ao ar livre, a melhor época é a seca, de maio a setembro. De novembro a março chove mais."),
         ("Quanto tempo do aeroporto até o Hotel Bougainville?",
          "O hotel fica a cerca de 10 km do Aeroporto de Barreiras (BRA), um trajeto curto de carro, táxi ou aplicativo."),
+        ("Qual a distância de Barreiras para Salvador, Brasília e Luís Eduardo Magalhães?",
+         "Por estrada, Barreiras fica a cerca de 850 km de Salvador (BR-242), a cerca de 620 km de Brasília (BR-020) e a cerca de 90 km de Luís Eduardo Magalhães."),
+        ("Como chegar de ônibus a Barreiras?",
+         "Os ônibus chegam ao Terminal Rodoviário de Barreiras, no bairro Vila Rica, com acesso pela BR-020. Do terminal ao Hotel Bougainville é uma corrida curta de táxi ou aplicativo."),
         ("O Hotel Bougainville tem café da manhã e estacionamento?",
          "Sim. O café da manhã está incluso na diária e o estacionamento é gratuito para hóspedes."),
     ]
@@ -857,8 +861,10 @@ def onde_ficar():
 <section class="section section-alt"><div class="wrap split">
 <div>
 <h2>Como chegar</h2>
-<p><strong>De avião:</strong> o Aeroporto de Barreiras (BRA) fica a cerca de 10 km do Hotel Bougainville.</p>
-<p><strong>De carro:</strong> Barreiras é cortada pela BR-242. O hotel fica na {H['street']}, na saída para Salvador.</p>
+<p><strong>De avião:</strong> o Aeroporto de Barreiras (BRA) fica a cerca de 10 km do Hotel Bougainville, um trajeto curto de táxi ou aplicativo. A oferta de voos regulares é pequena (hoje concentrada na Azul): confira rotas e horários com a companhia antes de comprar.</p>
+<p><strong>De ônibus:</strong> o Terminal Rodoviário de Barreiras fica no bairro Vila Rica, com acesso pela BR-020. De lá, o hotel fica a uma corrida curta de táxi ou aplicativo.</p>
+<p><strong>De carro:</strong> Barreiras é cortada pela BR-242. São cerca de 850 km desde Salvador (pela BR-242), cerca de 620 km desde Brasília (pela BR-020) e cerca de 90 km desde Luís Eduardo Magalhães. O hotel fica na {H['street']}, na saída para Salvador, com estacionamento grátis.</p>
+<p><strong>Chegando de madrugada?</strong> A recepção funciona 24 horas.</p>
 {distances_html()}
 <p class="mt"><a class="btn btn-primary" href="{MAPS_DIR}" rel="noopener" target="_blank">Traçar rota até o hotel</a></p>
 </div>
@@ -895,7 +901,7 @@ def farm_show():
 <section class="section"><div class="wrap split">
 <div>
 <h2>Reserve antes que a região lote</h2>
-<p>A Bahia Farm Show 2027 acontece de <strong>7 a 12 de junho de 2027</strong>, em Luís Eduardo Magalhães. Em edições anteriores, os hotéis da região ficaram lotados dias antes do início da feira, e os voos para Barreiras também esgotaram.</p>
+<p>A Bahia Farm Show 2027 acontece de <strong>7 a 12 de junho de 2027</strong>, em Luís Eduardo Magalhães, a cerca de 90 km de Barreiras pela BR-242 (pouco mais de 1 hora de carro). Em edições anteriores, os hotéis da região ficaram lotados dias antes do início da feira, e os voos para Barreiras também esgotaram.</p>
 <p>O Hotel Bougainville fica em Barreiras, com fácil acesso à rodovia e estacionamento gratuito para quem vai e volta da feira todos os dias.</p>
 <ul class="checks"><li>Café da manhã incluso, servido cedo</li><li>Estacionamento gratuito</li><li>Recepção 24 horas para chegadas e saídas fora de hora</li><li>Apartamentos para equipes: duplos, triplos e quádruplos</li><li>Reservas de grupos e empresas expositoras</li></ul>
 {guide_cta("Olá! Quero reservar hospedagem para a Bahia Farm Show 2027 (7 a 12 de junho).", "Pré-reservar pelo WhatsApp")}
