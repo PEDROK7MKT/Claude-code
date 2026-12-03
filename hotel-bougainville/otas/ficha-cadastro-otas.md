@@ -62,7 +62,7 @@ Cofre? ⚠️ · Acessibilidade? ⚠️ · **Não:** piscina, academia, restaura
 ## 5. Localização (pontos de interesse)
 - Centro de Barreiras: cerca de 1,5 km
 - Aeroporto de Barreiras (BRA): cerca de 10 km
-- Rio de Ondas: cerca de 13 km
+- Rio de Ondas: cerca de 6 km do centro (fonte: bahia.ws)
 
 ## 6. Descrições
 

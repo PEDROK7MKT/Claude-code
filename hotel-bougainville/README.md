@@ -138,7 +138,7 @@ O domínio pertence à empresa, mas quem tem o login e administra é o dev.
 | Facebook | https://www.facebook.com/hotelbougainvillebarreiras/ |
 | Instagram | https://www.instagram.com/hotelbougainville/ |
 | Check-in / Check-out | 13h / 11h (confirmado pelo hotel) |
-| Distâncias | Centro ~1,4 km · Aeroporto de Barreiras (BRA) ~10 km · Rio de Ondas ~13 km |
+| Distâncias | Centro ~1,4 km · Aeroporto de Barreiras (BRA) ~10 km · Rio de Ondas ~6 km do centro (bahia.ws; o site antigo dizia 13 km) |
 
 Telefones antigos que aparecem em cadastros de CNPJ: (77) 3611-5698 e
 (77) 3611-7799 — provavelmente desatualizados.

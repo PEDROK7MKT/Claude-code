@@ -65,7 +65,7 @@ WA_LINK = f"https://wa.me/{H['whatsapp_num']}?text=" + "Ol%C3%A1!%20Gostaria%20d
 DISTANCES = [
     ("Centro de Barreiras", "cerca de 1,5 km"),
     ("Aeroporto de Barreiras (BRA)", "cerca de 10 km"),
-    ("Rio de Ondas", "cerca de 13 km"),
+    ("Rio de Ondas (a partir do centro)", "cerca de 6 km"),
 ]
 
 ROOMS = [
@@ -225,7 +225,9 @@ GALLERY = [
 
 GUIDES = [("/onde-ficar-em-barreiras/", "Onde ficar em Barreiras"),
           ("/hospedagem-bahia-farm-show/", "Hospedagem Bahia Farm Show"),
-          ("/hotel-para-empresas/", "Hotel para empresas")]
+          ("/hotel-para-empresas/", "Hotel para empresas"),
+          ("/rio-de-ondas-e-cachoeiras/", "Rio de Ondas e cachoeiras"),
+          ("/eventos-em-barreiras-2027/", "Eventos em Barreiras 2027")]
 
 NAV = [("/", "Início"), ("/o-hotel/", "O Hotel"), ("/acomodacoes/", "Acomodações"),
        ("/servicos/", "Serviços"), ("/galeriadefotos/", "Fotos"),
@@ -420,7 +422,7 @@ def footer():
     </div>
     <div class="footer-bottom">
       <span>© {date.today().year} {H['legal_name']} · CNPJ {H['cnpj']}</span>
-      <span>Hotel em Barreiras, Oeste da Bahia</span>
+      <span>Hotel em Barreiras, Oeste da Bahia · <a href="/en/" hreflang="en" lang="en">English</a></span>
     </div>
   </div>
 </footer>
@@ -432,20 +434,26 @@ def footer():
 </nav>"""
 
 
-def page(path, title, desc, body, ld=(), og_image="og-hotel-bougainville.jpg", preload=None, robots="index, follow, max-image-preview:large"):
+def page(path, title, desc, body, ld=(), og_image="og-hotel-bougainville.jpg", preload=None, robots="index, follow, max-image-preview:large", lang="pt-BR"):
     canonical = H["url"] + path
+    alternates = ""
+    if path in ("/", "/en/"):
+        alternates = (f'<link rel="alternate" hreflang="pt-BR" href="{H['url']}/">\n'
+                      f'<link rel="alternate" hreflang="en" href="{H['url']}/en/">\n'
+                      f'<link rel="alternate" hreflang="x-default" href="{H['url']}/">')
     og = f"{H['url']}/assets/img/{og_image}"
     lds = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>' for x in ld)
     pre = f'<link rel="preload" as="image" href="{preload[0]}" imagesrcset="{preload[1]}" imagesizes="100vw" fetchpriority="high">' if preload else ""
     current = path if path in dict(NAV) else ""
     html = f"""<!doctype html>
-<html lang="pt-BR">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{canonical}">
+{alternates}
 <meta name="robots" content="{robots}">
 <meta name="theme-color" content="#34204f">
 <meta name="geo.region" content="BR-BA">
@@ -453,7 +461,7 @@ def page(path, title, desc, body, ld=(), og_image="og-hotel-bougainville.jpg", p
 <meta name="geo.position" content="{H['lat']};{H['lng']}">
 <meta name="ICBM" content="{H['lat']}, {H['lng']}">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
+<meta property="og:locale" content="{lang.replace('-', '_')}">
 <meta property="og:site_name" content="Hotel Bougainville">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
@@ -831,7 +839,7 @@ def onde_ficar():
 <div>
 <h2>O que fazer em Barreiras</h2>
 <ul class="checks">
-<li><strong>Rio de Ondas</strong>, a cerca de 13 km do hotel, um dos passeios mais procurados da região</li>
+<li><strong>Rio de Ondas</strong>, a cerca de 6 km do centro: águas claras, corredeiras, boia cross e o Balneário Três Bocas</li>
 <li><strong>Cachoeiras</strong> como Acaba-Vida, Redondo e Três Bocas</li>
 <li><strong>Serra do Mimo</strong> e mirantes com vista da cidade</li>
 <li><strong>Carnaval Barreiras Folia</strong>, <strong>São João</strong> (segunda quinzena de junho) e o <strong>aniversário da cidade</strong> em 26 de maio</li>
@@ -950,6 +958,166 @@ def avaliar():
                 body, robots="noindex, follow")
 
 
+SRC_BAHIAWS = "https://www.bahia.ws/en/rio-de-ondas-acaba-vida-and-redondo-waterfalls-in-barreiras-bahia/"
+SRC_GUIA = "https://bahia.ws/en/guia-turismo-de-barreiras-na-bahia/"
+
+
+def cachoeiras():
+    trail = [("/", "Início"), ("/rio-de-ondas-e-cachoeiras/", "Rio de Ondas e cachoeiras")]
+    faq = [
+        ("Qual a distância do Rio de Ondas até o centro de Barreiras?",
+         "O Rio de Ondas fica a cerca de 6 km do centro de Barreiras, perto da rodovia BR-020/242."),
+        ("O que dá para fazer no Rio de Ondas?",
+         "Banho em águas claras, boia cross nas corredeiras, canoagem e os bares e quiosques das margens, como no Balneário Três Bocas. Fins de semana e feriados são os dias mais cheios."),
+        ("Onde fica a Cachoeira do Acaba-Vida?",
+         "Fora da cidade, a mais de 50 km de Barreiras, com acesso pela BR-020 e pela BA-459 e trecho final em estrada de terra. A queda tem cerca de 36 metros."),
+        ("Precisa de carro especial para ir às cachoeiras?",
+         "Para o Acaba-Vida e o Redondo, os guias recomendam veículo alto ou a companhia de um guia local, por causa da estrada de terra."),
+        ("Qual a melhor época para as cachoeiras?",
+         "De maio a setembro, na estação seca, quando trilhas e estradas de terra estão em melhores condições. Evite os poços depois de chuvas fortes."),
+    ]
+    body = page_hero(trail, "Guia de passeios", "Rio de Ondas e cachoeiras de Barreiras",
+                     "Os passeios de natureza mais procurados de Barreiras, com distância, acesso e a melhor época para ir.") + f"""
+<section class="section"><div class="wrap split">
+<div>
+<h2>Rio de Ondas</h2>
+<p>O Rio de Ondas é o passeio mais fácil a partir do hotel: fica a <strong>cerca de 6 km do centro de Barreiras</strong>. Tem águas claras e corredeiras para banho, <strong>boia cross</strong> e canoagem, com bares, restaurantes e quiosques nas margens.</p>
+<p>O <strong>Balneário Três Bocas</strong>, no encontro dos rios, é um dos pontos mais conhecidos e recebe até um circuito do Carnaval da cidade. Nos fins de semana e feriados o rio fica cheio: para curtir com mais calma, vá durante a semana ou cedo.</p>
+</div>
+{img("estar-corredor-vista", "Vista de Barreiras a partir do Hotel Bougainville", "(min-width: 880px) 50vw, 100vw")}
+</div></section>
+
+<section class="section section-alt"><div class="wrap">
+<div class="section-head"><h2>Cachoeiras da região</h2><p class="lead">Passeios de dia inteiro, fora da cidade, com trecho em estrada de terra.</p></div>
+<div class="features">
+<div class="feature">{icon('pin', 28)}<h3>Cachoeira do Acaba-Vida</h3><p>Queda livre de cerca de 36 m e poço raso na base, bom para banho. Fica a mais de 50 km de Barreiras, pela BR-020 e BA-459, com trecho final de terra.</p></div>
+<div class="feature">{icon('pin', 28)}<h3>Cachoeira do Redondo</h3><p>Poço natural de cerca de 3 m de profundidade, bom para banho e snorkel, a cerca de 20 a 25 km do Acaba-Vida por estrada de terra. É reserva particular (RPPN) desde 2021.</p></div>
+<div class="feature">{icon('star', 28)}<h3>Mirante da Serra do Mimo</h3><p>Vista panorâmica da cidade e do vale; o fim de tarde é o melhor horário.</p></div>
+<div class="feature">{icon('clock', 28)}<h3>No centro</h3><p>Centro antigo com casarões, Igreja de Santa Terezinha, Museu Municipal e o Mercado Municipal, com carne de sol, queijos e cachaça artesanal.</p></div>
+</div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+<div>
+<h2>Dicas para o passeio</h2>
+<ul class="checks">
+<li>Vá de <strong>maio a setembro</strong>, na estação seca</li>
+<li>Para o Acaba-Vida e o Redondo, prefira <strong>veículo alto</strong> ou um <strong>guia local</strong></li>
+<li>Evite os poços depois de chuvas fortes</li>
+<li>Leve calçado antiderrapante, protetor solar, água e lanche</li>
+<li>Combine as duas cachoeiras no mesmo dia e saia cedo</li>
+</ul>
+<p class="note">Fontes: <a href="{SRC_BAHIAWS}" rel="noopener" target="_blank">bahia.ws – Rio de Ondas e cachoeiras</a>, <a href="{SRC_GUIA}" rel="noopener" target="_blank">bahia.ws – Guia de Barreiras</a>. Distâncias aproximadas: confira a rota no mapa antes de sair.</p>
+</div>
+<div>
+<h2>Volte para descansar no hotel</h2>
+<p>Depois do passeio, o Hotel Bougainville tem estacionamento grátis, ar-condicionado em todos os apartamentos e café da manhã incluso para começar o dia seguinte com energia.</p>
+{guide_cta("Olá! Vou conhecer o Rio de Ondas e as cachoeiras e quero consultar hospedagem no Hotel Bougainville.")}
+</div>
+</div></section>
+
+<section class="section section-alt"><div class="wrap">
+<div class="section-head"><h2>Perguntas frequentes</h2></div>
+{faq_html(faq)}
+</div></section>"""
+    return page("/rio-de-ondas-e-cachoeiras/", "Rio de Ondas e cachoeiras de Barreiras: guia | Hotel Bougainville",
+                "Guia do Rio de Ondas, Cachoeira do Acaba-Vida, Cachoeira do Redondo e Serra do Mimo, em Barreiras-BA: distâncias, acesso e melhor época.",
+                body, ld=[crumbs_schema(trail), faq_schema(faq)])
+
+
+def eventos():
+    trail = [("/", "Início"), ("/eventos-em-barreiras-2027/", "Eventos em Barreiras 2027")]
+    rows = [
+        ("Carnaval Barreiras Folia", "Carnaval 2027 (terça-feira de Carnaval em 9 de fevereiro); datas da festa a anunciar", "Um dos maiores carnavais do interior da Bahia: 405 mil pessoas em 2026", "https://www.bahianoticias.com.br/municipios/noticia/49501-carnaval-de-barreiras-reuniu-405-mil-pessoas-e-movimentou-r-1215-milhoes-diz-prefeitura"),
+        ("Aniversário de Barreiras", "26 de maio (136 anos em 2027)", "Programação ao longo de maio; em 2026 teve encontro de motociclistas e exposição de carros antigos", "https://www.bahianoticias.com.br/municipios/noticia/50994-barreiras-faz-aniversario-de-135-anos-com-destaque-de-obras-nota-no-ips-brasil-e-investimentos"),
+        ("Bahia Farm Show", "7 a 12 de junho de 2027", "Grande feira do agronegócio, em Luís Eduardo Magalhães", "https://atarde.com.br/bahia-farm-show/bahia-farm-show-chega-ao-fim-com-recorde-publico-e-edicao-2027-confirmada-1392059"),
+        ("São João de Barreiras", "Segunda quinzena de junho (2025: 18 a 21/06); datas de 2027 a anunciar", "Arraiá da Capital do Oeste", "https://www.bahianoticias.com.br/municipios/noticia/45294-prefeitura-anuncia-sao-joao-de-barreiras-arraia-da-capital-do-oeste-ocorre-entre-18-a-21-de-junho"),
+        ("Festa de São João Batista (padroeiro)", "24 de junho", "Novena, quermesse, missa campal e procissão pelo Centro Histórico", "https://atarde.com.br/sao-joao/cultura-e-fe-marcam-o-sao-joao-na-regiao-oeste-1331874"),
+    ]
+    table = "<table class=\"events\"><thead><tr><th>Evento</th><th>Quando</th><th>O que é</th></tr></thead><tbody>" + "".join(
+        f'<tr><td><a href="{u}" rel="noopener" target="_blank">{escape(n)}</a></td><td>{escape(w)}</td><td>{escape(d)}</td></tr>' for n, w, d, u in rows) + "</tbody></table>"
+    faq = [
+        ("Quando é o Carnaval de Barreiras em 2027?",
+         "O Carnaval de 2027 tem a terça-feira de Carnaval em 9 de fevereiro. A prefeitura ainda não anunciou as datas do Barreiras Folia 2027; em 2026 a festa foi de sexta a terça."),
+        ("Quando é a Bahia Farm Show 2027?", "De 7 a 12 de junho de 2027."),
+        ("Quando é o aniversário de Barreiras?", "Em 26 de maio. Em 2027 a cidade completa 136 anos."),
+        ("Preciso reservar hotel com antecedência nos eventos?",
+         "Sim. No Carnaval, no São João e durante a Bahia Farm Show a procura por hospedagem na região é muito alta."),
+    ]
+    body = page_hero(trail, "Calendário", "Eventos em Barreiras em 2027",
+                     "As datas que mais movimentam a cidade e lotam os hotéis. Planeje a viagem e reserve com antecedência.") + f"""
+<section class="section"><div class="wrap">
+{table}
+<p class="note mt">Datas confirmadas nas fontes ligadas em cada evento; as marcadas "a anunciar" serão atualizadas quando a prefeitura divulgar.</p>
+</div></section>
+<section class="section section-alt"><div class="wrap split">
+<div>
+<h2>Hospede-se perto de tudo</h2>
+<p>O Hotel Bougainville fica na Av. Clériston Andrade, perto do centro, com estacionamento grátis, café da manhã incluso e recepção 24 horas — prático para quem vai e volta das festas e da feira.</p>
+{guide_cta("Olá! Quero reservar hospedagem para um evento em Barreiras em 2027. Datas: __ a __.")}
+</div>
+{img("sala-de-estar-02", "Sala de estar do Hotel Bougainville em Barreiras", "(min-width: 880px) 50vw, 100vw")}
+</div></section>
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>Perguntas frequentes</h2></div>
+{faq_html(faq)}
+</div></section>"""
+    return page("/eventos-em-barreiras-2027/", "Eventos em Barreiras em 2027: calendário | Hotel Bougainville",
+                "Calendário 2027 de Barreiras-BA: Carnaval Barreiras Folia, aniversário da cidade, Bahia Farm Show (7 a 12/06) e São João. Reserve sua hospedagem.",
+                body, ld=[crumbs_schema(trail), faq_schema(faq)])
+
+
+def english():
+    faq = [
+        ("Where is Hotel Bougainville?",
+         f"On {H['street']}, Barreiras, Bahia, Brazil (CEP {H['cep']}), about 1.5 km from the city center and about 10 km from Barreiras Airport (BRA)."),
+        ("Is breakfast included?",
+         "Yes. A buffet breakfast with breads, cakes, fruit, juices and regional hot dishes is included in the rate."),
+        ("What are the check-in and check-out times?",
+         f"Check-in from {H['checkin']} and check-out until {H['checkout']}. The front desk is open 24 hours."),
+        ("Is there parking?", "Yes, free on-site parking for guests."),
+        ("How do I book?",
+         f"Message the front desk on WhatsApp at +55 77 99944-3086 or call +55 77 3613-2429. Payment at the hotel by card, PIX or cash."),
+        ("Are pets allowed?", "No, pets are not allowed."),
+    ]
+    rooms = "".join(f"<li><strong>{en}</strong>: {beds}</li>" for en, beds in [
+        ("Standard Double", "1 double bed"), ("Standard Twin", "2 single beds"),
+        ("Standard Triple", "3 single beds"), ("Family Room", "1 double bed + 3 single beds")])
+    msg = "Hello! I would like to check availability at Hotel Bougainville. Dates: __ to __, guests: __."
+    body = f"""<section class="page-hero"><div class="wrap">
+<span class="eyebrow">Hotel in Barreiras · Bahia · Brazil</span>
+<h1>Hotel Bougainville, Barreiras</h1>
+<p class="lead">Renovated rooms, breakfast included, free parking and Wi-Fi, and a 24-hour front desk near the center of Barreiras, in western Bahia.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="{wa(msg)}" rel="noopener" target="_blank">{WA_SVG} Book on WhatsApp</a><a class="btn btn-ghost" href="tel:{H['phone_tel']}">Call +55 77 3613-2429</a></div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+<div>
+<h2>Your base in western Bahia</h2>
+<p>Barreiras is the main city of western Bahia and a hub of Brazilian agribusiness. Hotel Bougainville is a practical base for business trips, visits to the Bahia Farm Show in nearby Luís Eduardo Magalhães, and trips to Rio de Ondas and the region's waterfalls.</p>
+<h3>Rooms</h3>
+<ul class="checks">{rooms}</ul>
+<p class="muted">All rooms have air conditioning, a flat-screen TV, a minibar, a work desk, free Wi-Fi and a private bathroom. Non-smoking.</p>
+</div>
+{img("individual-cama-casal", "Standard double room at Hotel Bougainville in Barreiras", "(min-width: 880px) 50vw, 100vw")}
+</div></section>
+
+<section class="section section-alt"><div class="wrap">
+<div class="section-head"><h2>Amenities</h2></div>
+<ul class="checks two"><li>Breakfast included</li><li>Free parking</li><li>Free Wi-Fi</li><li>24-hour front desk</li><li>Elevator</li><li>Laundry service</li><li>Payment by card, PIX or cash</li><li>No pets</li></ul>
+<p class="mt"><strong>Address:</strong> {H['street']}, Vila Brasil, Barreiras – BA, {H['cep']}, Brazil · <a href="{MAPS_DIR}" rel="noopener" target="_blank">Directions</a></p>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>Frequently asked questions</h2></div>
+{faq_html(faq)}
+<p class="mt"><a href="/">Versão em português</a></p>
+</div></section>"""
+    return page("/en/", "Hotel Bougainville | Hotel in Barreiras, Bahia, Brazil",
+                "Hotel in Barreiras, Bahia: renovated rooms, breakfast included, free parking and Wi-Fi, 24-hour front desk. Book on WhatsApp +55 77 99944-3086.",
+                body, ld=[faq_schema(faq)], lang="en")
+
+
 def not_found():
     body = """<section class="section"><div class="wrap center">
 <span class="eyebrow">Erro 404</span><h1>Página não encontrada</h1>
@@ -1031,6 +1199,9 @@ Todos com: {", ".join(ROOM_AMENITIES)}.
 - [Onde ficar em Barreiras]({H['url']}/onde-ficar-em-barreiras/)
 - [Hospedagem para a Bahia Farm Show]({H['url']}/hospedagem-bahia-farm-show/)
 - [Hotel para empresas]({H['url']}/hotel-para-empresas/)
+- [Rio de Ondas e cachoeiras]({H['url']}/rio-de-ondas-e-cachoeiras/)
+- [Eventos em Barreiras 2027]({H['url']}/eventos-em-barreiras-2027/)
+- [English]({H['url']}/en/)
 """, encoding="utf-8")
 
     (OUT / "assets" / "logo.svg").write_text(LOGO_SVG.replace('width="38" height="38" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""), encoding="utf-8")
@@ -1038,8 +1209,9 @@ Todos com: {", ".join(ROOM_AMENITIES)}.
 
 def main():
     paths = [home(), o_hotel(), acomodacoes(), servicos(), galeria(), perguntas(), contato(),
-             onde_ficar(), farm_show(), empresas()]
+             onde_ficar(), farm_show(), empresas(), cachoeiras(), eventos()]
     avaliar()
+    paths.append(english())
     not_found()
     seo_files(paths)
     print(f"{len(paths)} páginas geradas em {OUT}")

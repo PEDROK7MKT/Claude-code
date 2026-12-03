@@ -338,3 +338,13 @@ ul { padding-left: 1.2em; }
 /* Check lists: block layout so inline formatting (bold, links) flows as text */
 .checks li { display: block; position: relative; padding-left: 1.85rem; }
 .checks li::before { position: absolute; left: 0; top: .2rem; margin-top: 0; }
+.events { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.events th { background: var(--plum); color: #fff; text-align: left; padding: .8rem 1rem; font-size: .92rem; }
+.events td { padding: .8rem 1rem; border-top: 1px solid var(--line); vertical-align: top; font-size: .95rem; }
+.events td:first-child a { font-weight: 600; }
+@media (max-width: 760px) {
+  .events thead { display: none; }
+  .events, .events tbody, .events tr, .events td { display: block; width: 100%; }
+  .events tr { border-top: 1px solid var(--line); padding: .6rem 0; }
+  .events td { border: 0; padding: .2rem 1rem; }
+}
