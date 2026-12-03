@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Painel Bougainville — protótipo</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url("../../site/assets/fonts/fraunces-latin.woff2") format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Inter"; src: url("../../site/assets/fonts/inter-latin.woff2") format("woff2"); font-weight: 400 700; }
+:root { --plum: #34204f; --violet: #6a3d9a; --rose: #efe7f7; --line: #e7e1ea; --muted: #6b6474; --ink: #1f1a26; --bg: #f7f5f9; --ok: #1f6b33; --okbg: #e5f4e4; --wa: #1f9d55; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Inter", sans-serif; color: var(--ink); background: var(--bg); font-size: 14px; }
+.app { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+aside { background: var(--plum); color: #fff; padding: 22px 16px; }
+.logo { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+.logo svg { width: 34px; height: 34px; }
+.logo b { font-family: "Fraunces", serif; font-size: 19px; letter-spacing: .04em; display: block; line-height: 1; }
+.logo small { font-size: 9px; letter-spacing: .25em; opacity: .75; }
+nav a { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.82); text-decoration: none; padding: 10px 12px; border-radius: 9px; margin-bottom: 4px; font-size: 14px; }
+nav a.on { background: rgba(255,255,255,.14); color: #fff; font-weight: 600; }
+nav .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.5); }
+nav a.on .dot { background: #f1c75b; }
+.who { position: absolute; bottom: 20px; left: 16px; font-size: 12px; opacity: .7; }
+main { padding: 22px 28px; position: relative; }
+.ribbon { display: inline-flex; align-items: center; gap: 8px; background: #f9eeda; color: #8a5a00; font-weight: 600; font-size: 12px; padding: 5px 12px; border-radius: 99px; }
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+h1 { font-family: "Fraunces", serif; font-weight: 600; color: var(--plum); font-size: 26px; margin: 6px 0 0; }
+.date { color: var(--muted); }
+.btn { border: 0; border-radius: 10px; padding: 10px 16px; font: 600 13px "Inter", sans-serif; cursor: pointer; }
+.btn-p { background: var(--violet); color: #fff; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.kpi { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.kpi span { color: var(--muted); font-size: 12px; }
+.kpi b { display: block; font-family: "Fraunces", serif; font-size: 28px; color: var(--violet); margin-top: 4px; }
+.kpi i { font-style: normal; font-size: 12px; color: var(--ok); }
+.cols { display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.card h2 { font-family: "Fraunces", serif; color: var(--plum); font-size: 17px; margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; }
+.card h2 small { font-family: "Inter", sans-serif; font-size: 12px; color: var(--muted); font-weight: 400; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+td { padding: 10px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+td small { display: block; color: var(--muted); font-size: 12px; }
+.tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--rose); color: var(--plum); }
+.wa { display: inline-flex; align-items: center; gap: 6px; background: var(--wa); color: #fff; border-radius: 9px; padding: 7px 11px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.sent { display: inline-flex; align-items: center; gap: 6px; background: var(--okbg); color: var(--ok); border-radius: 9px; padding: 7px 11px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.feed div { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.feed div:last-child { border: 0; }
+.stars { color: #e8a317; letter-spacing: 2px; }
+.bar { height: 10px; border-radius: 99px; background: var(--rose); overflow: hidden; margin: 6px 0 4px; }
+.bar i { display: block; height: 100%; background: var(--violet); width: 62%; }
+.muted { color: var(--muted); font-size: 12px; }
+.legal { margin-top: 14px; font-size: 11.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo">
+      <svg viewBox="13 17 269 265" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M91.1 275.4C86.1 271.9 73.6 250.6 67.6 235.3C60.1 216.3 57.2 192.7 60.4 175.9C63.8 158.1 63.6 157.5 54.5 148.4C42.0 136.1 39.1 128.9 35.0 100.3C31.3 74.1 25.7 49.2 21.3 39.1C16.0 26.8 17.2 25.9 39.7 25.4C49.5 25.2 59.3 24.6 61.5 24.0C74.2 20.9 97.0 24.1 111.5 31.0C122.2 36.1 131.0 47.4 135.9 62.2C137.9 68.3 140.5 67.3 152.5 55.9C157.2 51.5 161.5 48.5 171.5 42.8C178.3 38.9 193.4 39.4 202.3 43.8C210.8 48.0 220.6 55.5 233.7 67.6C251.3 84.1 256.8 87.8 269.2 91.9C279.1 95.2 279.0 96.3 268.0 104.6C260.4 110.4 246.6 124.1 236.7 136.0C219.1 156.9 209.7 165.8 198.6 171.7C191.5 175.5 191.5 175.5 177.7 175.6C169.1 175.6 163.6 176.0 162.9 176.7C162.3 177.3 161.5 182.9 161.0 189.2C160.2 202.4 159.3 204.9 154.5 208.7C152.5 210.2 149.9 213.1 148.8 215.0C144.5 222.1 136.3 231.9 122.3 246.5C114.5 254.8 105.6 264.6 102.5 268.5C96.3 276.3 94.2 277.6 91.1 275.4ZM128.8 152.3C145.6 144.3 149.0 116.8 134.4 106.7C126.2 101.0 116.2 102.4 109.5 110.2C103.2 117.7 103.1 119.5 108.2 139.7C111.1 151.5 119.6 156.6 128.8 152.3Z"/></svg>
+      <div><b>Bougainville</b><small>PAINEL DO HOTEL</small></div>
+    </div>
+    <nav>
+      <a class="on"><span class="dot"></span>Hoje</a>
+      <a><span class="dot"></span>Hospedagens</a>
+      <a><span class="dot"></span>Hóspedes</a>
+      <a><span class="dot"></span>Avaliações no Google</a>
+      <a><span class="dot"></span>Empresas e grupos</a>
+      <a><span class="dot"></span>Relatórios</a>
+    </nav>
+    <div class="who">Recepção · turno da manhã</div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <div>
+        <span class="ribbon">● Em construção · protótipo com dados fictícios</span>
+        <h1>Bom dia, recepção</h1>
+        <div class="date">Quinta-feira, 10 de dezembro · painel.hotelbougainvillebarreiras.com.br</div>
+      </div>
+      <button class="btn btn-p">+ Novo check-in</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><span>Apartamentos ocupados</span><b>18</b><i>ocupação de 69%</i></div>
+      <div class="kpi"><span>Check-ins previstos hoje</span><b>7</b><span>3 de empresas</span></div>
+      <div class="kpi"><span>Check-outs hoje</span><b>5</b><span>até as 11h</span></div>
+      <div class="kpi"><span>Pedidos de avaliação no mês</span><b>64</b><i>23 avaliações novas no Google</i></div>
+    </div>
+
+    <div class="cols">
+      <div class="card">
+        <h2>Check-outs de hoje <small>pedir avaliação no Google a todos os hóspedes</small></h2>
+        <table>
+          <thead><tr><th>Hóspede</th><th>Apto.</th><th>Estadia</th><th>Avaliação no Google</th></tr></thead>
+          <tbody>
+            <tr><td>Carlos M.<small>Viagem a trabalho · empresa</small></td><td><span class="tag">204 · Duplo</span></td><td>3 noites</td><td><span class="sent">✓ Enviado 09:12</span></td></tr>
+            <tr><td>Família Souza<small>Férias · 4 pessoas</small></td><td><span class="tag">310 · Quádruplo</span></td><td>2 noites</td><td><span class="wa">WhatsApp · Pedir avaliação</span></td></tr>
+            <tr><td>Ana P.<small>Viagem a trabalho</small></td><td><span class="tag">105 · Individual</span></td><td>1 noite</td><td><span class="wa">WhatsApp · Pedir avaliação</span></td></tr>
+            <tr><td>Equipe Agro Sul<small>Grupo · 3 pessoas</small></td><td><span class="tag">208 · Triplo</span></td><td>5 noites</td><td><span class="sent">✓ Enviado 08:40</span></td></tr>
+            <tr><td>Roberto L.<small>De passagem pela BR-242</small></td><td><span class="tag">112 · Individual</span></td><td>1 noite</td><td><span class="wa">WhatsApp · Pedir avaliação</span></td></tr>
+          </tbody>
+        </table>
+        <p class="legal">O botão abre o WhatsApp com a mensagem pronta e o link direto para avaliar no Google. Enviado para todos os hóspedes, sem filtro e sem brinde (regra do Google). Dados protegidos conforme a LGPD.</p>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h2>Avaliações no Google <small>meta: 160</small></h2>
+          <div class="muted">Total no perfil</div>
+          <div style="font-family:Fraunces,serif;font-size:26px;color:var(--plum)">156 <span class="stars" style="font-size:16px">★★★★☆</span> 4,4</div>
+          <div class="bar"><i style="width:97%"></i></div>
+          <div class="muted">Taxa de resposta dos hóspedes: 36% dos pedidos</div>
+        </div>
+        <div class="card feed">
+          <h2>Últimas atividades</h2>
+          <div><span>🟢</span><span><b>Check-in</b> · Equipe Agro Sul (3) · apto. 208</span></div>
+          <div><span>⭐</span><span><b>Nova avaliação 5★</b> no Google · “Café da manhã excelente”</span></div>
+          <div><span>💬</span><span><b>Pedido de avaliação</b> enviado · Carlos M.</span></div>
+          <div><span>🏢</span><span><b>Bloqueio Farm Show</b> · 6 aptos. · sinal pago</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -211,6 +211,9 @@ contato **técnico** passou para PEGOM273 (Pedro Gomes); o contato
 31/01/2027. Falta o dev passar o administrativo (e a responsabilidade pelo
 CNPJ) para PEGOM273.
 
+> **Atualização 03/12/2026:** a renovação do domínio já aparece disponível no painel
+> Registro.br da agência. A renovação não depende mais do dev anterior.
+
 **Site antigo:** voltou ao ar (HTTP 200), mas com riscos:
 - WordPress 5.9.3 (2022), muito desatualizado, com falhas conhecidas.
 - `/wp-json/wp/v2/users` expõe o login do administrador (`i9designer`).
