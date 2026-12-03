@@ -432,7 +432,7 @@ def footer():
 </nav>"""
 
 
-def page(path, title, desc, body, ld=(), og_image="og-hotel-bougainville.jpg", preload=None):
+def page(path, title, desc, body, ld=(), og_image="og-hotel-bougainville.jpg", preload=None, robots="index, follow, max-image-preview:large"):
     canonical = H["url"] + path
     og = f"{H['url']}/assets/img/{og_image}"
     lds = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>' for x in ld)
@@ -446,7 +446,7 @@ def page(path, title, desc, body, ld=(), og_image="og-hotel-bougainville.jpg", p
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{canonical}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="{robots}">
 <meta name="theme-color" content="#34204f">
 <meta name="geo.region" content="BR-BA">
 <meta name="geo.placename" content="Barreiras">
@@ -938,6 +938,18 @@ def empresas():
                 body, ld=[crumbs_schema(trail), faq_schema(faq)])
 
 
+def avaliar():
+    body = f"""<section class="section"><div class="wrap center">
+<span class="eyebrow">Obrigado pela estadia</span>
+<h1>Como foi a sua experiência no Hotel Bougainville?</h1>
+<p class="lead">Sua avaliação no Google ajuda outros viajantes a escolher onde ficar em Barreiras e ajuda a gente a melhorar. Leva só 1 minuto.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="{REVIEW_LINK}" rel="noopener">★ Avaliar no Google</a></div>
+<p class="note mt">Precisa de algo durante a estadia? Fale com a recepção: <a href="{WA_LINK}" rel="noopener" target="_blank">{H['whatsapp']}</a></p>
+</div></section>"""
+    return page("/avaliar/", "Avalie o Hotel Bougainville no Google", "Conte como foi a sua estadia no Hotel Bougainville, em Barreiras-BA.",
+                body, robots="noindex, follow")
+
+
 def not_found():
     body = """<section class="section"><div class="wrap center">
 <span class="eyebrow">Erro 404</span><h1>Página não encontrada</h1>
@@ -1027,6 +1039,7 @@ Todos com: {", ".join(ROOM_AMENITIES)}.
 def main():
     paths = [home(), o_hotel(), acomodacoes(), servicos(), galeria(), perguntas(), contato(),
              onde_ficar(), farm_show(), empresas()]
+    avaliar()
     not_found()
     seo_files(paths)
     print(f"{len(paths)} páginas geradas em {OUT}")

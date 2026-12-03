@@ -74,9 +74,9 @@ Ritmo sugerido: 1 atualização por semana.
 ## Avaliações
 
 - Link direto para pedir avaliação: <https://search.google.com/local/writereview?placeid=ChIJH5GQRwCLXwcRM69lAXnmgKo>
-- Cartão de mesa com QR code para a recepção: `google-perfil/cartao-avaliacao-google.pdf` (A5).
+- Cartões com QR code (link curto /avaliar): recepção `cartao-avaliacao-google.pdf` (A5) e quarto `cartao-avaliacao-quarto-A6.pdf`. Processo completo em `sistema-avaliacoes.md`.
 - Mensagem de WhatsApp após o check-out:
-  > Obrigado por se hospedar no Hotel Bougainville! Se puder, conte como foi a sua estadia no Google — leva 1 minuto e ajuda muito: https://search.google.com/local/writereview?placeid=ChIJH5GQRwCLXwcRM69lAXnmgKo
+  > Obrigado por se hospedar no Hotel Bougainville! Se puder, conte como foi a sua estadia no Google — leva 1 minuto e ajuda muito: hotelbougainvillebarreiras.com.br/avaliar
 - **Responder todas**, começando pelas mais recentes. Modelos (personalizar com o nome e o detalhe citado):
   - **Positiva:** "Obrigado, [nome]! Ficamos felizes que tenha gostado do [café/atendimento/quarto]. Esperamos você na próxima visita a Barreiras!"
   - **Café da manhã:** "Obrigado pelo retorno, [nome]. Reforçamos o buffet com pratos quentes regionais, frutas e sucos naturais todos os dias. Esperamos que na próxima estadia você aproveite a mudança."
