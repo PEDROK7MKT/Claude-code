@@ -9,7 +9,7 @@ deixando tudo profissional e seguro. Faça as partes em ordem. No final, entregu
 == REGRAS (OBRIGATÓRIAS) ==
 - NÃO contrate, faça upgrade ou altere o plano/faturamento. NÃO adicione usuários (custam licença). NÃO exclua nada.
 - NÃO altere DNS, MX ou domínios (o DNS fica na Vercel e já está certo: MX, SPF, DKIM e DMARC publicados).
-- NÃO ATIVE a "aplicação obrigatória" (enforcement) da verificação em duas etapas: isso pode trancar a conta. Só confira se está PERMITIDA.
+- NÃO ative a verificação em duas etapas nem a "aplicação obrigatória" dela (decisão do Pedro: ele não quer usar). Não sugira ativar.
 - NÃO troque senhas. NÃO desative a conta nem serviços.
 - Upload de arquivo do computador (logo, foto) e qualquer coisa que peça celular/SMS: PARE e peça para o Pedro fazer; anote como pendente.
 - Antes de qualquer tela de termos, cobrança ou confirmação com risco, PARE e pergunte.
@@ -22,9 +22,9 @@ deixando tudo profissional e seguro. Faça as partes em ordem. No final, entregu
 1.4 Faturamento > Assinaturas: anote o plano, quantidade de licenças e data de renovação (somente leitura).
 
 == PARTE 2: ADMIN — SEGURANÇA ==
-2.1 Segurança > Autenticação > Verificação em duas etapas: confirme que "Permitir que os usuários ativem a verificação em duas etapas" está LIGADO. Não ative a aplicação obrigatória.
-2.2 Abra https://myaccount.google.com/security: anote se a verificação em duas etapas da contato@ está ativa. Se não estiver, anote como PENDENTE para o Pedro (precisa do celular dele).
-2.3 Na mesma página, anote e-mail e telefone de recuperação. Se faltarem, anote como PENDENTE para o Pedro (sugestão: e-mail pedrokadsmktt@gmail.com e o celular dele).
+2.1 Verificação em duas etapas: NÃO mexa (decisão do Pedro). Só anote no relatório se o Google estiver EXIGINDO a ativação para administradores (aviso com prazo).
+2.2 (removido)
+2.3 Em https://myaccount.google.com/security, anote e-mail e telefone de recuperação. Se faltarem, anote como PENDENTE para o Pedro (sugestão: e-mail pedrokadsmktt@gmail.com e o celular dele).
 2.4 Segurança > Visão geral / Central de alertas: anote alertas abertos, se houver (não resolva nada sozinho).
 2.5 Segurança > Política de senhas: se permitido, exija senha forte com no mínimo 12 caracteres (vale na próxima troca). Não force troca agora.
 
@@ -72,7 +72,7 @@ deixando tudo profissional e seguro. Faça as partes em ordem. No final, entregu
 # Google Workspace PK7 — relatório de configuração — [data]
 ## Resumo (5 linhas)
 ## Feito (tabela: área | item | antes → depois)
-## Pendente para o Pedro (lista numerada, com o link exato de onde fazer: logo, foto, 2 etapas, recuperação…)
+## Pendente para o Pedro (lista numerada, com o link exato de onde fazer: logo, foto, recuperação…)
 ## Dados importantes
 - Plano | licenças | renovação
 - DKIM: status | proteções do Gmail ligadas
