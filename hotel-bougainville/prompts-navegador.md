@@ -20,14 +20,13 @@ ANTES de salvar nome ou endereço, me mostre antes/depois. Não exclua nada.
 Relatório: o que mudou e o que ficou aguardando aprovação do Google.
 ```
 
-## 2. Google — primeiro post
+## 2. Google — posts da semana (repetir 2x por semana)
 ```
-No painel do Hotel Bougainville, clique em "Posts" > "Adicionar atualização".
-Imagem: 01-cafe-da-manha.jpg (pasta Downloads).
-Texto: "Café da manhã incluso na diária, com gosto da Bahia: pão de alho, pão francês
-quentinho, bolos, frutas, salada de frutas, sucos de caju e laranja e pratos quentes
-regionais, como carne acebolada com mandioca. Reserve pelo WhatsApp (77) 99944-3086."
-Botão: Ligar. Antes de publicar, me mostre a prévia.
+No painel do Hotel Bougainville, clique em "Adicionar atualização" (Posts).
+Use o próximo post da lista do arquivo calendario-posts-dez-fev.md (pasta Downloads):
+suba a imagem indicada, cole o texto exatamente como está, escolha o botão e cole o link
+indicado. NÃO coloque telefone no texto (o Google recusa). Antes de publicar, me mostre
+a prévia. Depois me diga qual número de post foi publicado.
 ```
 
 ## 3. Google — comodidades e detalhes do hotel
@@ -40,7 +39,7 @@ Marque como NÃO: piscina, aceita animais. Não marque nada que não esteja nest
 Salve e me diga o que ficou marcado.
 ```
 
-## 4. Instagram — bio
+## 4. Instagram — bio (repassar ao responsável pelas redes sociais)
 ```
 Abra instagram.com/hotelbougainville (logado na conta do hotel) > Editar perfil.
 Bio:
@@ -52,7 +51,7 @@ Link: https://hotelbougainvillebarreiras.com.br/?utm_source=instagram&utm_medium
 Antes de salvar, me mostre como ficou.
 ```
 
-## 5. Facebook — nome e contatos
+## 5. Facebook — nome e contatos (repassar ao responsável pelas redes sociais)
 ```
 Abra facebook.com/hotelbougainvillebarreiras (como administrador da página) > Editar.
 - Nome da página: Hotel Bougainville (B maiúsculo)
@@ -70,3 +69,30 @@ manhã incluso (buffet), CEP 47801-250, telefone (77) 99944-3086, sem piscina, n
 animais. Antes de salvar cada seção, me mostre a alteração. Não mexa em tarifas nem
 disponibilidade.
 ```
+
+## 7. Google — fotos do hotel (5 a 10 por semana)
+```
+No painel do Hotel Bougainville, abra "Fotos" > "Adicionar fotos".
+Envie as fotos da pasta 3-fotos-do-hotel (Downloads), nesta ordem, até 10 por vez:
+quartos, banheiros, cafe-da-manha, recepcao, areas-comuns, fachada.
+Se o Google pedir categoria, use: Quartos, Comida e bebida, Interior, Exterior.
+Não apague nenhuma foto antiga sem me mostrar antes. Relatório: quantas subiram.
+```
+
+## 8. Google — link oficial de pedir avaliação
+```
+No painel do Hotel Bougainville, clique em "Solicitar avaliações" (ou "Pedir avaliações").
+Copie o link curto que aparecer (g.page/.../review) e me envie. Não compartilhe em lugar
+nenhum ainda.
+```
+
+## 9. Vercel — ligar a medição de visitas do site
+```
+Abra vercel.com, entre na conta da agência e abra o projeto "hotel-bougainville".
+Clique na aba "Analytics" e depois em "Enable" (Web Analytics). Se aparecer opção de
+plano, escolha a gratuita (Hobby) — não contrate nada pago sem me perguntar.
+Depois me diga se ficou "Enabled".
+```
+Depois que estiver ligado: avisar o Claude Code para mudar `ANALYTICS = True` no
+`build.py` e publicar o site de novo (1 minuto). A partir daí o relatório mensal passa a
+trazer visitas, páginas mais vistas e de onde vieram (Google, posts, WhatsApp).

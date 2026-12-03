@@ -58,6 +58,10 @@ MAPS_QUERY = "Hotel+Bougainville,+Av.+Cl%C3%A9riston+Andrade,+1521,+Barreiras+-+
 MAPS_LINK = f"https://www.google.com/maps/search/?api=1&query={MAPS_QUERY}"
 GMAPS_PLACE = "https://maps.google.com/?cid=12286073190855585587"
 REVIEW_LINK = "https://search.google.com/local/writereview?placeid=ChIJH5GQRwCLXwcRM69lAXnmgKo"
+# Vercel Web Analytics: ligar no painel da Vercel (projeto > Analytics > Enable) ANTES de
+# mudar para True; sem isso o script /_vercel/insights/script.js responde 404.
+ANALYTICS = False
+ANALYTICS_TAG = '\n<script defer src="/_vercel/insights/script.js"></script>' if ANALYTICS else ""
 MAPS_DIR = f"https://www.google.com/maps/dir/?api=1&destination={H['lat']},{H['lng']}"
 MAPS_EMBED = f"https://www.google.com/maps?q={MAPS_QUERY}&z=16&output=embed"
 WA_LINK = f"https://wa.me/{H['whatsapp_num']}?text=" + "Ol%C3%A1!%20Gostaria%20de%20consultar%20disponibilidade%20no%20Hotel%20Bougainville."
@@ -485,7 +489,7 @@ def page(path, title, desc, body, ld=(), og_image="og-hotel-bougainville.jpg", p
 {body}
 </main>
 {footer()}
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js" defer></script>{ANALYTICS_TAG}
 </body>
 </html>
 """
