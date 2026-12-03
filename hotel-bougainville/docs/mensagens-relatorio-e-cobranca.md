@@ -5,7 +5,7 @@
 Boa tarde, pessoal! Segue o relatório de atividades de novembro (com as entregas até hoje) 📄
 
 Resumo:
-✅ Site novo no ar: hotelbougainvillebarreiras.com.br — 14 páginas, versão em inglês e guias de Barreiras (o que fazer, Rio de Ondas, eventos de 2027, Bahia Farm Show)
+✅ Site atualizado: hotelbougainvillebarreiras.com.br agora tem versão em inglês e 6 guias de Barreiras (o que fazer, Rio de Ondas, eventos de 2027, Bahia Farm Show)
 ✅ Nota máxima (100/100) de velocidade e qualidade no Google
 ✅ Perfil oficial do Google recuperado (4,2 ★, 133 avaliações)
 ✅ 24 posts prontos para o Google até fevereiro (Natal, Ano-Novo, Carnaval e Farm Show)
@@ -15,6 +15,7 @@ Resumo:
 ✅ Proposta para empresas da Bahia Farm Show 2027 (7 a 12 de junho), com roteiro de vendas
 ✅ Guia do hóspede para os apartamentos (Wi-Fi, horários, onde comer, avaliação no Google)
 ✅ Perfis no Bing (base do ChatGPT) e no Mapas da Apple em cadastro
+✅ Painel do hotel (sistema de hóspedes e avaliações no Google) em construção
 
 Para avançar em dezembro, precisamos de:
 • quantidade de apartamentos de cada tipo
