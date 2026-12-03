@@ -1,0 +1,491 @@
+/**
+ * Motor de prospecção PK7: roda no Google Apps Script, dentro da planilha "PK7 · Prospecção e-mail".
+ * Não depende do plano do Claude: usa a API da Anthropic (créditos do Console) e o Gmail de contato@pk7.com.br.
+ *
+ * O que faz, sozinho, em dias úteis:
+ *  - envia 1 e-mail a cada 10 min (08:30–17:30), respeitando um limite diário que sobe aos poucos;
+ *  - escreve cada e-mail com o Claude, a partir dos dados reais da empresa na planilha;
+ *  - manda 1 acompanhamento 4 dias úteis depois, para quem não respondeu;
+ *  - lê as respostas, classifica (interesse / não / dúvida) e marca na planilha; quem diz "não" nunca mais recebe;
+ *  - pausa sozinho se aparecerem muitos e-mails devolvidos;
+ *  - (opcional) acha empresas SEM site no Google Maps via Places API e deixa a mensagem de WhatsApp pronta para você enviar;
+ *  - manda para você um resumo diário.
+ *
+ * Configuração: veja o README.md ao lado deste arquivo.
+ */
+
+// ===================== CONFIGURAÇÃO =====================
+const MODELO = 'claude-opus-5-5';           // preço: US$ 4 / 1M tokens de entrada, US$ 20 / 1M de saída
+const TZ = 'America/Sao_Paulo';
+const INICIO_PADRAO = '2026-12-10';          // começa depois dos e-mails programados pelo Chrome (04 a 09/12)
+const LIMITE_POR_SEMANA = [20, 30, 40];      // e-mails por dia: 1ª semana, 2ª semana, 3ª em diante
+const JANELA = { inicio: '08:30', fim: '17:30' };
+const DIAS_FOLLOWUP = 4;                     // dias úteis até o acompanhamento
+const MAX_BOUNCES_DIA = 5;
+const NOVOS_SEM_SITE_POR_DIA = 20;           // descoberta via Places (opcional)
+const NOME_REMETENTE = 'Pedro R Gomes | PK7';
+const ASSINATURA = '\n\nAbraço,\nPedro R Gomes\nPK7 · sites, Google e tráfego pago\n(62) 99368-4568 · www.pk7.com.br\nGoiânia (GO)';
+const DESCADASTRO = '\n\nSe não fizer sentido para vocês, é só responder "não" que eu não envio mais nada.';
+const BUSCAS_SEM_SITE = [                    // usadas só pela descoberta via Places API
+  'móveis planejados', 'marcenaria', 'vidraçaria', 'serralheria', 'oficina mecânica', 'auto center',
+  'clínica de estética', 'estúdio de beleza', 'dedetizadora', 'empresa de limpeza', 'pet shop', 'clínica veterinária'];
+const CIDADES = ['Goiânia', 'Aparecida de Goiânia'];
+const ABA_LOG = 'Motor log';
+const ABA_SEM_SITE = 'Sem site';
+
+// ===================== MENU E INSTALAÇÃO =====================
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Motor PK7')
+    .addItem('1. Testar conexão com o Claude', 'testarClaude')
+    .addItem('2. Ligar o motor', 'ligarMotor')
+    .addItem('Enviar 1 agora (teste, fora do horário também)', 'enviarUmAgora')
+    .addItem('Pausar / retomar', 'alternarPausa')
+    .addItem('Ver status', 'mostrarStatus')
+    .addItem('Desligar o motor', 'desligarMotor')
+    .addToUi();
+}
+
+function ligarMotor() {
+  const p = PropertiesService.getScriptProperties();
+  if (!p.getProperty('ANTHROPIC_API_KEY')) return alerta_('Falta a propriedade ANTHROPIC_API_KEY (Configurações do projeto > Propriedades do script).');
+  if (!p.getProperty('INICIO')) p.setProperty('INICIO', INICIO_PADRAO);
+  desligarMotor(true);
+  ScriptApp.newTrigger('tick').timeBased().everyMinutes(10).create();
+  ScriptApp.newTrigger('verificarRespostas').timeBased().everyHours(1).create();
+  ScriptApp.newTrigger('rotinaDiaria').timeBased().atHour(7).everyDays(1).inTimezone(TZ).create();
+  log_('motor', '', 'ligado; início dos envios em ' + p.getProperty('INICIO'));
+  alerta_('Motor ligado. Os envios começam em ' + p.getProperty('INICIO') + ', em dias úteis, das ' + JANELA.inicio + ' às ' + JANELA.fim + '.');
+}
+
+function desligarMotor(silencioso) {
+  ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
+  if (silencioso !== true) { log_('motor', '', 'desligado'); alerta_('Motor desligado.'); }
+}
+
+function alternarPausa() {
+  const p = PropertiesService.getScriptProperties();
+  const pausado = p.getProperty('PAUSADO') === '1';
+  p.setProperty('PAUSADO', pausado ? '0' : '1');
+  log_('motor', '', pausado ? 'retomado' : 'pausado manualmente');
+  alerta_(pausado ? 'Motor retomado.' : 'Motor pausado.');
+}
+
+function testarClaude() {
+  const r = claude_('Responda em JSON.', 'Diga "ok" no campo resposta.',
+    { type: 'object', properties: { resposta: { type: 'string' } }, required: ['resposta'], additionalProperties: false }, 2000);
+  alerta_('Claude respondeu: ' + r.resposta + '. A chave está funcionando.');
+}
+
+// ===================== CICLO PRINCIPAL (a cada 10 min) =====================
+function tick() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return;
+  try {
+    if (!podeEnviarAgora_()) return;
+    enviarProximo_();
+  } catch (e) {
+    log_('erro', '', String(e && e.message || e));
+  } finally { lock.releaseLock(); }
+}
+
+function enviarUmAgora() {
+  const r = enviarProximo_(true);
+  alerta_(r || 'Nada para enviar agora (sem leads elegíveis, limite do dia cheio ou motor pausado).');
+}
+
+function podeEnviarAgora_() {
+  const p = PropertiesService.getScriptProperties();
+  if (p.getProperty('PAUSADO') === '1') return false;
+  const agora = new Date();
+  const dia = Number(Utilities.formatDate(agora, TZ, 'u'));       // 1 = segunda ... 7 = domingo
+  const hm = Utilities.formatDate(agora, TZ, 'HH:mm');
+  return dia <= 5 && hm >= JANELA.inicio && hm <= JANELA.fim;
+}
+
+function limiteHoje_() {
+  const inicio = PropertiesService.getScriptProperties().getProperty('INICIO') || INICIO_PADRAO;
+  const hoje = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+  if (hoje < inicio) return 0;
+  const dias = Math.floor((new Date(hoje) - new Date(inicio)) / 86400000);
+  return LIMITE_POR_SEMANA[Math.min(Math.floor(dias / 7), LIMITE_POR_SEMANA.length - 1)];
+}
+
+function enviarProximo_(manual) {
+  const p = PropertiesService.getScriptProperties();
+  if (p.getProperty('PAUSADO') === '1') return null;
+  const enviadosHoje = contarLogHoje_(['enviado', 'follow-up']);
+  const limite = manual ? Math.max(limiteHoje_(), 1) : limiteHoje_();
+  if (enviadosHoje >= limite) return null;
+
+  const leads = lerLeads_();
+  const bloqueados = new Set(leads.filter(l => /nao contatar|respondeu-nao|bounce/.test(norm_(l.status))).map(l => l.email).filter(Boolean));
+
+  // 1) acompanhamentos vencidos têm prioridade
+  const hoje = new Date();
+  for (const l of leads) {
+    if (!l.email || bloqueados.has(l.email) || l.followupEm) continue;
+    if (!/^(enviado|programado|enviado \(motor\))$/.test(norm_(l.status))) continue;
+    const env = l.enviadoEm || parseData_(l.enviadoChrome);
+    if (!env || diasUteisEntre_(env, hoje) < DIAS_FOLLOWUP) continue;
+    if (temResposta_(l.email, env)) continue;          // a rotina de respostas vai classificar
+    const assunto = l.assunto || ('sobre a ' + l.empresa);
+    const corpo = 'Oi, pessoal da ' + l.empresa + '! Só trazendo de volta a mensagem abaixo. Se fizer sentido, ' +
+      '15 minutos já mostram o que dá para melhorar. Se não for o momento, sem problema.' + ASSINATURA + DESCADASTRO +
+      (l.corpo ? '\n\n----- mensagem anterior -----\n' + l.corpo : '');
+    GmailApp.sendEmail(l.email, 'Re: ' + assunto, corpo, { name: NOME_REMETENTE });
+    l.set('motor_followup_em', agora_());
+    l.set('status', 'follow-up enviado');
+    log_('follow-up', l.empresa, l.email);
+    return 'Acompanhamento enviado para ' + l.empresa + ' (' + l.email + ').';
+  }
+
+  // 2) primeiro contato
+  for (const l of leads) {
+    if (!l.email || bloqueados.has(l.email)) continue;
+    if (!/^(|pendente|pronto para enviar)$/.test(norm_(l.status))) continue;
+    if (l.enviadoEm) continue;
+    let assunto = l.assunto, corpo = l.corpo;
+    if (!corpo) {
+      const m = escreverEmail_(l);
+      assunto = m.assunto; corpo = m.corpo;
+      l.set('motor_assunto', assunto); l.set('motor_corpo', corpo);
+    }
+    GmailApp.sendEmail(l.email, assunto, corpo + ASSINATURA + DESCADASTRO, { name: NOME_REMETENTE });
+    l.set('motor_enviado_em', agora_());
+    l.set('status', 'enviado (motor)');
+    log_('enviado', l.empresa, l.email);
+    return 'E-mail enviado para ' + l.empresa + ' (' + l.email + ').';
+  }
+  return null;
+}
+
+// ===================== CLAUDE ESCREVE =====================
+const SISTEMA_EMAIL = [
+  'Você escreve e-mails de prospecção B2B em português do Brasil para Pedro R Gomes, da PK7, de Goiânia.',
+  'A PK7 faz: sites profissionais, Perfil da Empresa no Google otimizado, SEO local (aparecer no Google e no ChatGPT na região),',
+  'e depois tráfego pago (Meta e Google Ads) e atendimento com IA no WhatsApp.',
+  'Regras: use SOMENTE os fatos fornecidos sobre a empresa; nunca invente números, elogios, nomes de pessoas ou intimidade;',
+  'nunca prometa resultado, posição no Google ou preço; não cite concorrentes; tom humano, direto, sem exagero e sem emojis;',
+  'no máximo 110 palavras; comece com "Olá, pessoal da <empresa>, tudo bem?"; apresente o Pedro em 1 frase;',
+  'cite a observação fornecida em 1 frase; explique o valor em 1 ou 2 frases; termine com uma pergunta convidando para',
+  'uma conversa de 15 minutos sem compromisso. NÃO escreva assinatura, despedida nem linha de descadastro (o sistema adiciona).',
+  'Se a empresa NÃO tem site: a oferta é site + perfil do Google + presença nas buscas, sem precisar começar pagando anúncio.',
+  'Se a empresa TEM site: a oferta é transformar quem chega pelo Google/anúncios em cliente (tráfego pago, WhatsApp com IA).',
+  'Assunto: curto, minúsculo quando natural, sem promessa, sem caixa alta, sem ponto de exclamação. Ex.: "<empresa> no Google".'
+].join(' ');
+
+function escreverEmail_(l) {
+  const fatos = {
+    empresa: l.empresa, segmento: l.segmento, cidade: l.cidade || 'Goiânia', tem_site: l.temSite ? 'sim' : 'não',
+    nota_google: l.nota || null, avaliacoes_google: l.avaliacoes || null, observacao_verificada: l.obs || null
+  };
+  return claude_(SISTEMA_EMAIL, 'Dados verificados da empresa (JSON):\n' + JSON.stringify(fatos),
+    { type: 'object', properties: { assunto: { type: 'string' }, corpo: { type: 'string' } }, required: ['assunto', 'corpo'], additionalProperties: false }, 8000);
+}
+
+function escreverWhatsApp_(l) {
+  const fatos = { empresa: l.empresa, segmento: l.segmento, cidade: l.cidade || 'Goiânia', nota_google: l.nota || null,
+    avaliacoes_google: l.avaliacoes || null, observacao_verificada: l.obs || null };
+  return claude_('Escreva uma mensagem curta de WhatsApp (no máximo 5 linhas, português do Brasil, tom humano, sem emojis) do Pedro, da PK7 de Goiânia, ' +
+    'para uma empresa SEM site que ele achou no Google Maps. Use só os fatos fornecidos, cite a observação, ofereça um diagnóstico rápido e sem compromisso ' +
+    'de como a empresa aparece no Google (site + perfil do Google). Não prometa resultado nem preço.',
+    JSON.stringify(fatos), { type: 'object', properties: { mensagem: { type: 'string' } }, required: ['mensagem'], additionalProperties: false }, 3000).mensagem;
+}
+
+function claude_(sistema, usuario, schema, maxTokens) {
+  const chave = PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY');
+  if (!chave) throw new Error('Falta ANTHROPIC_API_KEY nas propriedades do script.');
+  const payload = {
+    model: MODELO, max_tokens: maxTokens || 4000, system: sistema,
+    messages: [{ role: 'user', content: usuario }],
+    output_config: { effort: 'low', format: { type: 'json_schema', schema: schema } },
+    fallbacks: 'default'
+  };
+  let resp, corpo, codigo;
+  for (let tentativa = 0; tentativa < 3; tentativa++) {
+    resp = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true, payload: JSON.stringify(payload),
+      headers: { 'x-api-key': chave, 'anthropic-version': '2026-10-21', 'anthropic-beta': 'server-side-fallback-2026-07-01' }
+    });
+    codigo = resp.getResponseCode();
+    if (codigo === 429 || codigo >= 500) { Utilities.sleep(5000 * (tentativa + 1)); continue; }
+    break;
+  }
+  corpo = JSON.parse(resp.getContentText());
+  if (codigo !== 200) throw new Error('API do Claude ' + codigo + ': ' + (corpo.error && corpo.error.message));
+  if (corpo.stop_reason === 'refusal') throw new Error('Claude recusou o pedido.');
+  if (corpo.stop_reason === 'max_tokens') throw new Error('Resposta cortada (max_tokens).');
+  const u = corpo.usage || {};
+  const custo = ((u.input_tokens || 0) * 4 + (u.output_tokens || 0) * 20) / 1e6;
+  const p = PropertiesService.getScriptProperties();
+  p.setProperty('GASTO_USD', String(Number(p.getProperty('GASTO_USD') || 0) + custo));
+  const texto = corpo.content.filter(b => b.type === 'text').map(b => b.text).join('');
+  return JSON.parse(texto);
+}
+
+// ===================== RESPOSTAS E DEVOLUÇÕES (a cada hora) =====================
+function verificarRespostas() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return;
+  try {
+    const leads = lerLeads_();
+    for (const l of leads) {
+      if (!l.email || !/^(enviado|programado|enviado \(motor\)|follow-up enviado)$/.test(norm_(l.status))) continue;
+      const env = l.enviadoEm || parseData_(l.enviadoChrome);
+      if (!env || env > new Date()) continue;
+      const msg = ultimaResposta_(l.email, env);
+      if (!msg || l.resposta === 'auto:' + msg.getId()) continue;   // já visto como resposta automática
+      const texto = msg.getPlainBody().split(/\n>|\nEm .* escreveu:|\nOn .* wrote:/)[0].slice(0, 2000);
+      const c = claude_('Classifique a resposta a um e-mail de prospecção. categorias: interesse (quer conversar, pergunta como funciona ou preço), ' +
+        'nao (recusa, pede para remover, irritação), duvida (pergunta algo sem demonstrar interesse claro), automatica (resposta automática, férias, ticket).',
+        texto, { type: 'object', properties: { categoria: { type: 'string', enum: ['interesse', 'nao', 'duvida', 'automatica'] }, resumo: { type: 'string' } },
+          required: ['categoria', 'resumo'], additionalProperties: false }, 2000);
+      if (c.categoria === 'automatica') { l.set('motor_resposta', 'auto:' + msg.getId()); continue; }
+      const status = { interesse: 'respondeu-interesse', nao: 'não contatar', duvida: 'respondeu-dúvida' }[c.categoria];
+      l.set('status', status);
+      l.set('motor_resposta', c.resumo);
+      const thread = msg.getThread();
+      thread.addLabel(rotulo_('PK7/' + (c.categoria === 'nao' ? 'Não contatar' : 'Responder')));
+      if (c.categoria !== 'nao') thread.markUnread();
+      log_('resposta: ' + c.categoria, l.empresa, c.resumo);
+    }
+    verificarDevolucoes_(leads);
+  } catch (e) {
+    log_('erro', '', String(e && e.message || e));
+  } finally { lock.releaseLock(); }
+}
+
+function verificarDevolucoes_(leads) {
+  const porEmail = {};
+  leads.forEach(l => { if (l.email) porEmail[l.email] = l; });
+  const threads = GmailApp.search('from:(mailer-daemon OR postmaster) newer_than:2d');
+  let novos = 0;
+  threads.forEach(t => t.getMessages().forEach(m => {
+    const achados = (m.getPlainBody().match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g) || []).map(x => x.toLowerCase());
+    achados.forEach(e => {
+      const l = porEmail[e];
+      if (l && norm_(l.status) !== 'bounce') { l.set('status', 'bounce'); log_('bounce', l.empresa, e); novos++; }
+    });
+  }));
+  if (contarLogHoje_(['bounce']) > MAX_BOUNCES_DIA) {
+    PropertiesService.getScriptProperties().setProperty('PAUSADO', '1');
+    log_('motor', '', 'PAUSADO automaticamente: mais de ' + MAX_BOUNCES_DIA + ' devoluções hoje. Revise a lista e use "Pausar / retomar".');
+  }
+  return novos;
+}
+
+function temResposta_(email, desde) { return !!ultimaResposta_(email, desde); }
+
+function ultimaResposta_(email, desde) {
+  const threads = GmailApp.search('from:(' + email + ') newer_than:45d');
+  let ultima = null;
+  threads.forEach(t => t.getMessages().forEach(m => {
+    if (m.getDate() > desde && m.getFrom().toLowerCase().indexOf(email) >= 0 && (!ultima || m.getDate() > ultima.getDate())) ultima = m;
+  }));
+  return ultima;
+}
+
+// ===================== ROTINA DIÁRIA (07h) =====================
+function rotinaDiaria() {
+  try { descobrirSemSite_(); } catch (e) { log_('erro', 'descoberta', String(e && e.message || e)); }
+  try { prepararWhatsApp_(); } catch (e) { log_('erro', 'whatsapp', String(e && e.message || e)); }
+  try { resumoDiario_(); } catch (e) { log_('erro', 'resumo', String(e && e.message || e)); }
+}
+
+/** Opcional: precisa da propriedade PLACES_API_KEY (Google Cloud > Places API (New), com faturamento ativo). */
+function descobrirSemSite_() {
+  const p = PropertiesService.getScriptProperties();
+  const chave = p.getProperty('PLACES_API_KEY');
+  if (!chave) return;
+  const aba = abaSemSite_();
+  const existentes = new Set(lerLeads_().map(l => norm_(l.empresa)));
+  let idx = Number(p.getProperty('PLACES_IDX') || 0), novos = 0, consultas = 0;
+  while (novos < NOVOS_SEM_SITE_POR_DIA && consultas < 6) {
+    const busca = BUSCAS_SEM_SITE[idx % BUSCAS_SEM_SITE.length] + ' em ' + CIDADES[Math.floor(idx / BUSCAS_SEM_SITE.length) % CIDADES.length];
+    idx++; consultas++;
+    const r = UrlFetchApp.fetch('https://places.googleapis.com/v1/places:searchText', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { 'X-Goog-Api-Key': chave, 'X-Goog-FieldMask': 'places.displayName,places.formattedAddress,places.nationalPhoneNumber,places.websiteUri,places.rating,places.userRatingCount,places.googleMapsUri,places.businessStatus' },
+      payload: JSON.stringify({ textQuery: busca, languageCode: 'pt-BR', regionCode: 'BR', pageSize: 20 })
+    });
+    if (r.getResponseCode() !== 200) { log_('erro', 'places', r.getResponseCode() + ' ' + r.getContentText().slice(0, 200)); break; }
+    const lugares = JSON.parse(r.getContentText()).places || [];
+    for (const pl of lugares) {
+      if (novos >= NOVOS_SEM_SITE_POR_DIA) break;
+      const nome = pl.displayName && pl.displayName.text;
+      const site = pl.websiteUri || '';
+      if (!nome || existentes.has(norm_(nome)) || pl.businessStatus !== 'OPERATIONAL' || !pl.nationalPhoneNumber) continue;
+      if (site && !/instagram|facebook|linktr|wa\.me|whatsapp|bio\.link|linkbio|beacons/i.test(site)) continue;   // tem site de verdade
+      if ((pl.userRatingCount || 0) < 5) continue;
+      const obs = (pl.rating ? 'vocês têm nota ' + String(pl.rating).replace('.', ',') + ' com ' + pl.userRatingCount + ' avaliações no Google' : 'vocês estão no Google Maps') +
+        (site ? ', mas o único link do perfil é ' + (/instagram/i.test(site) ? 'o Instagram' : 'uma rede social') : ', mas o perfil não tem site');
+      aba.appendRow(linhaSemSite_(aba, {
+        'data': agora_(), 'empresa': nome, 'segmento': busca.split(' em ')[0], 'bairro/cidade': pl.formattedAddress || '',
+        'link do google maps': pl.googleMapsUri || '', 'nota': pl.rating || '', 'nº de avaliações': pl.userRatingCount || '',
+        'telefone/whatsapp': pl.nationalPhoneNumber, 'observação verificada': obs, 'canal': 'WhatsApp manual',
+        'status': 'para o Pedro enviar (WhatsApp)'
+      }));
+      existentes.add(norm_(nome)); novos++;
+    }
+  }
+  p.setProperty('PLACES_IDX', String(idx));
+  if (novos) log_('descoberta', '', novos + ' empresas sem site adicionadas');
+}
+
+function prepararWhatsApp_() {
+  let feitos = 0;
+  for (const l of lerLeads_()) {
+    if (feitos >= 25) break;
+    if (l.email || l.mensagemPronta || !l.telefone || !/whatsapp/.test(norm_(l.status + ' ' + l.canal))) continue;
+    l.set('mensagem pronta', escreverWhatsApp_(l));
+    feitos++;
+  }
+  if (feitos) log_('whatsapp', '', feitos + ' mensagens prontas para você enviar');
+}
+
+function resumoDiario_() {
+  const leads = lerLeads_();
+  const interessados = leads.filter(l => /respondeu-interesse|respondeu-duvida/.test(norm_(l.status)));
+  const whats = leads.filter(l => l.mensagemPronta && /whatsapp/.test(norm_(l.status))).slice(0, 20);
+  const p = PropertiesService.getScriptProperties();
+  const linhas = [
+    'Resumo do motor PK7 — ' + Utilities.formatDate(new Date(), TZ, 'dd/MM/yyyy'),
+    'Limite de envio hoje: ' + limiteHoje_() + (p.getProperty('PAUSADO') === '1' ? ' (MOTOR PAUSADO)' : ''),
+    'Gasto estimado com o Claude até agora: US$ ' + Number(p.getProperty('GASTO_USD') || 0).toFixed(2),
+    '', 'RESPONDA HOJE (' + interessados.length + '):'
+  ].concat(interessados.map(l => '- ' + l.empresa + ' <' + l.email + '>: ' + (l.resposta || l.status)))
+    .concat(['', 'WHATSAPP PARA VOCÊ ENVIAR HOJE (' + whats.length + '): veja a coluna "mensagem pronta" na aba ' + ABA_SEM_SITE])
+    .concat(whats.map(l => '- ' + l.empresa + ' · ' + l.telefone));
+  GmailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Motor PK7: resumo do dia', linhas.join('\n'));
+}
+
+function mostrarStatus() {
+  const p = PropertiesService.getScriptProperties();
+  const leads = lerLeads_();
+  const conta = re => leads.filter(l => re.test(norm_(l.status))).length;
+  alerta_([
+    'Pausado: ' + (p.getProperty('PAUSADO') === '1' ? 'sim' : 'não') + ' · Início: ' + (p.getProperty('INICIO') || INICIO_PADRAO),
+    'Limite hoje: ' + limiteHoje_() + ' · Enviados hoje: ' + contarLogHoje_(['enviado', 'follow-up']),
+    'Leads: ' + leads.length + ' · com e-mail: ' + leads.filter(l => l.email).length,
+    'Enviados: ' + conta(/^enviado|follow-up/) + ' · Interesse: ' + conta(/interesse/) + ' · Não contatar: ' + conta(/nao contatar/) + ' · Bounces: ' + conta(/bounce/),
+    'Gasto estimado com o Claude: US$ ' + Number(p.getProperty('GASTO_USD') || 0).toFixed(2)
+  ].join('\n'));
+}
+
+// ===================== PLANILHA =====================
+function norm_(s) {
+  return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[º°]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function lerLeads_() {
+  const ss = SpreadsheetApp.getActive();
+  const leads = [];
+  ss.getSheets().forEach(aba => {
+    if (aba.getName() === ABA_LOG || aba.getLastRow() < 2) return;
+    const dados = aba.getDataRange().getValues();
+    const cab = dados[0].map(norm_);
+    const achar = (...nomes) => { for (const n of nomes) { const i = cab.indexOf(norm_(n)); if (i >= 0) return i; } return -1; };
+    const iEmp = achar('empresa'), iSt = achar('status');
+    if (iEmp < 0 || iSt < 0) return;
+    const garantir = nome => {
+      let i = cab.indexOf(nome);
+      if (i < 0) { i = cab.length; cab.push(nome); aba.getRange(1, i + 1).setValue(nome).setFontWeight('bold'); }
+      return i;
+    };
+    ['motor_assunto', 'motor_corpo', 'motor_enviado_em', 'motor_followup_em', 'motor_resposta'].forEach(garantir);
+    const ix = {
+      seg: achar('segmento'), cid: achar('bairro/cidade', 'cidade'), mail: achar('e-mail (fonte)', 'e-mail', 'email'),
+      site: achar('site'), obs: achar('observacao verificada', 'observacao'), nota: achar('nota'),
+      aval: achar('n de avaliacoes', 'numero de avaliacoes', 'avaliacoes'), tel: achar('telefone/whatsapp', 'telefone'),
+      canal: achar('canal (e-mail | whatsapp manual | ligacao)', 'canal'), msg: achar('mensagem pronta'),
+      envC: achar('enviado/programado para'), assC: achar('assunto')
+    };
+    const semSite = norm_(aba.getName()) === norm_(ABA_SEM_SITE);
+    for (let r = 1; r < dados.length; r++) {
+      const row = dados[r];
+      const v = i => (i >= 0 && i < row.length ? row[i] : '');
+      if (!v(iEmp)) continue;
+      const linha = r + 1;
+      const email = ((String(v(ix.mail)).match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/) || [''])[0]).toLowerCase();
+      const motorEnv = v(cab.indexOf('motor_enviado_em'));
+      leads.push({
+        aba: aba.getName(), linha: linha, empresa: String(v(iEmp)), segmento: v(ix.seg), cidade: v(ix.cid), email: email,
+        temSite: !semSite && !!String(v(ix.site)).trim(), obs: v(ix.obs), nota: v(ix.nota), avaliacoes: v(ix.aval),
+        telefone: v(ix.tel), canal: v(ix.canal), mensagemPronta: v(ix.msg), status: v(iSt), enviadoChrome: v(ix.envC),
+        assunto: v(cab.indexOf('motor_assunto')) || v(ix.assC), corpo: v(cab.indexOf('motor_corpo')),
+        enviadoEm: motorEnv ? new Date(motorEnv) : null, followupEm: v(cab.indexOf('motor_followup_em')),
+        resposta: v(cab.indexOf('motor_resposta')),
+        set: function (col, valor) {
+          let i = cab.indexOf(norm_(col));
+          if (i < 0) i = garantir(norm_(col));
+          aba.getRange(linha, i + 1).setValue(valor);
+          if (norm_(col) === 'status') this.status = valor;
+        }
+      });
+    }
+  });
+  return leads;
+}
+
+function abaSemSite_() {
+  const ss = SpreadsheetApp.getActive();
+  let aba = ss.getSheetByName(ABA_SEM_SITE);
+  if (!aba) {
+    aba = ss.insertSheet(ABA_SEM_SITE);
+    aba.appendRow(['data', 'empresa', 'segmento', 'bairro/cidade', 'link do Google Maps', 'nota', 'nº de avaliações', 'Instagram',
+      'e-mail (fonte)', 'telefone/WhatsApp', 'observação verificada', 'canal', 'mensagem pronta', 'status', 'enviado/programado para', 'resposta']);
+    aba.getRange(1, 1, 1, 16).setFontWeight('bold');
+  }
+  return aba;
+}
+
+function linhaSemSite_(aba, valores) {
+  const cab = aba.getRange(1, 1, 1, aba.getLastColumn()).getValues()[0].map(norm_);
+  const out = cab.map(() => '');
+  Object.keys(valores).forEach(k => {
+    const i = cab.findIndex(c => c === norm_(k) || c.indexOf(norm_(k)) === 0);
+    if (i >= 0) out[i] = valores[k];
+  });
+  return out;
+}
+
+// ===================== UTILITÁRIOS =====================
+function agora_() { return Utilities.formatDate(new Date(), TZ, "yyyy-MM-dd'T'HH:mm:ssXXX"); }
+
+function parseData_(v) {
+  if (!v) return null;
+  if (v instanceof Date) return v;
+  const s = String(v);
+  let m = s.match(/(\d{2})\/(\d{2})(?:\/(\d{4}))?(?:\D+(\d{1,2}):(\d{2}))?/);
+  if (m) return new Date(Number(m[3] || new Date().getFullYear()), Number(m[2]) - 1, Number(m[1]), Number(m[4] || 9), Number(m[5] || 0));
+  const d = new Date(s);
+  return isNaN(d) ? null : d;
+}
+
+function diasUteisEntre_(a, b) {
+  let n = 0;
+  const d = new Date(a);
+  while (d < b) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w !== 0 && w !== 6 && d <= b) n++; }
+  return n;
+}
+
+function rotulo_(nome) { return GmailApp.getUserLabelByName(nome) || GmailApp.createLabel(nome); }
+
+function log_(acao, empresa, detalhe) {
+  const ss = SpreadsheetApp.getActive();
+  let aba = ss.getSheetByName(ABA_LOG);
+  if (!aba) { aba = ss.insertSheet(ABA_LOG); aba.appendRow(['quando', 'ação', 'empresa', 'detalhe']); aba.getRange(1, 1, 1, 4).setFontWeight('bold'); }
+  aba.appendRow([agora_(), acao, empresa, detalhe]);
+}
+
+function contarLogHoje_(acoes) {
+  const aba = SpreadsheetApp.getActive().getSheetByName(ABA_LOG);
+  if (!aba || aba.getLastRow() < 2) return 0;
+  const hoje = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+  return aba.getRange(2, 1, aba.getLastRow() - 1, 2).getValues()
+    .filter(r => String(r[0]).indexOf(hoje) === 0 && acoes.indexOf(String(r[1])) >= 0).length;
+}
+
+function alerta_(msg) {
+  try { SpreadsheetApp.getUi().alert(msg); } catch (e) { Logger.log(msg); }
+}
