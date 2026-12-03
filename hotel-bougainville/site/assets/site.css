@@ -334,3 +334,7 @@ ul { padding-left: 1.2em; }
 .booking > *, .form label { min-width: 0; }
 .form input, .form select { min-width: 0; max-width: 100%; }
 .form input[type="date"] { appearance: none; -webkit-appearance: none; }
+.note { font-size: .88rem; color: var(--muted); }
+/* Check lists: block layout so inline formatting (bold, links) flows as text */
+.checks li { display: block; position: relative; padding-left: 1.85rem; }
+.checks li::before { position: absolute; left: 0; top: .2rem; margin-top: 0; }

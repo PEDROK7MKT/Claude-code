@@ -11,6 +11,7 @@ import json
 import os
 from datetime import date
 from html import escape
+from urllib.parse import quote
 from pathlib import Path
 
 from PIL import Image
@@ -55,6 +56,8 @@ CHECK_TXT = f"Check-in a partir das {H['checkin_txt']} e check-out até as {H['c
 ADDRESS_LINE = f"{H['street']} – {H['city']}/{H['state']} – CEP {H['cep']}"
 MAPS_QUERY = "Hotel+Bougainville,+Av.+Cl%C3%A9riston+Andrade,+1521,+Barreiras+-+BA"
 MAPS_LINK = f"https://www.google.com/maps/search/?api=1&query={MAPS_QUERY}"
+GMAPS_PLACE = "https://maps.google.com/?cid=12286073190855585587"
+REVIEW_LINK = "https://search.google.com/local/writereview?placeid=ChIJH5GQRwCLXwcRM69lAXnmgKo"
 MAPS_DIR = f"https://www.google.com/maps/dir/?api=1&destination={H['lat']},{H['lng']}"
 MAPS_EMBED = f"https://www.google.com/maps?q={MAPS_QUERY}&z=16&output=embed"
 WA_LINK = f"https://wa.me/{H['whatsapp_num']}?text=" + "Ol%C3%A1!%20Gostaria%20de%20consultar%20disponibilidade%20no%20Hotel%20Bougainville."
@@ -220,6 +223,10 @@ GALLERY = [
     ]),
 ]
 
+GUIDES = [("/onde-ficar-em-barreiras/", "Onde ficar em Barreiras"),
+          ("/hospedagem-bahia-farm-show/", "Hospedagem Bahia Farm Show"),
+          ("/hotel-para-empresas/", "Hotel para empresas")]
+
 NAV = [("/", "Início"), ("/o-hotel/", "O Hotel"), ("/acomodacoes/", "Acomodações"),
        ("/servicos/", "Serviços"), ("/galeriadefotos/", "Fotos"),
        ("/perguntas-frequentes/", "Dúvidas"), ("/contato/", "Contato")]
@@ -311,7 +318,7 @@ def hotel_schema():
             "addressCountry": "BR",
         },
         "geo": {"@type": "GeoCoordinates", "latitude": H["lat"], "longitude": H["lng"]},
-        "hasMap": MAPS_LINK,
+        "hasMap": GMAPS_PLACE,
         "checkinTime": H["checkin"],
         "checkoutTime": H["checkout"],
         "openingHoursSpecification": {
@@ -327,7 +334,7 @@ def hotel_schema():
         "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": a[0], "value": True} for a in AMENITIES],
         "containsPlace": [room_schema(r) for r in ROOMS],
         "areaServed": {"@type": "City", "name": "Barreiras"},
-        "sameAs": [H["instagram"], H["facebook"]],
+        "sameAs": [H["instagram"], H["facebook"], GMAPS_PLACE],
         "contactPoint": [
             {"@type": "ContactPoint", "telephone": H["reception_tel"], "contactType": "reservations", "description": "Recepção 24h – ligação e WhatsApp", "areaServed": "BR", "availableLanguage": "Portuguese"},
             {"@type": "ContactPoint", "telephone": H["phone_tel"], "contactType": "reservations", "description": "Telefone fixo"},
@@ -372,7 +379,7 @@ def header(current):
     return f"""<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Hotel Bougainville – página inicial">{LOGO_SVG}<span><span class="brand-name">Bougainville</span><span class="brand-sub">Hotel · Barreiras-BA</span></span></a>
+    <a class="brand" href="/">{LOGO_SVG}<span><span class="brand-name">Bougainville</span><span class="brand-sub">Hotel · Barreiras-BA</span></span></a>
     <nav class="nav" aria-label="Principal">{links}<a class="btn btn-primary" href="/contato/#reserva">Reservar</a></nav>
     <details class="menu"><summary>Menu</summary><nav class="menu-panel" aria-label="Principal (celular)">{links}<a class="btn btn-primary" href="/contato/#reserva">Reservar</a></nav></details>
   </div>
@@ -381,6 +388,7 @@ def header(current):
 
 def footer():
     nav = "".join(f'<li><a href="{p}">{n}</a></li>' for p, n in NAV)
+    guides = "".join(f'<li><a href="{p}">{n}</a></li>' for p, n in GUIDES)
     return f"""<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
@@ -401,11 +409,13 @@ def footer():
       <div>
         <h2>Navegação</h2>
         <ul>{nav}</ul>
+        <h2 class="mt">Guias</h2>
+        <ul>{guides}</ul>
       </div>
       <div>
         <h2>Horários</h2>
         <ul><li>Recepção 24 horas</li><li>Check-in a partir das {H['checkin_txt']}</li><li>Check-out até as {H['checkout_txt']}</li><li>Pagamento: {H['payment']}</li><li>Não aceitamos pets</li></ul>
-        <p><a href="{H['instagram']}" rel="noopener" target="_blank">Instagram {H['instagram_handle']}</a><br><a href="{H['facebook']}" rel="noopener" target="_blank">Facebook</a></p>
+        <p><a href="{H['instagram']}" rel="noopener" target="_blank">Instagram {H['instagram_handle']}</a><br><a href="{H['facebook']}" rel="noopener" target="_blank">Facebook</a><br><a href="{REVIEW_LINK}" rel="noopener" target="_blank">Avalie-nos no Google ★</a></p>
       </div>
     </div>
     <div class="footer-bottom">
@@ -775,6 +785,159 @@ def contato():
                 body, ld=[crumbs_schema(trail)])
 
 
+def wa(msg):
+    return f"https://wa.me/{H['whatsapp_num']}?text={quote(msg)}"
+
+
+def guide_cta(msg, label="Consultar pelo WhatsApp"):
+    return (f'<div class="hero-actions"><a class="btn btn-primary" href="{wa(msg)}" rel="noopener" target="_blank">{WA_SVG} {label}</a>'
+            f'<a class="btn btn-ghost" href="tel:{H["reception_tel"]}">Ligar {H["whatsapp"]}</a></div>')
+
+
+def onde_ficar():
+    trail = [("/", "Início"), ("/onde-ficar-em-barreiras/", "Onde ficar em Barreiras")]
+    faq = [
+        ("Qual a melhor região para se hospedar em Barreiras?",
+         "Depende do motivo da viagem. Para trabalho e compras, a região central e as avenidas próximas, como a Av. Clériston Andrade, deixam tudo perto de carro. Para quem vai às cachoeiras e ao Rio de Ondas, vale escolher um hotel com estacionamento e saída fácil da cidade."),
+        ("Qual a melhor época para visitar Barreiras?",
+         "Para cachoeiras e passeios ao ar livre, a melhor época é a seca, de maio a setembro. De novembro a março chove mais."),
+        ("Quanto tempo do aeroporto até o Hotel Bougainville?",
+         "O hotel fica a cerca de 10 km do Aeroporto de Barreiras (BRA), um trajeto curto de carro, táxi ou aplicativo."),
+        ("O Hotel Bougainville tem café da manhã e estacionamento?",
+         "Sim. O café da manhã está incluso na diária e o estacionamento é gratuito para hóspedes."),
+    ]
+    body = page_hero(trail, "Guia", "Onde ficar em Barreiras (BA)",
+                     "Um guia rápido para planejar a hospedagem na capital do Oeste da Bahia: onde ficar, o que fazer, quando ir e como chegar.") + f"""
+<section class="section"><div class="wrap split">
+<div>
+<h2>Barreiras em poucas palavras</h2>
+<p>Barreiras é a principal cidade do Oeste da Bahia e um polo do agronegócio. Durante a semana, recebe quem vem a trabalho: representantes, equipes de campo e empresas do agro. Nos fins de semana e feriados, chegam famílias e turistas atrás das cachoeiras, do Rio de Ondas e das festas da cidade.</p>
+<p>Para a maioria dos visitantes, o ideal é ficar perto do centro, com estacionamento e saída fácil para as rodovias e para o aeroporto.</p>
+</div>
+{img("fachada-lateral-01", "Prédio do Hotel Bougainville em Barreiras, na Av. Clériston Andrade", "(min-width: 880px) 50vw, 100vw")}
+</div></section>
+
+<section class="section section-alt"><div class="wrap">
+<div class="section-head"><h2>Onde ficar conforme o motivo da viagem</h2></div>
+<div class="features">
+<div class="feature">{icon('bell', 28)}<h3>A trabalho</h3><p>Perto do centro e das avenidas principais, com Wi-Fi, mesa no quarto, café cedo e recepção 24h para chegadas tarde.</p></div>
+<div class="feature">{icon('bed', 28)}<h3>Em família</h3><p>Apartamentos triplos e quádruplos, estacionamento grátis e café da manhã incluso para não perder tempo de manhã.</p></div>
+<div class="feature">{icon('pin', 28)}<h3>Turismo e cachoeiras</h3><p>Base com estacionamento e saída fácil para o Rio de Ondas e as cachoeiras da região.</p></div>
+<div class="feature">{icon('clock', 28)}<h3>Eventos</h3><p>No Carnaval, no São João e durante a Bahia Farm Show, a cidade lota: reserve com antecedência.</p></div>
+</div>
+</div></section>
+
+<section class="section"><div class="wrap split reverse">
+<div>
+<h2>O que fazer em Barreiras</h2>
+<ul class="checks">
+<li><strong>Rio de Ondas</strong>, a cerca de 13 km do hotel, um dos passeios mais procurados da região</li>
+<li><strong>Cachoeiras</strong> como Acaba-Vida, Redondo e Três Bocas</li>
+<li><strong>Serra do Mimo</strong> e mirantes com vista da cidade</li>
+<li><strong>Carnaval Barreiras Folia</strong>, <strong>São João</strong> (segunda quinzena de junho) e o <strong>aniversário da cidade</strong> em 26 de maio</li>
+</ul>
+<p class="muted">Melhor época para cachoeiras: de maio a setembro, na estação seca.</p>
+</div>
+{img("estar-corredor-vista", "Vista da cidade de Barreiras a partir do Hotel Bougainville", "(min-width: 880px) 50vw, 100vw")}
+</div></section>
+
+<section class="section section-alt"><div class="wrap split">
+<div>
+<h2>Como chegar</h2>
+<p><strong>De avião:</strong> o Aeroporto de Barreiras (BRA) fica a cerca de 10 km do Hotel Bougainville.</p>
+<p><strong>De carro:</strong> Barreiras é cortada pela BR-242. O hotel fica na {H['street']}, na saída para Salvador.</p>
+{distances_html()}
+<p class="mt"><a class="btn btn-primary" href="{MAPS_DIR}" rel="noopener" target="_blank">Traçar rota até o hotel</a></p>
+</div>
+<div>
+<h2>Por que ficar no Hotel Bougainville</h2>
+<ul class="checks"><li>Café da manhã incluso, com pratos quentes regionais</li><li>Estacionamento e Wi-Fi grátis</li><li>Recepção 24 horas e elevador</li><li>Apartamentos renovados, do individual ao quádruplo</li><li>Check-in a partir das {H['checkin_txt']}, check-out até as {H['checkout_txt']}</li></ul>
+{guide_cta("Olá! Vou visitar Barreiras e quero consultar disponibilidade no Hotel Bougainville.")}
+</div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>Perguntas frequentes sobre hospedagem em Barreiras</h2></div>
+{faq_html(faq)}
+</div></section>"""
+    return page("/onde-ficar-em-barreiras/", "Onde ficar em Barreiras-BA: guia de hospedagem | Hotel Bougainville",
+                "Guia de hospedagem em Barreiras (BA): onde ficar a trabalho, em família ou a turismo, o que fazer, melhor época e como chegar do aeroporto.",
+                body, ld=[crumbs_schema(trail), faq_schema(faq)])
+
+
+def farm_show():
+    trail = [("/", "Início"), ("/hospedagem-bahia-farm-show/", "Hospedagem Bahia Farm Show")]
+    faq = [
+        ("Quando é a Bahia Farm Show 2027?",
+         "A Bahia Farm Show 2027 está confirmada para 7 a 12 de junho de 2027, em Luís Eduardo Magalhães (BA)."),
+        ("É preciso reservar hotel com antecedência?",
+         "Sim. Em edições anteriores, os hotéis da região lotaram dias antes do início da feira. O ideal é reservar com meses de antecedência."),
+        ("O Hotel Bougainville recebe grupos e empresas expositoras?",
+         "Sim. Temos apartamentos individuais, duplos, triplos e quádruplos para equipes. Fale com a recepção pelo WhatsApp para montar a reserva do grupo."),
+        ("O café da manhã está incluso?",
+         "Sim, o café da manhã está incluso na diária e começa cedo, para quem precisa sair para a feira."),
+    ]
+    body = page_hero(trail, "Bahia Farm Show 2027 · 7 a 12 de junho", "Hospedagem para a Bahia Farm Show 2027",
+                     "Vai à maior feira do agronegócio do Norte e Nordeste? Garanta já o seu apartamento em Barreiras: a região lota nos dias da feira.") + f"""
+<section class="section"><div class="wrap split">
+<div>
+<h2>Reserve antes que a região lote</h2>
+<p>A Bahia Farm Show 2027 acontece de <strong>7 a 12 de junho de 2027</strong>, em Luís Eduardo Magalhães. Em edições anteriores, os hotéis da região ficaram lotados dias antes do início da feira, e os voos para Barreiras também esgotaram.</p>
+<p>O Hotel Bougainville fica em Barreiras, com fácil acesso à rodovia e estacionamento gratuito para quem vai e volta da feira todos os dias.</p>
+<ul class="checks"><li>Café da manhã incluso, servido cedo</li><li>Estacionamento gratuito</li><li>Recepção 24 horas para chegadas e saídas fora de hora</li><li>Apartamentos para equipes: duplos, triplos e quádruplos</li><li>Reservas de grupos e empresas expositoras</li></ul>
+{guide_cta("Olá! Quero reservar hospedagem para a Bahia Farm Show 2027 (7 a 12 de junho).", "Pré-reservar pelo WhatsApp")}
+</div>
+{img("triplo", "Apartamento triplo do Hotel Bougainville, ideal para equipes", "(min-width: 880px) 50vw, 100vw")}
+</div></section>
+
+<section class="section section-alt"><div class="wrap">
+<div class="section-head"><h2>Dúvidas sobre a hospedagem na feira</h2></div>
+{faq_html(faq)}
+<p class="note mt">Datas da feira: <a href="https://revistaoeste.com/agronegocio/bahia-farm-show-bate-recorde-de-publico-e-confirma-edicao-de-2027/" rel="noopener" target="_blank">Revista Oeste</a>. Lotação em anos anteriores: <a href="https://www.bnews.com.br/noticias/bnews-agro/bahia-farm-show-2023-hoteis-registram-lotacao-maxima-ha-quatro-dias-do-inicio-do-evento.html" rel="noopener" target="_blank">BNews</a>.</p>
+</div></section>"""
+    return page("/hospedagem-bahia-farm-show/", "Hotel para a Bahia Farm Show 2027 em Barreiras | Hotel Bougainville",
+                "Hospedagem para a Bahia Farm Show 2027 (7 a 12 de junho): apartamentos para equipes, café incluso e estacionamento grátis em Barreiras-BA. Pré-reserve.",
+                body, ld=[crumbs_schema(trail), faq_schema(faq)])
+
+
+def empresas():
+    trail = [("/", "Início"), ("/hotel-para-empresas/", "Hotel para empresas")]
+    faq = [
+        ("O hotel atende empresas e equipes de trabalho?",
+         "Sim. Recebemos representantes, equipes de campo e colaboradores de empresas do agronegócio e de outros setores, em apartamentos individuais, duplos, triplos e quádruplos."),
+        ("Há condições para estadias longas ou frequentes?",
+         "Sim, sob consulta. Fale com a recepção pelo WhatsApp informando a empresa, as datas e o número de pessoas."),
+        ("O quarto tem estrutura para trabalhar?",
+         "Sim. Todos os apartamentos têm mesa de trabalho, Wi-Fi grátis e ar-condicionado."),
+        ("Quais as formas de pagamento?",
+         f"Aceitamos {H['payment']}."),
+    ]
+    body = page_hero(trail, "Viagens a trabalho", "Hotel para empresas em Barreiras",
+                     "Hospedagem prática para quem vem a Barreiras a trabalho: recepção 24h, Wi-Fi, mesa no quarto, café incluso e estacionamento grátis.") + f"""
+<section class="section"><div class="wrap split">
+<div>
+<h2>Feito para a rotina de quem trabalha</h2>
+<p>Equipes do agronegócio, representantes comerciais e técnicos de campo precisam de um lugar simples de chegar, com café cedo e um quarto para descansar ou fechar o relatório do dia. É isso que o Hotel Bougainville entrega, perto do centro de Barreiras.</p>
+<ul class="checks two"><li>Recepção 24 horas</li><li>Wi-Fi grátis</li><li>Mesa de trabalho no quarto</li><li>Café da manhã incluso</li><li>Estacionamento grátis</li><li>Elevador</li><li>Lavanderia</li><li>Limpeza do apartamento</li></ul>
+</div>
+{img("mesa-tv-frigobar", "Mesa de trabalho, TV e frigobar no apartamento do Hotel Bougainville", "(min-width: 880px) 50vw, 100vw")}
+</div></section>
+
+<section class="section section-alt"><div class="wrap">
+<div class="section-head"><h2>Reservas para equipes e estadias longas</h2>
+<p class="lead">Envie pelo WhatsApp o nome da empresa, as datas e quantas pessoas vêm. A recepção responde com a melhor combinação de apartamentos e as condições para estadias longas ou frequentes.</p></div>
+{guide_cta("Olá! Sou da empresa ____ e quero cotar hospedagem para ___ pessoas, de __/__ a __/__.", "Cotar para minha empresa")}
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>Perguntas de empresas</h2></div>
+{faq_html(faq)}
+</div></section>"""
+    return page("/hotel-para-empresas/", "Hotel para empresas e viagens a trabalho em Barreiras | Bougainville",
+                "Hospedagem corporativa em Barreiras-BA: recepção 24h, Wi-Fi, mesa no quarto, café incluso e estacionamento grátis. Cotação para equipes pelo WhatsApp.",
+                body, ld=[crumbs_schema(trail), faq_schema(faq)])
+
+
 def not_found():
     body = """<section class="section"><div class="wrap center">
 <span class="eyebrow">Erro 404</span><h1>Página não encontrada</h1>
@@ -853,13 +1016,17 @@ Todos com: {", ".join(ROOM_AMENITIES)}.
 - [Fotos]({H['url']}/galeriadefotos/)
 - [Perguntas frequentes]({H['url']}/perguntas-frequentes/)
 - [Contato e localização]({H['url']}/contato/)
+- [Onde ficar em Barreiras]({H['url']}/onde-ficar-em-barreiras/)
+- [Hospedagem para a Bahia Farm Show]({H['url']}/hospedagem-bahia-farm-show/)
+- [Hotel para empresas]({H['url']}/hotel-para-empresas/)
 """, encoding="utf-8")
 
     (OUT / "assets" / "logo.svg").write_text(LOGO_SVG.replace('width="38" height="38" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""), encoding="utf-8")
 
 
 def main():
-    paths = [home(), o_hotel(), acomodacoes(), servicos(), galeria(), perguntas(), contato()]
+    paths = [home(), o_hotel(), acomodacoes(), servicos(), galeria(), perguntas(), contato(),
+             onde_ficar(), farm_show(), empresas()]
     not_found()
     seo_files(paths)
     print(f"{len(paths)} páginas geradas em {OUT}")
