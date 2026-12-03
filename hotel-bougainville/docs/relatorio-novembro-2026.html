@@ -2,17 +2,17 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Hotel Bougainville — Relatório de atividades · Novembro/2026</title>
+<title>Hotel Bougainville — Relatório de atividades · Novembro/2026 (até 03/12)</title>
 <style>
 @font-face { font-family: "Fraunces"; src: url("../site/assets/fonts/fraunces-latin.woff2") format("woff2"); font-weight: 400 700; }
 @font-face { font-family: "Inter"; src: url("../site/assets/fonts/inter-latin.woff2") format("woff2"); font-weight: 400 700; }
 @page { size: A4; margin: 15mm 15mm 16mm; }
 :root { --plum: #34204f; --violet: #6a3d9a; --rose: #efe7f7; --line: #e3dce6; --muted: #5f5866; --ink: #1f1a26; }
 * { box-sizing: border-box; }
-body { font-family: "Inter", system-ui, sans-serif; color: var(--ink); font-size: 9.8pt; line-height: 1.5; margin: 0; }
+body { font-family: "Inter", system-ui, sans-serif; color: var(--ink); font-size: 9.5pt; line-height: 1.45; margin: 0; }
 h1, h2 { font-family: "Fraunces", Georgia, serif; color: var(--plum); font-weight: 600; margin: 0; }
 h1 { font-size: 21pt; line-height: 1.15; }
-h2 { font-size: 13pt; margin: 15pt 0 6pt; }
+h2 { font-size: 13pt; margin: 10pt 0 4pt; }
 p { margin: 0 0 6pt; }
 .head { display: flex; align-items: center; gap: 12pt; border-bottom: 2pt solid var(--violet); padding-bottom: 9pt; margin-bottom: 11pt; }
 .head svg { width: 38pt; height: 38pt; flex: none; }
@@ -32,12 +32,21 @@ td:first-child { font-weight: 600; color: var(--plum); white-space: nowrap; }
 .wip { display: inline-block; font-size: 7.6pt; font-weight: 600; padding: 1pt 6pt; border-radius: 99pt; background: #f9eeda; color: #8a5a00; white-space: nowrap; }
 ul, ol { margin: 0 0 5pt; padding-left: 14pt; }
 li { margin-bottom: 2.5pt; }
-.box { background: var(--rose); border-radius: 8pt; padding: 8pt 11pt; margin: 6pt 0; }
+.box { page-break-inside: avoid; background: var(--rose); border-radius: 8pt; padding: 7pt 10pt; margin: 4pt 0; }
 .two { display: flex; gap: 14pt; }
 .two > div { flex: 1; }
 .note { font-size: 8.3pt; color: var(--muted); }
 .pb { page-break-before: always; }
-.foot { margin-top: 12pt; padding-top: 7pt; border-top: 1pt solid var(--line); font-size: 8.2pt; color: var(--muted); display: flex; justify-content: space-between; }
+.shots, .grid, .mini { page-break-inside: avoid; }
+.shots { display: flex; gap: 8pt; align-items: flex-start; margin: 6pt 0 4pt; }
+.shots img { border: 1pt solid var(--line); border-radius: 6pt; display: block; }
+.shots { justify-content: center; } .shots .d { width: 54%; } .shots .m { width: 14.3%; }
+.cap { font-size: 8pt; color: var(--muted); margin: 2pt 0 8pt; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); width: 88%; margin-left: auto !important; margin-right: auto !important; gap: 5pt; margin: 6pt 0 3pt; }
+.grid img { width: 100%; border-radius: 4pt; display: block; }
+.mini { display: flex; gap: 10pt; align-items: center; }
+.mini img { width: 62pt; height: 62pt; border: 1pt solid var(--line); border-radius: 6pt; padding: 3pt; flex: none; }
+.foot { margin-top: 6pt; padding-top: 5pt; page-break-inside: avoid; border-top: 1pt solid var(--line); font-size: 8.2pt; color: var(--muted); display: flex; justify-content: space-between; }
 </style>
 </head>
 <body>
@@ -46,77 +55,112 @@ li { margin-bottom: 2.5pt; }
   <svg viewBox="13 17 269 265" aria-hidden="true"><path fill="#6a3d9a" fill-rule="evenodd" d="M91.1 275.4C86.1 271.9 73.6 250.6 67.6 235.3C60.1 216.3 57.2 192.7 60.4 175.9C63.8 158.1 63.6 157.5 54.5 148.4C42.0 136.1 39.1 128.9 35.0 100.3C31.3 74.1 25.7 49.2 21.3 39.1C16.0 26.8 17.2 25.9 39.7 25.4C49.5 25.2 59.3 24.6 61.5 24.0C74.2 20.9 97.0 24.1 111.5 31.0C122.2 36.1 131.0 47.4 135.9 62.2C137.9 68.3 140.5 67.3 152.5 55.9C157.2 51.5 161.5 48.5 171.5 42.8C178.3 38.9 193.4 39.4 202.3 43.8C210.8 48.0 220.6 55.5 233.7 67.6C251.3 84.1 256.8 87.8 269.2 91.9C279.1 95.2 279.0 96.3 268.0 104.6C260.4 110.4 246.6 124.1 236.7 136.0C219.1 156.9 209.7 165.8 198.6 171.7C191.5 175.5 191.5 175.5 177.7 175.6C169.1 175.6 163.6 176.0 162.9 176.7C162.3 177.3 161.5 182.9 161.0 189.2C160.2 202.4 159.3 204.9 154.5 208.7C152.5 210.2 149.9 213.1 148.8 215.0C144.5 222.1 136.3 231.9 122.3 246.5C114.5 254.8 105.6 264.6 102.5 268.5C96.3 276.3 94.2 277.6 91.1 275.4ZM128.8 152.3C145.6 144.3 149.0 116.8 134.4 106.7C126.2 101.0 116.2 102.4 109.5 110.2C103.2 117.7 103.1 119.5 108.2 139.7C111.1 151.5 119.6 156.6 128.8 152.3Z"/></svg>
   <div>
     <h1>Relatório de atividades · Novembro/2026</h1>
-    <div class="sub">Hotel Bougainville · Barreiras-BA · Marketing digital, site e presença no Google</div>
+    <div class="sub">Hotel Bougainville · Barreiras-BA · Marketing digital, site e presença no Google · entregas até 03/12/2026</div>
   </div>
 </div>
 
-<p class="lead">Em novembro, o hotel ganhou um <b>site novo e seguro no domínio oficial</b>, recuperou o controle do <b>domínio</b> e do <b>perfil oficial no Google</b>, e passou a ter um <b>plano completo</b> para aparecer mais nas buscas, nas plataformas de reserva e nas recomendações de assistentes de IA.</p>
+<p class="lead">Neste período, o hotel ganhou um <b>site novo, rápido e seguro no domínio oficial</b> (agora também em inglês e com guias de Barreiras), recuperou o controle do <b>domínio</b> e do <b>perfil oficial no Google</b>, e recebeu um <b>sistema para colher avaliações no Google</b> e o <b>conteúdo do perfil até fevereiro</b>. O objetivo é um só: aparecer mais para quem procura hotel em Barreiras e transformar isso em reservas diretas pelo WhatsApp.</p>
 
 <div class="cards">
-  <div class="card"><b>No ar</b><span>site novo no domínio oficial desde 03/11</span></div>
+  <div class="card"><b>14</b><span>páginas no site novo, com versão em inglês e 6 guias de Barreiras</span></div>
   <div class="card"><b>100/100</b><span>nota do Google Lighthouse no celular (velocidade, SEO, acessibilidade e boas práticas)</span></div>
-  <div class="card"><b>4,2 ★</b><span>perfil oficial do Google recuperado (133 avaliações)</span></div>
-  <div class="card"><b>10</b><span>páginas no site, com 51 fotos novas do hotel</span></div>
+  <div class="card"><b>4,2 ★</b><span>perfil oficial do Google recuperado (133 avaliações, 1.457 interações)</span></div>
+  <div class="card"><b>24</b><span>posts prontos para o Google até fevereiro, com 23 artes exclusivas</span></div>
 </div>
 
 <h2>1. O que foi entregue</h2>
 <table>
   <thead><tr><th>Área</th><th>Entregas</th><th>Status</th></tr></thead>
   <tbody>
-    <tr><td>Site novo</td><td>Site completo no endereço hotelbougainvillebarreiras.com.br: início, o hotel, acomodações, serviços, fotos, dúvidas e contato. Reserva direta pelo WhatsApp da recepção, 51 fotos novas, versão otimizada para celular.</td><td><span class="ok">Concluído</span></td></tr>
-    <tr><td>Novas páginas</td><td>Guia “Onde ficar em Barreiras”, página “Hospedagem para a Bahia Farm Show 2027” e “Hotel para empresas”, para atrair buscas de turismo, da feira e corporativas.</td><td><span class="ok">Concluído</span></td></tr>
-    <tr><td>Google e IA no site</td><td>Dados estruturados de hotel e quartos, perguntas frequentes, mapa do site e arquivo para assistentes de IA (ChatGPT, Gemini), endereço e telefones padronizados.</td><td><span class="ok">Concluído</span></td></tr>
-    <tr><td>Segurança</td><td>Substituição do site antigo em WordPress (desatualizado desde 2022, com falhas conhecidas e páginas de demonstração no ar). Novo site com conexão segura (HTTPS) e proteções contra invasão.</td><td><span class="ok">Concluído</span></td></tr>
-    <tr><td>Domínio</td><td>Gestão do domínio transferida do desenvolvedor anterior para a agência no Registro.br e DNS migrado, mantendo o e-mail funcionando durante a troca.</td><td><span class="ok">Concluído</span></td></tr>
-    <tr><td>Perfil do Google</td><td>Perfil oficial (4,2 ★, 133 avaliações) recuperado e verificado na conta do hotel. Pacote de atualizações pronto: dados, comodidades, descrição e fotos.</td><td><span class="ok">Concluído</span></td></tr>
-    <tr><td>Conteúdo do Google</td><td>6 artes com textos para posts semanais, foto de perfil (logo) e foto de capa.</td><td><span class="ok">Pronto para postar</span></td></tr>
-    <tr><td>Avaliações</td><td>Sistema de coleta: link curto hotelbougainvillebarreiras.com.br/avaliar, QR code, cartões para recepção e quartos, mensagem de WhatsApp para o check-out e modelos de resposta.</td><td><span class="ok">Pronto para usar</span></td></tr>
-    <tr><td>Marca</td><td>Logo (flor da buganvília) vetorizada, em versões roxa, branca e preta, e logo completa vertical e horizontal.</td><td><span class="ok">Concluído</span></td></tr>
-    <tr><td>Auditoria</td><td>Auditoria completa da presença digital: 13 plataformas de reserva, mapas e diretórios, reputação, concorrência em Barreiras, buscas e IA. Relatório de plataformas de reserva entregue.</td><td><span class="ok">Concluído</span></td></tr>
+    <tr><td>Site novo</td><td>Site completo em hotelbougainvillebarreiras.com.br (no ar desde 03/11): início, o hotel, acomodações, serviços, fotos, dúvidas e contato. Reserva direta pelo WhatsApp da recepção, 51 fotos novas, feito primeiro para o celular.</td><td><span class="ok">No ar</span></td></tr>
+    <tr><td>Guias de Barreiras</td><td>6 páginas que atraem quem ainda está planejando a viagem: Onde ficar em Barreiras · O que fazer (restaurantes, passeios em família) · Rio de Ondas e cachoeiras · Eventos de 2027 · Hospedagem para a Bahia Farm Show · Hotel para empresas.</td><td><span class="ok">No ar</span></td></tr>
+    <tr><td>Versão em inglês</td><td>Página para estrangeiros do agronegócio e turistas, ligada à versão em português para o Google mostrar o idioma certo.</td><td><span class="ok">No ar</span></td></tr>
+    <tr><td>Google e IA no site</td><td>Dados estruturados de hotel, quartos e perguntas frequentes; mapa do site; arquivo para assistentes de IA (ChatGPT, Gemini, Perplexity); aviso instantâneo de páginas novas aos buscadores (IndexNow).</td><td><span class="ok">Concluído</span></td></tr>
+    <tr><td>Segurança</td><td>Site antigo em WordPress (desatualizado desde 2022, com falhas conhecidas) substituído. Novo site com HTTPS e proteções contra invasão; endereços antigos redirecionados para não perder posição no Google.</td><td><span class="ok">Concluído</span></td></tr>
+    <tr><td>Domínio</td><td>Gestão técnica do domínio passada do desenvolvedor anterior para a agência no Registro.br; DNS migrado mantendo o e-mail funcionando.</td><td><span class="ok">Concluído</span></td></tr>
+    <tr><td>Perfil do Google</td><td>Perfil oficial (4,2 ★, 133 avaliações) recuperado e verificado na conta do hotel. Pacote de atualizações: dados, comodidades, descrição, logo (foto de perfil) e capa.</td><td><span class="ok">Concluído</span></td></tr>
+    <tr><td>Conteúdo do Google</td><td>23 artes no formato do Google e calendário com 24 posts de dezembro a fevereiro (Natal, Ano-Novo, férias, Carnaval, Bahia Farm Show), com botão e link em cada um. Pacote com as 51 fotos organizadas por categoria para o perfil.</td><td><span class="ok">Pronto para postar</span></td></tr>
+    <tr><td>Avaliações no Google</td><td>Link curto hotelbougainvillebarreiras.com.br/avaliar e QR code que abrem <b>direto o formulário de avaliação do Google</b>. Cartão A5 para a recepção, cartão A6 para os quartos e mensagem de WhatsApp para o check-out.</td><td><span class="ok">Pronto para usar</span></td></tr>
+    <tr><td>Plataformas de reserva</td><td>Dossiê de cadastro (descrições em português, inglês e espanhol, quartos, políticas, 27 fotos selecionadas) e lista de correções do Booking.com.</td><td><span class="ok">Pronto</span></td></tr>
+    <tr><td>WhatsApp Business</td><td>Kit com perfil comercial, mensagem de saudação e de ausência, respostas rápidas (/reserva, /avaliar…) e etiquetas para organizar os pedidos.</td><td><span class="ok">Pronto</span></td></tr>
+    <tr><td>E-mail e marca</td><td>Plano de recuperação dos e-mails contato@ e reservas@; logo (flor da buganvília) vetorizada em versões roxa, branca e preta.</td><td><span class="ok">Concluído</span></td></tr>
+    <tr><td>Auditoria</td><td>Auditoria da presença digital: 13 plataformas de reserva, mapas e diretórios, reputação, concorrência, buscas e IA. Relatório de plataformas entregue à gerência.</td><td><span class="ok">Concluído</span></td></tr>
   </tbody>
 </table>
 
-<h2>2. Ponto de partida (para medir os próximos meses)</h2>
+<h2>2. Como ficou</h2>
+<div class="shots">
+  <img class="d" src="img-relatorio/site-desktop.jpg" alt="">
+  <img class="m" src="img-relatorio/site-mobile.jpg" alt="">
+  <img class="m" src="img-relatorio/site-en-mobile.jpg" alt="">
+</div>
+<p class="cap">Site novo no computador e no celular, e a versão em inglês. Botões de reserva e WhatsApp sempre à mão no celular.</p>
+<div class="grid">
+  <img src="../google-perfil/posts/07-bem-vindo.jpg" alt="">
+  <img src="../google-perfil/posts/08-cafe-completo.jpg" alt="">
+  <img src="../google-perfil/posts/02-apartamentos.jpg" alt="">
+  <img src="../google-perfil/posts/03-viagem-a-trabalho.jpg" alt="">
+  <img src="../google-perfil/posts/11-natal.jpg" alt="">
+  <img src="../google-perfil/posts/18-carnaval-2027.jpg" alt="">
+  <img src="../google-perfil/posts/04-bahia-farm-show-2027.jpg" alt="">
+  <img src="../google-perfil/posts/12-avalie-no-google.jpg" alt="">
+</div>
+<p class="cap">Algumas das 23 artes para os posts do perfil do Google (dezembro a fevereiro). Uso exclusivo no Google.</p>
+<div class="box mini">
+  <img src="../google-perfil/qr-avaliacao-google.png" alt="">
+  <div><b>Coleta de avaliações no Google</b><br>O hóspede aponta a câmera para o QR (no balcão e no quarto) ou recebe o link no WhatsApp no check-out, e cai direto no formulário de estrelas do Google. Pedir para todos os hóspedes é permitido; oferecer brinde em troca, não.</div>
+</div>
+
+<h2>3. Ponto de partida (para medir os próximos meses)</h2>
 <table>
   <thead><tr><th>Indicador</th><th>Hoje</th><th>Meta em 90 dias</th></tr></thead>
   <tbody>
     <tr><td>Avaliações no Google</td><td>133 · nota 4,2</td><td>160+ avaliações · nota 4,4</td></tr>
     <tr><td>Interações no perfil do Google</td><td>1.457 (dado do painel)</td><td>Crescer com posts semanais e perfil completo</td></tr>
     <tr><td>Plataformas de reserva</td><td>Booking/Agoda; fora de Expedia, Hoteis.com e Decolar</td><td>+3 plataformas com dados corretos</td></tr>
-    <tr><td>Site</td><td>Nota 100 no Lighthouse; recém-lançado</td><td>Indexado no Google e aparecendo em “hotel em Barreiras”</td></tr>
+    <tr><td>Site</td><td>14 páginas, nota 100 no Lighthouse; recém-lançado</td><td>Indexado no Google e aparecendo em “hotel em Barreiras”</td></tr>
+    <tr><td>Posts no Google</td><td>Começando em dezembro</td><td>2 por semana, 24 até fevereiro</td></tr>
     <tr><td>TripAdvisor</td><td>3,5/5 (46 avaliações antigas)</td><td>Perfil assumido e avaliações respondidas</td></tr>
   </tbody>
 </table>
 
-<h2>3. Pontos de atenção</h2>
+<h2>4. Pontos de atenção</h2>
 <div class="box">
 <ul>
   <li><b>Domínio vence em 31/01/2027.</b> Precisa ser renovado em janeiro; o contato administrativo ainda está com o desenvolvedor anterior.</li>
   <li><b>E-mails contato@ e reservas@</b> ficam na hospedagem do desenvolvedor anterior. A recuperação da senha depende dele; se não houver retorno, criamos as mesmas caixas num servidor no nome do hotel.</li>
-  <li><b>Dados errados nas plataformas de reserva</b> (horários, café da manhã, CEP, telefone) — correção começa pelo Booking.</li>
+  <li><b>Dados errados nas plataformas de reserva</b> (horários, café da manhã, CEP, telefone) — correção começa pelo Booking e precisa do acesso ao extranet.</li>
+  <li><b>Perfis duplicados no Google</b> (um suspenso e um não verificado) serão removidos para não dividir avaliações.</li>
 </ul>
 </div>
 
-<h2>4. Próximos passos · Dezembro</h2>
 <div class="two">
   <div>
+    <h2>5. Próximos passos · Dezembro</h2>
     <ol>
-      <li>Aplicar as atualizações do perfil do Google e subir foto de perfil, capa e fotos novas</li>
-      <li>Publicar 1 post por semana no Google</li>
-      <li>Imprimir os cartões de avaliação e ativar a mensagem de WhatsApp no check-out</li>
-      <li>Cadastrar o site no Google Search Console</li>
-    </ol>
-  </div>
-  <div>
-    <ol start="5">
+      <li>Subir logo, capa e fotos novas no perfil do Google</li>
+      <li>Publicar 2 posts por semana no Google, seguindo o calendário</li>
+      <li>Imprimir os cartões de avaliação e ativar a mensagem de check-out no WhatsApp</li>
+      <li>Cadastrar o site no Google Search Console e ligar a medição de visitas</li>
       <li>Corrigir os dados no Booking.com</li>
       <li>Iniciar cadastros na Expedia/Hoteis.com, Decolar e Trip.com</li>
-      <li>Campanha de hospedagem para a Bahia Farm Show 2027 (7 a 12 de junho)</li>
+      <li>Campanha de hospedagem para a Bahia Farm Show 2027</li>
       <li>Renovar o domínio antes de 31/01/2027</li>
     </ol>
   </div>
+  <div>
+    <h2>6. O que precisamos do hotel</h2>
+    <div class="box">
+    <ul>
+      <li>Quantidade de apartamentos de cada tipo e quantas pessoas cabem no quádruplo</li>
+      <li>Tarifas atuais, política de cancelamento e de crianças, horário do café da manhã</li>
+      <li>Número do Cadastur e acesso ao extranet do Booking.com</li>
+      <li>Uma foto atual da fachada (de dia)</li>
+    </ul>
+    </div>
+  </div>
 </div>
 
-<div class="foot"><span>Hotel Bougainville · hotelbougainvillebarreiras.com.br</span><span>Relatório de novembro/2026</span></div>
+<div class="foot"><span>Hotel Bougainville · hotelbougainvillebarreiras.com.br</span><span>Relatório de novembro/2026 · entregas até 03/12</span></div>
 </body>
 </html>
