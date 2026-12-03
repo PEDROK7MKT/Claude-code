@@ -24,7 +24,7 @@ const DIAS_FOLLOWUP = 4;                     // dias úteis até o acompanhament
 const MAX_BOUNCES_DIA = 5;
 const NOVOS_SEM_SITE_POR_DIA = 20;           // descoberta via Places (opcional)
 const NOME_REMETENTE = 'Pedro R Gomes | PK7';
-const ASSINATURA = '\n\nAbraço,\nPedro R Gomes\nPK7 · sites, Google e tráfego pago\n(62) 99368-4568 · www.pk7.com.br\nGoiânia (GO)';
+const ASSINATURA = '\n\nAbraço,\nPedro R Gomes\nPK7 · sites e captação de clientes pelo Google\n(62) 99368-4568 · www.pk7.com.br\nGoiânia (GO)';
 const DESCADASTRO = '\n\nSe não fizer sentido para vocês, é só responder "não" que eu não envio mais nada.';
 const BUSCAS_SEM_SITE = [                    // usadas só pela descoberta via Places API
   'móveis planejados', 'marcenaria', 'vidraçaria', 'serralheria', 'oficina mecânica', 'auto center',
@@ -129,8 +129,8 @@ function enviarProximo_(manual) {
     if (!env || diasUteisEntre_(env, hoje) < DIAS_FOLLOWUP) continue;
     if (temResposta_(l.email, env)) continue;          // a rotina de respostas vai classificar
     const assunto = l.assunto || ('sobre a ' + l.empresa);
-    const corpo = 'Oi, pessoal da ' + l.empresa + '! Só trazendo de volta a mensagem abaixo. Se fizer sentido, ' +
-      '15 minutos já mostram o que dá para melhorar. Se não for o momento, sem problema.' + ASSINATURA + DESCADASTRO +
+    const corpo = 'Oi, pessoal da ' + l.empresa + '! Só trazendo de volta a mensagem abaixo. O diagnóstico de 1 página ' +
+      'continua de pé, sem custo: é só responder "pode mandar". Se não for o momento, sem problema.' + ASSINATURA + DESCADASTRO +
       (l.corpo ? '\n\n----- mensagem anterior -----\n' + l.corpo : '');
     GmailApp.sendEmail(l.email, 'Re: ' + assunto, corpo, { name: NOME_REMETENTE });
     l.set('motor_followup_em', agora_());
@@ -160,24 +160,27 @@ function enviarProximo_(manual) {
 }
 
 // ===================== CLAUDE ESCREVE =====================
+const PROVA_TIME = 'Por trás da PK7 tem um time que já liderou tecnologia em grandes franquias do Brasil e projetos de captação de alunos na área de educação.';
 const SISTEMA_EMAIL = [
   'Você escreve e-mails de prospecção B2B em português do Brasil para Pedro R Gomes, da PK7, de Goiânia.',
-  'A PK7 faz: sites profissionais, Perfil da Empresa no Google otimizado, SEO local (aparecer no Google e no ChatGPT na região),',
-  'e depois tráfego pago (Meta e Google Ads) e atendimento com IA no WhatsApp.',
-  'Regras: use SOMENTE os fatos fornecidos sobre a empresa; nunca invente números, elogios, nomes de pessoas ou intimidade;',
-  'nunca prometa resultado, posição no Google ou preço; não cite concorrentes; tom humano, direto, sem exagero e sem emojis;',
-  'no máximo 110 palavras; comece com "Olá, pessoal da <empresa>, tudo bem?"; apresente o Pedro em 1 frase;',
-  'cite a observação fornecida em 1 frase; explique o valor em 1 ou 2 frases; termine com uma pergunta convidando para',
-  'uma conversa de 15 minutos sem compromisso. NÃO escreva assinatura, despedida nem linha de descadastro (o sistema adiciona).',
-  'Se a empresa NÃO tem site: a oferta é site + perfil do Google + presença nas buscas, sem precisar começar pagando anúncio.',
-  'Se a empresa TEM site: a oferta é transformar quem chega pelo Google/anúncios em cliente (tráfego pago, WhatsApp com IA).',
-  'Assunto: curto, minúsculo quando natural, sem promessa, sem caixa alta, sem ponto de exclamação. Ex.: "<empresa> no Google".'
+  'Objetivo único: conseguir uma RESPOSTA. A oferta é CAPTAÇÃO DE CLIENTES PELO GOOGLE: site profissional, Perfil da Empresa no Google',
+  'otimizado e aparecer nas buscas da região (Google e ChatGPT), para receber mais pedidos de orçamento sem depender de anúncio.',
+  'NÃO fale de tráfego pago nem de anúncios. Estrutura obrigatória, no máximo 90 palavras, sem emojis, tom humano e direto:',
+  '1) "Olá, pessoal da <empresa>, tudo bem?"; 2) uma frase com o FATO verificado mais forte sobre a empresa no Google',
+  '(posição na busca, sem site, nota e avaliações) mostrando que você olhou de verdade; 3) uma frase sobre o que isso custa',
+  '(quem procura <segmento> na região acha outra empresa primeiro e pede orçamento para ela); 4) a frase de prova do time,',
+  'exatamente: "' + PROVA_TIME + '"; 5) CTA de baixo atrito, uma pergunta de sim/não oferecendo enviar um diagnóstico de 1 página,',
+  'sem custo, com onde a <empresa> aparece hoje e 3 ajustes para receber mais contatos pelo Google.',
+  'Use SOMENTE os fatos fornecidos; nunca invente números, nomes, elogios ou intimidade; nunca prometa resultado, posição ou preço;',
+  'não cite concorrentes pelo nome. NÃO escreva assinatura, despedida nem linha de descadastro (o sistema adiciona).',
+  'Assunto: curto e específico, minúsculo quando natural, sem promessa e sem exclamação. Ex.: "<empresa> no google maps" ou "busca por <segmento> em <cidade>".'
 ].join(' ');
 
 function escreverEmail_(l) {
   const fatos = {
     empresa: l.empresa, segmento: l.segmento, cidade: l.cidade || 'Goiânia', tem_site: l.temSite ? 'sim' : 'não',
-    nota_google: l.nota || null, avaliacoes_google: l.avaliacoes || null, observacao_verificada: l.obs || null
+    nota_google: l.nota || null, avaliacoes_google: l.avaliacoes || null, posicao_na_busca_do_google: l.posicao || null,
+    busca_usada: l.busca || null, observacao_verificada: l.obs || null
   };
   return claude_(SISTEMA_EMAIL, 'Dados verificados da empresa (JSON):\n' + JSON.stringify(fatos),
     { type: 'object', properties: { assunto: { type: 'string' }, corpo: { type: 'string' } }, required: ['assunto', 'corpo'], additionalProperties: false }, 8000);
@@ -398,7 +401,8 @@ function lerLeads_() {
       site: achar('site'), obs: achar('observacao verificada', 'observacao'), nota: achar('nota'),
       aval: achar('n de avaliacoes', 'numero de avaliacoes', 'avaliacoes'), tel: achar('telefone/whatsapp', 'telefone'),
       canal: achar('canal (e-mail | whatsapp manual | ligacao)', 'canal'), msg: achar('mensagem pronta'),
-      envC: achar('enviado/programado para'), assC: achar('assunto')
+      envC: achar('enviado/programado para'), assC: achar('assunto'),
+      pos: achar('posicao no google', 'posicao no maps', 'posicao'), busca: achar('busca usada')
     };
     const semSite = norm_(aba.getName()) === norm_(ABA_SEM_SITE);
     for (let r = 1; r < dados.length; r++) {
@@ -411,7 +415,7 @@ function lerLeads_() {
       leads.push({
         aba: aba.getName(), linha: linha, empresa: String(v(iEmp)), segmento: v(ix.seg), cidade: v(ix.cid), email: email,
         temSite: !semSite && !!String(v(ix.site)).trim(), obs: v(ix.obs), nota: v(ix.nota), avaliacoes: v(ix.aval),
-        telefone: v(ix.tel), canal: v(ix.canal), mensagemPronta: v(ix.msg), status: v(iSt), enviadoChrome: v(ix.envC),
+        telefone: v(ix.tel), canal: v(ix.canal), posicao: v(ix.pos), busca: v(ix.busca), mensagemPronta: v(ix.msg), status: v(iSt), enviadoChrome: v(ix.envC),
         assunto: v(cab.indexOf('motor_assunto')) || v(ix.assC), corpo: v(cab.indexOf('motor_corpo')),
         enviadoEm: motorEnv ? new Date(motorEnv) : null, followupEm: v(cab.indexOf('motor_followup_em')),
         resposta: v(cab.indexOf('motor_resposta')),
