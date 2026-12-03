@@ -12,7 +12,7 @@
 body { font-family: "Inter", system-ui, sans-serif; color: var(--ink); font-size: 9.5pt; line-height: 1.45; margin: 0; }
 h1, h2 { font-family: "Fraunces", Georgia, serif; color: var(--plum); font-weight: 600; margin: 0; }
 h1 { font-size: 21pt; line-height: 1.15; }
-h2 { font-size: 13pt; margin: 10pt 0 4pt; }
+h2 { font-size: 13pt; margin: 10pt 0 4pt; page-break-after: avoid; }
 p { margin: 0 0 6pt; }
 .head { display: flex; align-items: center; gap: 12pt; border-bottom: 2pt solid var(--violet); padding-bottom: 9pt; margin-bottom: 11pt; }
 .head svg { width: 38pt; height: 38pt; flex: none; }
@@ -46,6 +46,10 @@ li { margin-bottom: 2.5pt; }
 .grid img { width: 100%; border-radius: 4pt; display: block; }
 .mini { display: flex; gap: 10pt; align-items: center; }
 .mini img { width: 62pt; height: 62pt; border: 1pt solid var(--line); border-radius: 6pt; padding: 3pt; flex: none; }
+.mats { display: flex; gap: 10pt; justify-content: center; margin: 4pt 0 6pt; page-break-inside: avoid; }
+.mats figure { margin: 0; text-align: center; }
+.mats img { height: 150pt; border: 1pt solid var(--line); border-radius: 4pt; display: block; }
+.mats figcaption { font-size: 7.6pt; color: var(--muted); margin-top: 2pt; }
 .foot { margin-top: 6pt; padding-top: 5pt; page-break-inside: avoid; border-top: 1pt solid var(--line); font-size: 8.2pt; color: var(--muted); display: flex; justify-content: space-between; }
 </style>
 </head>
@@ -73,9 +77,9 @@ li { margin-bottom: 2.5pt; }
   <thead><tr><th>Área</th><th>Entregas</th><th>Status</th></tr></thead>
   <tbody>
     <tr><td>Site novo</td><td>Site completo em hotelbougainvillebarreiras.com.br (no ar desde 03/11): início, o hotel, acomodações, serviços, fotos, dúvidas e contato. Reserva direta pelo WhatsApp da recepção, 51 fotos novas, feito primeiro para o celular.</td><td><span class="ok">No ar</span></td></tr>
-    <tr><td>Guias de Barreiras</td><td>6 páginas que atraem quem ainda está planejando a viagem: Onde ficar em Barreiras · O que fazer (restaurantes, passeios em família) · Rio de Ondas e cachoeiras · Eventos de 2027 · Hospedagem para a Bahia Farm Show · Hotel para empresas.</td><td><span class="ok">No ar</span></td></tr>
+    <tr><td>Guias de Barreiras</td><td>6 páginas que atraem quem ainda está planejando a viagem: Onde ficar em Barreiras · O que fazer (restaurantes, passeios em família) · Rio de Ondas e cachoeiras · Eventos de 2027 · Hospedagem para a Bahia Farm Show · Hotel para empresas. Inclui como chegar de avião, ônibus e carro.</td><td><span class="ok">No ar</span></td></tr>
     <tr><td>Versão em inglês</td><td>Página para estrangeiros do agronegócio e turistas, ligada à versão em português para o Google mostrar o idioma certo.</td><td><span class="ok">No ar</span></td></tr>
-    <tr><td>Google e IA no site</td><td>Dados estruturados de hotel, quartos e perguntas frequentes; mapa do site; arquivo para assistentes de IA (ChatGPT, Gemini, Perplexity); aviso instantâneo de páginas novas aos buscadores (IndexNow).</td><td><span class="ok">Concluído</span></td></tr>
+    <tr><td>Google e IA no site</td><td>Dados estruturados de hotel, quartos e perguntas frequentes; mapa do site; arquivo para assistentes de IA (ChatGPT, Gemini, Perplexity); aviso instantâneo aos buscadores (IndexNow): todas as páginas enviadas ao Bing em 03/12.</td><td><span class="ok">Concluído</span></td></tr>
     <tr><td>Segurança</td><td>Site antigo em WordPress (desatualizado desde 2022, com falhas conhecidas) substituído. Novo site com HTTPS e proteções contra invasão; endereços antigos redirecionados para não perder posição no Google.</td><td><span class="ok">Concluído</span></td></tr>
     <tr><td>Domínio</td><td>Gestão técnica do domínio passada do desenvolvedor anterior para a agência no Registro.br; DNS migrado mantendo o e-mail funcionando.</td><td><span class="ok">Concluído</span></td></tr>
     <tr><td>Perfil do Google</td><td>Perfil oficial (4,2 ★, 133 avaliações) recuperado e verificado na conta do hotel. Pacote de atualizações: dados, comodidades, descrição, logo (foto de perfil) e capa.</td><td><span class="ok">Concluído</span></td></tr>
@@ -83,8 +87,11 @@ li { margin-bottom: 2.5pt; }
     <tr><td>Avaliações no Google</td><td>Link curto hotelbougainvillebarreiras.com.br/avaliar e QR code que abrem <b>direto o formulário de avaliação do Google</b>. Cartão A5 para a recepção, cartão A6 para os quartos e mensagem de WhatsApp para o check-out.</td><td><span class="ok">Pronto para usar</span></td></tr>
     <tr><td>Plataformas de reserva</td><td>Dossiê de cadastro (descrições em português, inglês e espanhol, quartos, políticas, 27 fotos selecionadas) e lista de correções do Booking.com.</td><td><span class="ok">Pronto</span></td></tr>
     <tr><td>WhatsApp Business</td><td>Kit com perfil comercial, mensagem de saudação e de ausência, respostas rápidas (/reserva, /avaliar…) e etiquetas para organizar os pedidos.</td><td><span class="ok">Pronto</span></td></tr>
-    <tr><td>E-mail e marca</td><td>Plano de recuperação dos e-mails contato@ e reservas@; logo (flor da buganvília) vetorizada em versões roxa, branca e preta.</td><td><span class="ok">Concluído</span></td></tr>
-    <tr><td>Auditoria</td><td>Auditoria da presença digital: 13 plataformas de reserva, mapas e diretórios, reputação, concorrência, buscas e IA. Relatório de plataformas entregue à gerência.</td><td><span class="ok">Concluído</span></td></tr>
+    <tr><td>Vendas Farm Show</td><td>Proposta de 1 página para empresas e expositores (com QR para o WhatsApp da recepção) e roteiro de vendas: quem procurar, cronograma até junho e mensagens prontas.</td><td><span class="ok">Pronto</span></td></tr>
+    <tr><td>Material do hóspede</td><td>Guia do hóspede A5 para os apartamentos (Wi-Fi, horários, onde comer, passeios, telefones úteis e QR de avaliação) e cartões de avaliação para recepção e quartos.</td><td><span class="ok">Pronto para imprimir</span></td></tr>
+    <tr><td>Bing, Apple e diretórios</td><td>Ficha padrão do hotel e roteiros para Bing Places e Bing Webmaster (base do ChatGPT e do Copilot), Mapas da Apple, TripAdvisor e Cvent (eventos corporativos).</td><td><span class="wip">Em cadastro</span></td></tr>
+    <tr><td>Controle</td><td>Planilha de acompanhamento: calendário de posts, avaliações semana a semana, funil de vendas da Farm Show e pendências com prazo.</td><td><span class="ok">Concluído</span></td></tr>
+    <tr><td>Base e auditoria</td><td>Auditoria da presença digital (13 plataformas de reserva, mapas, reputação, concorrência, buscas e IA); plano de recuperação dos e-mails; logo vetorizada.</td><td><span class="ok">Concluído</span></td></tr>
   </tbody>
 </table>
 
@@ -106,12 +113,27 @@ li { margin-bottom: 2.5pt; }
   <img src="../google-perfil/posts/12-avalie-no-google.jpg" alt="">
 </div>
 <p class="cap">Algumas das 23 artes para os posts do perfil do Google (dezembro a fevereiro). Uso exclusivo no Google.</p>
+<div class="mats">
+  <figure><img src="img-relatorio/thumb-proposta.jpg" alt=""><figcaption>Proposta Farm Show 2027</figcaption></figure>
+  <figure><img src="img-relatorio/thumb-guia.jpg" alt=""><figcaption>Guia do hóspede (A5)</figcaption></figure>
+  <figure><img src="img-relatorio/thumb-cartao.jpg" alt=""><figcaption>Cartão de avaliação (A6)</figcaption></figure>
+</div>
 <div class="box mini">
   <img src="../google-perfil/qr-avaliacao-google.png" alt="">
   <div><b>Coleta de avaliações no Google</b><br>O hóspede aponta a câmera para o QR (no balcão e no quarto) ou recebe o link no WhatsApp no check-out, e cai direto no formulário de estrelas do Google. Pedir para todos os hóspedes é permitido; oferecer brinde em troca, não.</div>
 </div>
 
-<h2>3. Ponto de partida (para medir os próximos meses)</h2>
+<h2>3. Pontos de atenção</h2>
+<div class="box">
+<ul>
+  <li><b>Domínio vence em 31/01/2027.</b> Precisa ser renovado em janeiro; o contato administrativo ainda está com o desenvolvedor anterior.</li>
+  <li><b>E-mails contato@ e reservas@</b> ficam na hospedagem do desenvolvedor anterior. A recuperação da senha depende dele; se não houver retorno, criamos as mesmas caixas num servidor no nome do hotel.</li>
+  <li><b>Dados errados nas plataformas de reserva</b> (horários, café da manhã, CEP, telefone) — sites que copiam o Booking mostram check-in às 12h e até piscina. A correção começa pelo Booking e precisa do acesso ao extranet.</li>
+  <li><b>Perfis duplicados no Google</b> (um suspenso e um não verificado) serão removidos para não dividir avaliações.</li>
+</ul>
+</div>
+
+<h2 class="pb">4. Ponto de partida (para medir os próximos meses)</h2>
 <table>
   <thead><tr><th>Indicador</th><th>Hoje</th><th>Meta em 90 dias</th></tr></thead>
   <tbody>
@@ -124,15 +146,7 @@ li { margin-bottom: 2.5pt; }
   </tbody>
 </table>
 
-<h2>4. Pontos de atenção</h2>
-<div class="box">
-<ul>
-  <li><b>Domínio vence em 31/01/2027.</b> Precisa ser renovado em janeiro; o contato administrativo ainda está com o desenvolvedor anterior.</li>
-  <li><b>E-mails contato@ e reservas@</b> ficam na hospedagem do desenvolvedor anterior. A recuperação da senha depende dele; se não houver retorno, criamos as mesmas caixas num servidor no nome do hotel.</li>
-  <li><b>Dados errados nas plataformas de reserva</b> (horários, café da manhã, CEP, telefone) — correção começa pelo Booking e precisa do acesso ao extranet.</li>
-  <li><b>Perfis duplicados no Google</b> (um suspenso e um não verificado) serão removidos para não dividir avaliações.</li>
-</ul>
-</div>
+
 
 <div class="two">
   <div>
@@ -140,11 +154,11 @@ li { margin-bottom: 2.5pt; }
     <ol>
       <li>Subir logo, capa e fotos novas no perfil do Google</li>
       <li>Publicar 2 posts por semana no Google, seguindo o calendário</li>
-      <li>Imprimir os cartões de avaliação e ativar a mensagem de check-out no WhatsApp</li>
-      <li>Cadastrar o site no Google Search Console e ligar a medição de visitas</li>
+      <li>Imprimir cartões e guia do hóspede; mensagem de avaliação no check-out</li>
+      <li>Search Console, medição de visitas e perfis no Bing e no Mapas da Apple</li>
       <li>Corrigir os dados no Booking.com</li>
       <li>Iniciar cadastros na Expedia/Hoteis.com, Decolar e Trip.com</li>
-      <li>Campanha de hospedagem para a Bahia Farm Show 2027</li>
+      <li>Primeiros contatos da Bahia Farm Show com a proposta pronta</li>
       <li>Renovar o domínio antes de 31/01/2027</li>
     </ol>
   </div>
@@ -153,7 +167,8 @@ li { margin-bottom: 2.5pt; }
     <div class="box">
     <ul>
       <li>Quantidade de apartamentos de cada tipo e quantas pessoas cabem no quádruplo</li>
-      <li>Tarifas atuais, política de cancelamento e de crianças, horário do café da manhã</li>
+      <li>Tarifas atuais e diárias para a Farm Show, política de cancelamento e de crianças</li>
+      <li>Horário do café da manhã e nome/senha do Wi-Fi (para o guia do hóspede)</li>
       <li>Número do Cadastur e acesso ao extranet do Booking.com</li>
       <li>Uma foto atual da fachada (de dia)</li>
     </ul>

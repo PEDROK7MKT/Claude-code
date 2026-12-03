@@ -12,10 +12,14 @@ Resumo:
 ✅ Coleta de avaliações: link e QR code que abrem direto a avaliação no Google — hotelbougainvillebarreiras.com.br/avaliar
 ✅ Cartões para a recepção e para os quartos, prontos para imprimir
 ✅ Material pronto para cadastrar o hotel em mais plataformas de reserva
+✅ Proposta para empresas da Bahia Farm Show 2027 (7 a 12 de junho), com roteiro de vendas
+✅ Guia do hóspede para os apartamentos (Wi-Fi, horários, onde comer, avaliação no Google)
+✅ Perfis no Bing (base do ChatGPT) e no Mapas da Apple em cadastro
 
 Para avançar em dezembro, precisamos de:
 • quantidade de apartamentos de cada tipo
-• tarifas atuais e política de cancelamento
+• tarifas atuais, diárias para a Farm Show e política de cancelamento
+• horário do café da manhã e nome/senha do Wi-Fi
 • número do Cadastur e acesso ao Booking
 • uma foto atual da fachada
 
