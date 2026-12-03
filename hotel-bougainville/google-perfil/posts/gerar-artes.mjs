@@ -1,4 +1,4 @@
-// Gera as artes dos posts do Perfil da Empresa (1200x900) a partir das fotos do hotel.
+// Gera as artes dos posts do Perfil da Empresa (1200x900, formato do Google) a partir das fotos do hotel.
 // Uso: node gerar-artes.mjs  (precisa do Playwright com Chromium)
 import { fileURLToPath } from 'url';
 import path from 'path';
@@ -22,6 +22,40 @@ const POSTS = [
     tag: 'Recepção 24 horas', title: 'Chegou tarde? A gente te espera', sub: 'Check-in a partir das 13h · check-out até as 11h' },
   { file: '06-onde-ficar-em-barreiras', img: 'areas-comuns/estar-corredor-vista.jpg', pos: 'center 45%',
     tag: 'Guia de Barreiras', title: 'Onde ficar em Barreiras', sub: 'Perto do centro, com saída fácil para o Rio de Ondas e as cachoeiras' },
+  { file: '07-bem-vindo', img: 'areas-comuns/sala-de-estar.jpg', pos: 'center 50%',
+    tag: 'Hotel em Barreiras-BA', title: 'Bem-vindo ao Hotel Bougainville', sub: 'Renovado, confortável e perto de tudo' },
+  { file: '08-cafe-completo', img: 'cafe-da-manha/buffet-completo.jpg', pos: 'center 55%',
+    tag: 'Incluso na diária', title: 'Café da manhã completo', sub: 'Pães, bolos, frutas, sucos naturais e pratos quentes' },
+  { file: '09-enxoval-bordado', img: 'quartos/enxoval-bordado.jpg', pos: 'center 50%',
+    tag: 'Detalhes que fazem diferença', title: 'Enxoval bordado com a nossa flor', sub: 'Cuidado em cada apartamento' },
+  { file: '10-ferias-em-familia', img: 'quartos/quadruplo.jpg', pos: 'center 55%',
+    tag: 'Férias em família', title: 'Apartamentos triplo e quádruplo', sub: 'Todo mundo junto, com café incluso e estacionamento grátis' },
+  { file: '11-natal', img: 'recepcao/hall-decoracao.jpg', pos: 'center 45%',
+    tag: 'Feliz Natal', title: 'Um Natal de paz e boas viagens', sub: 'Com carinho, equipe Hotel Bougainville' },
+  { file: '12-avalie-no-google', img: 'recepcao/parede-logo.jpg', pos: 'center 45%',
+    tag: 'Sua opinião importa', title: 'Já se hospedou com a gente? Avalie no Google', sub: 'hotelbougainvillebarreiras.com.br/avaliar' },
+  { file: '13-feliz-2027', img: 'recepcao/lobby-entrada.jpg', pos: 'center 50%',
+    tag: 'Feliz 2027', title: 'Que 2027 traga ótimas viagens', sub: 'Obrigado por escolher o Hotel Bougainville' },
+  { file: '14-sucos-naturais', img: 'cafe-da-manha/sucos-caju-laranja.jpg', pos: 'center 55%',
+    tag: 'Café da manhã', title: 'Suco de caju ou de laranja?', sub: 'No nosso café tem os dois, todos os dias' },
+  { file: '15-o-que-fazer-em-barreiras', img: 'areas-comuns/lounge.jpg', pos: 'center 50%',
+    tag: 'Guia de Barreiras', title: 'O que fazer em Barreiras', sub: 'Onde comer, passear com a família e aproveitar a cidade' },
+  { file: '16-banheiro-privativo', img: 'banheiros/banheiro-granito-box.jpg', pos: 'center 55%',
+    tag: 'Em todos os apartamentos', title: 'Banheiro privativo e limpinho', sub: 'Box, toalhas e enxoval preparados com cuidado' },
+  { file: '17-facil-de-chegar', img: 'fachada/entrada-totem.jpg', pos: 'center 50%',
+    tag: 'Av. Clériston Andrade, 1521', title: 'Fácil de chegar, fácil de estacionar', sub: 'Perto do centro, com estacionamento grátis' },
+  { file: '18-carnaval-2027', img: 'quartos/casal-02.jpg', pos: 'center 55%',
+    tag: 'Carnaval 2027 em Barreiras', title: 'Feriado em Barreiras com conforto', sub: 'Reserve com antecedência: café incluso e estacionamento grátis' },
+  { file: '19-duplo-solteiros', img: 'quartos/duplo-solteiros.jpg', pos: 'center 55%',
+    tag: 'Apartamento duplo', title: 'Duas camas para colegas de viagem', sub: 'Ideal para equipes de trabalho e amigos' },
+  { file: '20-bolos-caseiros', img: 'cafe-da-manha/bolos.jpg', pos: 'center 55%',
+    tag: 'Café da manhã', title: 'Bolos caseiros todas as manhãs', sub: 'Tudo incluso na diária' },
+  { file: '21-eventos-2027', img: 'areas-comuns/estar-poltronas.jpg', pos: 'center 50%',
+    tag: 'Agenda de Barreiras', title: 'Eventos de 2027 na região', sub: 'Feiras, festas e datas para planejar a sua viagem' },
+  { file: '22-apartamento-triplo', img: 'quartos/triplo-02.jpg', pos: 'center 55%',
+    tag: 'Apartamento triplo', title: 'Viajando em três? Tem lugar para todos', sub: 'Conforto para família, amigos ou equipe' },
+  { file: '23-ar-condicionado', img: 'quartos/ar-condicionado-tv.jpg', pos: 'center 45%',
+    tag: 'Calor do oeste baiano?', title: 'Ar-condicionado em todos os quartos', sub: 'Noite fresca e descanso garantido' },
 ];
 
 const FLOWER = '<svg viewBox="13 17 269 265" width="54" height="54"><path fill="#fff" fill-rule="evenodd" d="M91.1 275.4C86.1 271.9 73.6 250.6 67.6 235.3C60.1 216.3 57.2 192.7 60.4 175.9C63.8 158.1 63.6 157.5 54.5 148.4C42.0 136.1 39.1 128.9 35.0 100.3C31.3 74.1 25.7 49.2 21.3 39.1C16.0 26.8 17.2 25.9 39.7 25.4C49.5 25.2 59.3 24.6 61.5 24.0C74.2 20.9 97.0 24.1 111.5 31.0C122.2 36.1 131.0 47.4 135.9 62.2C137.9 68.3 140.5 67.3 152.5 55.9C157.2 51.5 161.5 48.5 171.5 42.8C178.3 38.9 193.4 39.4 202.3 43.8C210.8 48.0 220.6 55.5 233.7 67.6C251.3 84.1 256.8 87.8 269.2 91.9C279.1 95.2 279.0 96.3 268.0 104.6C260.4 110.4 246.6 124.1 236.7 136.0C219.1 156.9 209.7 165.8 198.6 171.7C191.5 175.5 191.5 175.5 177.7 175.6C169.1 175.6 163.6 176.0 162.9 176.7C162.3 177.3 161.5 182.9 161.0 189.2C160.2 202.4 159.3 204.9 154.5 208.7C152.5 210.2 149.9 213.1 148.8 215.0C144.5 222.1 136.3 231.9 122.3 246.5C114.5 254.8 105.6 264.6 102.5 268.5C96.3 276.3 94.2 277.6 91.1 275.4ZM128.8 152.3C145.6 144.3 149.0 116.8 134.4 106.7C126.2 101.0 116.2 102.4 109.5 110.2C103.2 117.7 103.1 119.5 108.2 139.7C111.1 151.5 119.6 156.6 128.8 152.3Z"/></svg>';
