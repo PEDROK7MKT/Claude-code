@@ -2,6 +2,16 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/avaliar/",
+      "destination": "https://search.google.com/local/writereview?placeid=ChIJH5GQRwCLXwcRM69lAXnmgKo",
+      "permanent": false
+    },
+    {
+      "source": "/avaliar",
+      "destination": "https://search.google.com/local/writereview?placeid=ChIJH5GQRwCLXwcRM69lAXnmgKo",
+      "permanent": false
+    },
+    {
       "source": "/about-us/",
       "destination": "/o-hotel/",
       "permanent": true

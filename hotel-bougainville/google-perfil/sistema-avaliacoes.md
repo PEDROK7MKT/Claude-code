@@ -8,9 +8,11 @@ Objetivo: aumentar o número de avaliações no Google (hoje 133, nota 4,2) pedi
 > suspender o perfil.
 
 ## Link e QR code
-- Link curto: **hotelbougainvillebarreiras.com.br/avaliar** (abre o botão "Avaliar no Google")
-- QR code: `qr-avaliacao-google.png` / `.svg` (aponta para o link curto)
-- Se o link do Google mudar um dia, só a página `/avaliar` é atualizada; cartões e QR continuam valendo.
+- Link curto: **hotelbougainvillebarreiras.com.br/avaliar** — abre **direto o formulário de avaliação do Google** (estrelas + comentário). O hóspede não passa por nenhuma página do site; a avaliação vai para o perfil do Google (4,2 ★, 133 avaliações).
+- Link completo do Google (mesmo destino): https://search.google.com/local/writereview?placeid=ChIJH5GQRwCLXwcRM69lAXnmgKo
+- Alternativa oficial: no painel do Google, botão **"Solicitar avaliações"** gera um link `g.page/.../review` — pode ser usado no lugar, se preferir.
+- QR code: `qr-avaliacao-google.png` / `.svg` (aponta **direto** para o formulário de avaliação do Google)
+- O link curto é só um atalho fácil de digitar/falar; o destino é sempre o Google.
 
 ## Os 3 momentos
 1. **Na recepção** — cartão A5 no balcão (`cartao-avaliacao-google.pdf`).

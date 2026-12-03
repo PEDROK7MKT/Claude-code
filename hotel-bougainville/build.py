@@ -1276,7 +1276,6 @@ Todos com: {", ".join(ROOM_AMENITIES)}.
 def main():
     paths = [home(), o_hotel(), acomodacoes(), servicos(), galeria(), perguntas(), contato(),
              onde_ficar(), farm_show(), empresas(), cachoeiras(), eventos(), o_que_fazer()]
-    avaliar()
     paths.append(english())
     not_found()
     seo_files(paths)
