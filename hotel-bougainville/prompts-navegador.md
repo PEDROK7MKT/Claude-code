@@ -122,14 +122,27 @@ Me diga se ficou verificado.
 Por que importa: o ChatGPT e o Copilot usam o Bing para pesquisar na internet. Estar bem no
 Bing aumenta a chance de o hotel ser recomendado por assistentes de IA.
 
-## 12. Bing Places — perfil do hotel no mapa do Bing
+## 12. Bing Places — criar o perfil do hotel no Bing (mapa do Bing, ChatGPT, Copilot)
 ```
-Abra bingplaces.com, entre com a conta Google hotelbougainville2@gmail.com e escolha
-"Importar do Perfil da Empresa no Google". Selecione Hotel Bougainville (Barreiras-BA) e
-importe. Confira: nome Hotel Bougainville, endereço Av. Clériston Andrade, 1521, Barreiras-BA,
-47801-250, telefone (77) 99944-3086, site https://hotelbougainvillebarreiras.com.br/.
-Se aparecer um perfil duplicado do hotel, me avise antes de mexer. Relatório no final.
+Abra https://www.bing.com/forbusiness (Bing Places for Business). Entre com a conta Google
+hotelbougainville2@gmail.com (a mesma que administra o Perfil da Empresa no Google).
+1) Escolha "Importar do Google" / "Import from Google Business Profile", autorize e selecione
+   "Hotel Bougainville" em Barreiras-BA. Importe.
+2) Se a importação não aparecer ou falhar, crie manualmente ("Add new business") com:
+   Nome: Hotel Bougainville · Categoria: Hotel
+   Endereço: Av. Clériston Andrade, 1521, Vila Brasil, Barreiras - BA, 47801-250, Brasil
+   Telefone: (77) 99944-3086 · Site: https://hotelbougainvillebarreiras.com.br/
+   Horário: aberto 24 horas, todos os dias
+   Descrição: "Hotel em Barreiras (BA), perto do centro, com apartamentos renovados, café da
+   manhã incluso, estacionamento e Wi-Fi grátis e recepção 24 horas. Ideal para viagens de
+   trabalho e famílias."
+   Logo: foto-perfil-roxa.png · Fotos: as da pasta 3-fotos-do-hotel (Downloads).
+3) Se aparecer um perfil já existente do hotel no Bing, REIVINDIQUE esse (não crie outro).
+4) Se pedir verificação: prefira ligação/SMS para (77) 99944-3086 e me avise para eu avisar a
+   recepção atender. Não escolha carta sem me perguntar.
+Relatório: importado ou criado, status da verificação e o link do perfil.
 ```
+Ficha completa com todos os campos: `diretorios/ficha-bing-apple-diretorios.md`.
 
 ## 13. Apple Business Connect — perfil no Mapas da Apple (iPhone)
 ```
@@ -148,4 +161,12 @@ e pare antes de enviar documentos.
 Abra tripadvisor.com.br/Owners e procure "Hotel Bougainville Barreiras".
 Clique em "Reivindicar seu perfil" e siga até a etapa de verificação (ligação, cartão ou
 e-mail). Pare na verificação e me diga qual opção apareceu. Não pague nenhum plano.
+```
+
+## 15. Cvent — reivindicar o perfil para eventos corporativos
+```
+Abra https://www.cvent.com/venues e procure "Hotel Bougainville" em Barreiras.
+Se o perfil existir, clique em "Claim this venue" / "Reivindicar" e siga até a etapa de
+verificação. Use os dados de diretorios/ficha-bing-apple-diretorios.md (seção 1).
+Não contrate nenhum plano pago. Pare antes de enviar documentos e me diga o que pediu.
 ```
