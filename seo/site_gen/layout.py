@@ -27,6 +27,7 @@ footer .cols{grid-template-columns:2fr 1fr 1.2fr 1.4fr}
 .posts{display:grid;gap:18px}
 .posts a.card{text-decoration:none}
 .posts a.card h3{text-transform:none;font-size:24px;letter-spacing:-.01em}
+@media (max-width:420px){header.top .wrap{gap:10px}header.top .brand{font-size:12px}header.top .btn{padding:9px 12px;font-size:12px}}
 """
 NAV = [('/pedro-r-gomes/', 'Pedro R Gomes'), ('/servicos/', 'Serviços'), ('/trafego-pago-goiania/', 'Tráfego em Goiânia'),
        ('/cases/', 'Cases'), ('/blog/', 'Blog'), ('/atendimento/', 'Onde atendo')]

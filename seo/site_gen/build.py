@@ -25,6 +25,8 @@ for path in ['/pedro-r-gomes/', '/servicos/', '/cases/', '/atendimento/']:
     s = re.sub(r'<footer>.*?</footer>', lambda m: footer(), s, count=1, flags=re.S)
     if 'footer .cols{grid-template-columns:2fr 1fr 1.2fr 1.4fr}' not in s:
         s = s.replace('</style>', EXTRA_CSS + '</style>', 1)
+    elif 'max-width:420px' not in s:   # páginas antigas: acrescenta o ajuste do topo em celular pequeno
+        s = s.replace('</style>', '@media (max-width:420px){header.top .wrap{gap:10px}header.top .brand{font-size:12px}header.top .btn{padding:9px 12px;font-size:12px}}\n</style>', 1)
     if '/assets/js/pk7.js' not in s:
         s = s.replace('</head>', '<script src="/assets/js/pk7.js" defer></script>\n</head>', 1)
     s = s.replace('<meta property="og:site_name" content="PK7 · Pedro R Gomes">', '<meta property="og:site_name" content="PK7">')
