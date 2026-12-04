@@ -23,7 +23,7 @@ def article(slug, title, h1, desc, kicker, lead, body_html, faq, msg, related, m
               "image": SITE + "/assets/og-pedro-r-gomes-pk7.jpg"}]
     if faq:
         graph.append(faq_ld(p, faq))
-    POSTS.append(dict(path=p, title=h1, desc=desc))
+    POSTS.append(dict(path=p, title=h1, desc=desc, modified=modified))
     return (p, page(p, title, desc, body, graph, [('/', 'Início'), ('/blog/', 'Blog'), (p, h1)]))
 
 
@@ -182,7 +182,10 @@ PAGES.append(article(
 p = '/blog/'
 title = 'Blog da PK7: tráfego pago, IA no WhatsApp e vendas | Pedro R Gomes'
 desc = 'Guias práticos de Pedro R Gomes (PK7) sobre tráfego pago, custo de anúncios, IA no WhatsApp, pixel, remarketing e como fazer o marketing virar venda.'
-lst = ''.join(f'<a class="card" href="{x["path"]}"><h3>{x["title"]}</h3><p>{x["desc"]}</p></a>' for x in POSTS)
+def _data(x):
+    m = x.get('modified')
+    return '23/11/2026' + (f' · atualizado em {m[8:10]}/{m[5:7]}/{m[:4]}' if m else '')
+lst = ''.join(f'<a class="card" href="{x["path"]}"><h3>{x["title"]}</h3><p>{x["desc"]}</p><p class="meta">Por Pedro R Gomes · {_data(x)}</p></a>' for x in POSTS)
 body = (f'<div class="wrap hero"><h1>Blog: tráfego pago que vira venda</h1><p class="lead">Guias práticos, sem enrolação, para quem quer entender o que faz o marketing virar venda antes de contratar alguém.</p></div>'
         f'<section><div class="wrap"><div class="posts">{lst}</div></div></section>' + cta('Olá, Pedro! Vim pelo blog e quero agendar meu diagnóstico gratuito.'))
 graph = [webpage_ld(p, 'Blog da PK7', desc, extra={"@type": "CollectionPage"}),

@@ -52,12 +52,7 @@ deixando tudo profissional e seguro. Faça as partes em ordem. No final, entregu
 
 == PARTE 5: GOOGLE AGENDA (https://calendar.google.com) ==
 5.1 Configurações: fuso horário (GMT-03:00) Horário de Brasília; horário de trabalho seg–sex 08:30–18:00 (se a opção existir).
-5.2 Crie uma "Agenda de horários" (Criar > Agenda de horários):
-    título "Diagnóstico gratuito PK7 · 30 min"; duração 30 min; disponibilidade seg–sex 09:00–12:00 e 14:00–17:30;
-    intervalo de 15 min entre reuniões; máximo 4 por dia; antecedência mínima de 4 horas; conferência: Google Meet;
-    no formulário, peça nome, e-mail, telefone e "nome da empresa"; descrição:
-    "30 minutos para ver como a sua empresa aparece hoje no Google e o que dá para melhorar para receber mais contatos. Sem compromisso."
-    Salve e copie o LINK DA PÁGINA DE AGENDAMENTO para o relatório. Se não estiver disponível no plano, anote.
+5.2 NÃO crie agenda de horários (decisão do Pedro: o contato é pelo WhatsApp).
 
 == PARTE 6: GOOGLE DRIVE (https://drive.google.com) ==
 6.1 Crie a pasta "PK7" com as subpastas: "Prospecção", "Diagnósticos", "Propostas", "Clientes", "Marca e kit".
@@ -77,7 +72,6 @@ deixando tudo profissional e seguro. Faça as partes em ordem. No final, entregu
 - Plano | licenças | renovação
 - DKIM: status | proteções do Gmail ligadas
 - Alias criado: sim/não
-- Link da agenda de diagnóstico: [link]
 - E-mails programados: quantidade por data
 ## Não disponível no plano / não feito e por quê
 ## Alertas ou problemas encontrados
@@ -85,4 +79,4 @@ Terminar com: "FIM — colar no Claude Code".
 ```
 
 ## Depois
-Cole aqui o relatório. Se o **link da agenda de diagnóstico** estiver nele, eu troco o botão da assinatura e dos modelos ("Agendar diagnóstico gratuito") para abrir direto a agenda, no lugar do WhatsApp, e ajusto o motor também.
+Cole aqui o relatório para conferirmos o que ficou pendente.
