@@ -2,7 +2,8 @@
 
 Endereço previsto: **painel.hotelbougainvillebarreiras.com.br**, no domínio do próprio hotel e com
 acesso só por login (recepção, gerência e agência).
-Protótipo visual: `sistema/prototipo/painel.html`. Os números da tela são **fictícios**.
+Demo funcional: **https://bougainville-painel.vercel.app** (código em `painel/`), com dados fictícios guardados só no navegador.
+Protótipo visual antigo: `sistema/prototipo/painel.html`. Roteiro da apresentação: `sistema/roteiro-demo-santana.md`.
 
 ## Objetivo
 Registrar quem entra e sai do hotel e, no check-out, pedir a avaliação no Google com 1 clique.
@@ -27,9 +28,10 @@ Com isso o hotel ganha avaliações todos os dias, sem depender da memória da r
 | Etapa | Entrega | Status |
 |---|---|---|
 | 1 | Escopo e protótipo visual | ✅ Concluído (dez/2026) |
-| 2 | Check-in/check-out e painel do dia | Em construção |
-| 3 | Botão de avaliação pelo WhatsApp e histórico de envios | Em construção |
-| 4 | Empresas/grupos e relatório mensal | Planejado |
+| 2 | Check-in/check-out e painel do dia | ✅ Demo funcionando (bougainville-painel.vercel.app) |
+| 3 | Botão de avaliação pelo WhatsApp e histórico de envios | ✅ Demo funcionando |
+| 4 | Empresas/grupos e relatório mensal | ✅ Demo funcionando |
+| 4b | Banco de dados compartilhado, logins individuais e endereço painel.hotelbougainvillebarreiras.com.br | Após aprovação da gerência |
 | 5 | Treinamento da recepção (30 min) e início do uso | Planejado |
 
 ## Depois (versão 2)

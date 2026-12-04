@@ -154,7 +154,8 @@ progress::-moz-progress-bar { background: var(--violet); border-radius: 99px; }
   .tbl.resp tr:last-child { border-bottom: 0; }
   .tbl.resp td { display: flex; justify-content: space-between; gap: 10px; border: 0; padding: 4px 2px; text-align: right; }
   .tbl.resp td::before { content: attr(data-l); color: var(--muted); font-size: 12.5px; text-align: left; }
-  .tbl.resp td:first-child { text-align: left; }
+  .tbl.resp td:first-child { text-align: left; display: block; font-weight: 600; }
+  .tbl.resp td:first-child small { font-weight: 400; }
   .tbl.resp td:first-child::before { content: none; }
   .actions { justify-content: flex-end; }
   .bars li { grid-template-columns: 100px 1fr 30px; }
