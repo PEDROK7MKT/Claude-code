@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Hotel Bougainville — Relatório de atividades · Dezembro/2026</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url("../site/assets/fonts/fraunces-latin.woff2") format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Inter"; src: url("../site/assets/fonts/inter-latin.woff2") format("woff2"); font-weight: 400 700; }
+@page { size: A4; margin: 15mm 15mm 16mm; }
+:root { --plum: #34204f; --violet: #6a3d9a; --rose: #efe7f7; --line: #e3dce6; --muted: #5f5866; --ink: #1f1a26; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", system-ui, sans-serif; color: var(--ink); font-size: 9.5pt; line-height: 1.45; margin: 0; }
+h1, h2 { font-family: "Fraunces", Georgia, serif; color: var(--plum); font-weight: 600; margin: 0; }
+h1 { font-size: 21pt; line-height: 1.15; }
+h2 { font-size: 13pt; margin: 10pt 0 4pt; page-break-after: avoid; }
+p { margin: 0 0 6pt; }
+.head { display: flex; align-items: center; gap: 12pt; border-bottom: 2pt solid var(--violet); padding-bottom: 9pt; margin-bottom: 11pt; }
+.head svg { width: 38pt; height: 38pt; flex: none; }
+.sub { color: var(--muted); font-size: 9.3pt; margin-top: 3pt; }
+.lead { font-size: 10.6pt; }
+.cards { display: flex; gap: 7pt; margin: 9pt 0 2pt; }
+.card { flex: 1; border: 1pt solid var(--line); border-radius: 8pt; padding: 7pt 9pt; }
+.card b { display: block; font-family: "Fraunces", serif; font-size: 17pt; color: var(--violet); line-height: 1.1; }
+.card span { font-size: 8.3pt; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 8.9pt; margin: 3pt 0 5pt; }
+th { background: var(--plum); color: #fff; text-align: left; font-weight: 600; padding: 5pt 6pt; }
+td { padding: 5pt 6pt; border-bottom: 1pt solid var(--line); vertical-align: top; }
+tr { page-break-inside: avoid; }
+tbody tr:nth-child(even) td { background: #faf8fc; }
+td:first-child { font-weight: 600; color: var(--plum); white-space: nowrap; }
+.ok { display: inline-block; font-size: 7.6pt; font-weight: 600; padding: 1pt 6pt; border-radius: 99pt; background: #e5f4e4; color: #1f6b33; white-space: nowrap; }
+.wip { display: inline-block; font-size: 7.6pt; font-weight: 600; padding: 1pt 6pt; border-radius: 99pt; background: #f9eeda; color: #8a5a00; white-space: nowrap; }
+ul, ol { margin: 0 0 5pt; padding-left: 14pt; }
+li { margin-bottom: 2.5pt; }
+.box { page-break-inside: avoid; background: var(--rose); border-radius: 8pt; padding: 7pt 10pt; margin: 4pt 0; }
+.two { display: flex; gap: 14pt; }
+.two > div { flex: 1; }
+.note { font-size: 8.3pt; color: var(--muted); }
+.pb { page-break-before: always; }
+.shots, .grid, .mini { page-break-inside: avoid; }
+.shots { display: flex; gap: 8pt; align-items: flex-start; margin: 6pt 0 4pt; }
+.shots img { border: 1pt solid var(--line); border-radius: 6pt; display: block; }
+.shots { justify-content: center; } .shots .d { width: 54%; } .shots .m { width: 14.3%; }
+.cap { font-size: 8pt; color: var(--muted); margin: 2pt 0 8pt; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); width: 88%; margin-left: auto !important; margin-right: auto !important; gap: 5pt; margin: 6pt 0 3pt; }
+.grid img { width: 100%; border-radius: 4pt; display: block; }
+.mini { display: flex; gap: 10pt; align-items: center; }
+.mini img { width: 62pt; height: 62pt; border: 1pt solid var(--line); border-radius: 6pt; padding: 3pt; flex: none; }
+.mats { display: flex; gap: 10pt; justify-content: center; margin: 4pt 0 6pt; page-break-inside: avoid; }
+.mats figure { margin: 0; text-align: center; }
+.mats img { height: 165pt; border: 1pt solid var(--line); border-radius: 4pt; display: block; }
+.mats figcaption { font-size: 7.6pt; color: var(--muted); margin-top: 2pt; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; margin: 4pt 0 4pt; page-break-inside: avoid; }
+.g2 figure { margin: 0; }
+.g2 img { width: 100%; border: 1pt solid var(--line); border-radius: 5pt; display: block; }
+.g2 figcaption { font-size: 7.8pt; color: var(--muted); margin-top: 2pt; }
+.g2.pages { width: 86%; margin-left: auto; margin-right: auto; }
+.g2.pages img { box-shadow: 0 1pt 4pt rgba(52,32,79,.12); }
+h3 { font-family: "Fraunces", Georgia, serif; color: var(--plum); font-weight: 600; font-size: 10.5pt; margin: 6pt 0 3pt; }
+.center { text-align: center; }
+img.print { max-width: 100%; max-height: 330pt; border: 1pt solid var(--line); border-radius: 4pt; box-shadow: 0 1pt 4pt rgba(52,32,79,.12); }
+img.wide { width: 90%; margin-left: auto !important; margin-right: auto !important; border: 1pt solid var(--line); border-radius: 6pt; display: block; margin: 4pt 0 2pt; }
+.plan { display: inline-block; font-size: 7.6pt; font-weight: 600; padding: 1pt 6pt; border-radius: 99pt; background: #eceaf0; color: #5f5866; white-space: nowrap; }
+.wip.big { font-family: "Inter", sans-serif; font-size: 8.4pt; vertical-align: middle; margin-left: 4pt; }
+.cards + .cards { margin-top: 6pt; }
+.foot { margin-top: 6pt; padding-top: 5pt; page-break-inside: avoid; border-top: 1pt solid var(--line); font-size: 8.2pt; color: var(--muted); display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <svg viewBox="13 17 269 265" aria-hidden="true"><path fill="#6a3d9a" fill-rule="evenodd" d="M91.1 275.4C86.1 271.9 73.6 250.6 67.6 235.3C60.1 216.3 57.2 192.7 60.4 175.9C63.8 158.1 63.6 157.5 54.5 148.4C42.0 136.1 39.1 128.9 35.0 100.3C31.3 74.1 25.7 49.2 21.3 39.1C16.0 26.8 17.2 25.9 39.7 25.4C49.5 25.2 59.3 24.6 61.5 24.0C74.2 20.9 97.0 24.1 111.5 31.0C122.2 36.1 131.0 47.4 135.9 62.2C137.9 68.3 140.5 67.3 152.5 55.9C157.2 51.5 161.5 48.5 171.5 42.8C178.3 38.9 193.4 39.4 202.3 43.8C210.8 48.0 220.6 55.5 233.7 67.6C251.3 84.1 256.8 87.8 269.2 91.9C279.1 95.2 279.0 96.3 268.0 104.6C260.4 110.4 246.6 124.1 236.7 136.0C219.1 156.9 209.7 165.8 198.6 171.7C191.5 175.5 191.5 175.5 177.7 175.6C169.1 175.6 163.6 176.0 162.9 176.7C162.3 177.3 161.5 182.9 161.0 189.2C160.2 202.4 159.3 204.9 154.5 208.7C152.5 210.2 149.9 213.1 148.8 215.0C144.5 222.1 136.3 231.9 122.3 246.5C114.5 254.8 105.6 264.6 102.5 268.5C96.3 276.3 94.2 277.6 91.1 275.4ZM128.8 152.3C145.6 144.3 149.0 116.8 134.4 106.7C126.2 101.0 116.2 102.4 109.5 110.2C103.2 117.7 103.1 119.5 108.2 139.7C111.1 151.5 119.6 156.6 128.8 152.3Z"/></svg>
+  <div>
+    <h1>Relatório de atividades · Dezembro/2026</h1>
+    <div class="sub">Hotel Bougainville · Barreiras-BA · Site, Google, avaliações, vendas e sistema do hotel</div>
+  </div>
+</div>
+
+<p class="lead">Em dezembro, o hotel ganhou a <b>demonstração do Painel do hotel</b> (sistema próprio de hóspedes e avaliações no Google), o <b>material impresso</b> para recepção e apartamentos, a <b>medição de visitas do site</b> e o <b>conteúdo do perfil do Google até abril</b>. A campanha da <b>Bahia Farm Show 2027</b> começa em janeiro com uma lista de 43 empresas expositoras prontas para contato.</p>
+
+<div class="cards">
+  <div class="card"><b>1</b><span>sistema próprio do hotel com demonstração no ar: Painel de hóspedes e avaliações</span></div>
+  <div class="card"><b>42</b><span>posts prontos para o Google, de dezembro a abril, com 37 artes exclusivas</span></div>
+  <div class="card"><b>43</b><span>empresas expositoras da Bahia Farm Show na lista de prospecção</span></div>
+  <div class="card"><b>100</b><span>nota de SEO, acessibilidade e boas práticas no Google Lighthouse (31/12)</span></div>
+</div>
+
+<h2>1. O que foi entregue em dezembro</h2>
+<table>
+  <thead><tr><th>Área</th><th>Entregas</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Painel do hotel</td><td>Demonstração do sistema de hóspedes no ar: painel do dia, check-in e check-out, botão "Pedir avaliação" no WhatsApp, histórico de hóspedes, empresas e grupos, relatório mensal com planilha. Funciona no computador e no celular. Roteiro de apresentação para a gerência.</td><td><span class="ok">Demo no ar</span></td></tr>
+    <tr><td>Material impresso</td><td>Guia do hóspede (A5 frente e verso), placa "Avalie no Google" para o balcão (A5) e cartão para os apartamentos (A6). Cada um em versão para gráfica e em folha A4 para a impressora do hotel, com instruções de impressão.</td><td><span class="ok">Pronto para imprimir</span></td></tr>
+    <tr><td>Medição de visitas</td><td>Medição de visitas ativada no site, sem afetar a velocidade. A partir de janeiro, o relatório traz visitas, páginas mais vistas e de onde vêm os visitantes.</td><td><span class="ok">Ativa</span></td></tr>
+    <tr><td>Google: março e abril</td><td>14 novas artes e 18 posts com texto, botão e link: Páscoa, feriado de Tiradentes, contagem para a Bahia Farm Show e aniversário de Barreiras. O perfil tem conteúdo pronto até o fim de abril.</td><td><span class="ok">Pronto para postar</span></td></tr>
+    <tr><td>Bahia Farm Show 2027</td><td>Lista de prospecção com 43 empresas confirmadas como expositoras na edição 2026 (site oficial da feira), já na planilha de controle, com segmento, sede e site de cada uma.</td><td><span class="ok">Pronto</span></td></tr>
+    <tr><td>Site</td><td>Manutenção do mês: velocidade e qualidade conferidas, páginas reenviadas aos buscadores (IndexNow), link de avaliação e segurança verificados.</td><td><span class="ok">Em dia</span></td></tr>
+    <tr><td>Identidade visual</td><td>Logo empilhada em alta resolução (flor, BOUGAINVILLE e HOTEL · BARREIRAS-BA), nas versões roxa, branca e com fundo branco.</td><td><span class="ok">Concluído</span></td></tr>
+    <tr><td>Controle</td><td>Planilha de acompanhamento atualizada: calendário de posts até abril, lista da Farm Show e pendências com prazo.</td><td><span class="ok">Atualizado</span></td></tr>
+  </tbody>
+</table>
+
+<h2 class="pb">2. Painel do hotel: demonstração <span class="wip big">Aguardando aprovação</span></h2>
+<p>Sistema próprio do hotel para registrar quem entra e sai e, no check-out, pedir a avaliação no Google com <b>1 clique</b>. A demonstração está no ar com dados fictícios para a gerência testar: <b>bougainville-painel.vercel.app</b>.</p>
+<img class="wide" src="img-relatorio/dez-painel-hoje.jpg" alt="">
+<p class="cap">Tela "Hoje": hóspedes no hotel, chegadas e saídas do dia, e os pedidos de avaliação dos últimos 30 dias.</p>
+<div class="g2">
+  <figure><img src="img-relatorio/dez-painel-avaliacao.jpg" alt=""><figcaption>No check-out, a mensagem de avaliação já sai pronta para o WhatsApp do hóspede.</figcaption></figure>
+  <figure><img src="img-relatorio/dez-painel-relatorios.jpg" alt=""><figcaption>Relatório do mês: de onde vêm os hóspedes, motivo da viagem e planilha para baixar.</figcaption></figure>
+</div>
+<div class="two">
+  <div>
+    <h3>O que a demonstração já faz</h3>
+    <ul>
+      <li>Check-in em menos de 1 minuto; hóspede que volta é reconhecido pelo WhatsApp</li>
+      <li>Check-out com pedido de avaliação no Google para todos os hóspedes</li>
+      <li>Lista de quem saiu sem receber o pedido, para ninguém ficar de fora</li>
+      <li>Histórico do hóspede e botão para apagar dados a pedido (LGPD)</li>
+      <li>Empresas e grupos que mais se hospedam (alvo da Farm Show)</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Etapas</h3>
+    <table>
+      <tbody>
+        <tr><td>Escopo, protótipo e demonstração</td><td><span class="ok">Concluído</span></td></tr>
+        <tr><td>Apresentação à gerência</td><td><span class="wip">A agendar</span></td></tr>
+        <tr><td>Banco de dados, logins e endereço próprio</td><td><span class="plan">Após aprovação</span></td></tr>
+        <tr><td>Treinamento da recepção</td><td><span class="plan">Planejado</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<h2 class="pb">3. Material impresso para recepção e apartamentos</h2>
+<p>Pronto para imprimir na gráfica ou na impressora do hotel. Todos os QR codes abrem direto a avaliação do hotel no Google.</p>
+<div class="mats">
+  <figure><img src="img-relatorio/guia-hospede-1.jpg" alt=""><figcaption>Guia do hóspede · frente</figcaption></figure>
+  <figure><img src="img-relatorio/guia-hospede-2.jpg" alt=""><figcaption>Guia do hóspede · verso</figcaption></figure>
+  <figure><img src="img-relatorio/cartao-a5.jpg" alt=""><figcaption>Placa do balcão (A5)</figcaption></figure>
+  <figure><img src="img-relatorio/thumb-cartao.jpg" alt=""><figcaption>Cartão do apartamento (A6)</figcaption></figure>
+</div>
+<table>
+  <thead><tr><th>Material</th><th>Onde fica</th><th>Arquivos</th></tr></thead>
+  <tbody>
+    <tr><td>Guia do hóspede</td><td>1 em cada apartamento</td><td>A5 frente e verso (gráfica) · A4 com 2 por folha</td></tr>
+    <tr><td>Placa "Avalie no Google"</td><td>Balcão da recepção</td><td>A5 (gráfica) · A4 com 2 por folha</td></tr>
+    <tr><td>Cartão "Avalie no Google"</td><td>Mesa ou TV de cada apartamento</td><td>A6 (gráfica) · A4 com 4 por folha</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Perfil do Google: conteúdo até abril</h2>
+<div class="grid">
+  <img src="../google-perfil/posts/24-pao-quentinho.jpg" alt="">
+  <img src="../google-perfil/posts/30-familia-junta.jpg" alt="">
+  <img src="../google-perfil/posts/33-feliz-pascoa.jpg" alt="">
+  <img src="../google-perfil/posts/34-farm-show-2-meses.jpg" alt="">
+  <img src="../google-perfil/posts/35-feriado-tiradentes.jpg" alt="">
+  <img src="../google-perfil/posts/32-elevador.jpg" alt="">
+  <img src="../google-perfil/posts/27-frutas-frescas.jpg" alt="">
+  <img src="../google-perfil/posts/37-barreiras-136-anos.jpg" alt="">
+</div>
+<p class="cap">8 das 14 novas artes de março e abril (formato do Google, uso exclusivo no perfil).</p>
+<table>
+  <thead><tr><th>Mês</th><th>Posts</th><th>Destaques</th></tr></thead>
+  <tbody>
+    <tr><td>Dezembro a fevereiro</td><td>24</td><td>Calendário entregue no início de dezembro: Natal, Ano-Novo, férias, Carnaval e Bahia Farm Show</td></tr>
+    <tr><td>Março</td><td>9</td><td>Café da manhã, viagem a dois, família, elevador, Farm Show (menos de 3 meses), Páscoa e avaliação no Google</td></tr>
+    <tr><td>Abril</td><td>9</td><td>Farm Show (faltam 2 meses), feriado de Tiradentes, Rio de Ondas, viagem a trabalho e os 136 anos de Barreiras</td></tr>
+  </tbody>
+</table>
+
+<h2 class="pb">5. Bahia Farm Show 2027: campanha de vendas</h2>
+<p>A feira acontece de <b>7 a 12 de junho de 2027</b> em Luís Eduardo Magalhães, a cerca de 90 km do hotel. A lista de prospecção reúne <b>43 empresas confirmadas como expositoras na edição 2026</b> no site oficial da feira, quase todas com sede fora do oeste baiano, ou seja, equipes que precisam de hotel.</p>
+<div class="two">
+  <div>
+    <table>
+      <thead><tr><th>Segmento</th><th>Empresas</th></tr></thead>
+      <tbody>
+        <tr><td>Máquinas e implementos</td><td>12 (ex.: Jacto, Baldan, Tatu Marchesan, Kuhn, Sotreq)</td></tr>
+        <tr><td>Irrigação e armazenagem</td><td>8 (ex.: Valley, Lindsay, Fockink, Kepler Weber)</td></tr>
+        <tr><td>Insumos</td><td>8 (ex.: Corteva, Koppert, Galvani, Biotrop)</td></tr>
+        <tr><td>Bancos e consórcios</td><td>7 (ex.: Banco do Nordeste, Banco do Brasil, Sicredi)</td></tr>
+        <tr><td>Equipes estrangeiras</td><td>4 (China)</td></tr>
+        <tr><td>Outros</td><td>4 (ex.: Inpasa, Globo Rural, Toledo)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <h3>Cronograma</h3>
+    <table>
+      <tbody>
+        <tr><td>Janeiro</td><td>Definir diárias e sinal; primeiros contatos com a proposta</td></tr>
+        <tr><td>Fevereiro e março</td><td>Retorno com quem não respondeu; fechar bloqueios com sinal</td></tr>
+        <tr><td>Abril</td><td>Posts de contagem regressiva no Google; lembrete às empresas</td></tr>
+        <tr><td>Maio</td><td>Confirmar nomes, chegadas e apartamentos de cada empresa</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Também prontos desde o início do mês: proposta de 1 página com QR para o WhatsApp, roteiro de vendas com mensagens e a página da feira no site.</p>
+  </div>
+</div>
+
+<h2>6. Site e medição</h2>
+<table>
+  <thead><tr><th>Item</th><th>Situação em 31/12</th><th>Resultado</th></tr></thead>
+  <tbody>
+    <tr><td>Velocidade e qualidade</td><td>Google Lighthouse no celular (início e página da Farm Show)</td><td>SEO, acessibilidade e boas práticas <b>100</b>; velocidade <b>99 a 100</b></td></tr>
+    <tr><td>Medição de visitas</td><td>Ativada em 31/12</td><td>Números de visitas a partir de janeiro</td></tr>
+    <tr><td>Buscadores</td><td>14 páginas reenviadas ao Bing e ao IndexNow</td><td>Atualizações avisadas na hora</td></tr>
+    <tr><td>Link de avaliação</td><td>hotelbougainvillebarreiras.com.br/avaliar testado</td><td>Abre direto o formulário do Google</td></tr>
+  </tbody>
+</table>
+
+<h2 class="pb">7. Situação das frentes</h2>
+<table>
+  <thead><tr><th>Frente</th><th>Situação</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Site oficial</td><td>No ar, com versão em inglês, 6 guias e medição de visitas.</td><td><span class="ok">Ativo</span></td></tr>
+    <tr><td>Perfil do Google</td><td>Perfil oficial verificado; conteúdo pronto até abril.</td><td><span class="ok">Ativo</span></td></tr>
+    <tr><td>Coleta de avaliações</td><td>Link, QR, cartões e mensagem de check-out prontos; o Painel vai automatizar o pedido.</td><td><span class="ok">Pronto</span></td></tr>
+    <tr><td>Painel do hotel</td><td>Demonstração no ar; versão final após a aprovação da gerência.</td><td><span class="wip">Aguardando aprovação</span></td></tr>
+    <tr><td>Bing, Mapas da Apple e Search Console</td><td>Fichas e roteiros prontos para os cadastros.</td><td><span class="wip">Em cadastro</span></td></tr>
+    <tr><td>Booking.com</td><td>Correções prontas (horários, café, CEP, telefone).</td><td><span class="wip">Aguarda acesso</span></td></tr>
+    <tr><td>Expedia, Decolar e Trip.com</td><td>Dossiê de cadastro pronto (textos, quartos e fotos).</td><td><span class="wip">Próximo passo</span></td></tr>
+    <tr><td>TripAdvisor e Cvent</td><td>Roteiros para assumir os perfis.</td><td><span class="wip">A reivindicar</span></td></tr>
+    <tr><td>Domínio</td><td>Vence em 31/01/2027; renovação disponível no painel do Registro.br.</td><td><span class="wip">Renovar em janeiro</span></td></tr>
+  </tbody>
+</table>
+
+<h2>8. Pontos de atenção</h2>
+<div class="box">
+<ul>
+  <li><b>Domínio vence em 31/01/2027.</b> A renovação será feita em janeiro, antes do vencimento, para o site e os e-mails não saírem do ar.</li>
+  <li><b>Dados do hotel ainda pendentes</b> (tarifas, quantidade de apartamentos, horário do café, Wi-Fi, Cadastur e acesso ao Booking). Eles travam a proposta da Farm Show, o guia do hóspede e os cadastros nas plataformas.</li>
+  <li><b>E-mails contato@ e reservas@</b> continuam na hospedagem do desenvolvedor anterior. Se não houver retorno dele, criamos as mesmas caixas num servidor no nome do hotel.</li>
+</ul>
+</div>
+
+<div class="two">
+  <div>
+    <h2>9. Próximos passos · Janeiro</h2>
+    <ol>
+      <li>Renovar o domínio no Registro.br</li>
+      <li>Apresentar o Painel à gerência e colher os ajustes</li>
+      <li>Iniciar os contatos da Bahia Farm Show com a proposta</li>
+      <li>Seguir o calendário de posts no Google (2 por semana)</li>
+      <li>Concluir Bing, Mapas da Apple e Search Console</li>
+      <li>Imprimir o guia do hóspede, a placa e os cartões</li>
+      <li>Primeiro relatório de visitas do site</li>
+    </ol>
+  </div>
+  <div>
+    <h2>10. O que precisamos do hotel</h2>
+    <div class="box">
+    <ul>
+      <li>Diárias para a Farm Show, % de sinal e regra de cancelamento</li>
+      <li>Quantidade de apartamentos de cada tipo</li>
+      <li>Horário do café da manhã e nome/senha do Wi-Fi</li>
+      <li>Número do Cadastur e acesso ao extranet do Booking.com</li>
+      <li>Um horário com a Santana para apresentar o Painel (20 min)</li>
+    </ul>
+    </div>
+  </div>
+</div>
+
+<div class="foot"><span>Hotel Bougainville · hotelbougainvillebarreiras.com.br</span><span>Relatório de dezembro/2026</span></div>
+
+</body>
+</html>
