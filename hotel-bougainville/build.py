@@ -60,7 +60,7 @@ GMAPS_PLACE = "https://maps.google.com/?cid=12286073190855585587"
 REVIEW_LINK = "https://search.google.com/local/writereview?placeid=ChIJH5GQRwCLXwcRM69lAXnmgKo"
 # Vercel Web Analytics: ligar no painel da Vercel (projeto > Analytics > Enable) ANTES de
 # mudar para True; sem isso o script /_vercel/insights/script.js responde 404.
-ANALYTICS = False
+ANALYTICS = True
 ANALYTICS_TAG = '\n<script defer src="/_vercel/insights/script.js"></script>' if ANALYTICS else ""
 MAPS_DIR = f"https://www.google.com/maps/dir/?api=1&destination={H['lat']},{H['lng']}"
 MAPS_EMBED = f"https://www.google.com/maps?q={MAPS_QUERY}&z=16&output=embed"
