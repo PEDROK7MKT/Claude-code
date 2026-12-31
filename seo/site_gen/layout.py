@@ -56,7 +56,8 @@ def footer():
             f'<div><div class="t">Atendimento</div>{loc}</div>\n'
             f'<div><div class="t">Contato</div><a href="{wa()}" rel="noopener">WhatsApp Brasil · +55 62 99368-4568</a>'
             f'<a href="{wa(num="31685412747")}" rel="noopener">WhatsApp Europa · +31 6 85412747</a><a href="mailto:pedrokadsmktt@gmail.com">pedrokadsmktt@gmail.com</a>'
-            '<a href="https://www.instagram.com/pedrok.ads" rel="me noopener">Instagram @pedrok.ads</a><a href="https://www.linkedin.com/in/pedrorgomes-pk7/" rel="me noopener">LinkedIn</a></div>\n'
+            '<a href="https://www.instagram.com/pedrok.ads" rel="me noopener">Instagram @pedrok.ads</a><a href="https://www.linkedin.com/in/pedrorgomes-pk7/" rel="me noopener">LinkedIn</a>'
+            '<a href="https://g.page/r/CXuQtFuXMtk3EBM/review" rel="noopener">Avalie no Google</a><a href="https://maps.google.com/?cid=4024303367692259451" rel="noopener">Ver no Google Maps</a></div>\n'
             '</div></footer>')
 
 
